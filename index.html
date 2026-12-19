@@ -28,7 +28,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
 .detail-box h4{margin:0 0 8px;font-size:.95rem;color:#244c37}
 .move-table{font-size:.84rem}.move-table th,.move-table td{padding:6px 4px;vertical-align:top}
 .pill{display:inline-block;border-radius:6px;background:#edf4ed;padding:2px 6px;font-size:.78rem}
-.detail-box label{display:block;margin:9px 0;line-height:1.7}.detail-box input[type="checkbox"]{width:auto;min-width:0;vertical-align:middle}.detail-box select{margin-top:4px}.move-choice{font-weight:600;color:#244c37}.battle-sides{align-items:start}.battle-side{min-width:0}.battle-pokemon{display:flex;gap:12px;align-items:center;margin:8px 0 12px}.battle-image-wrap{width:116px;height:116px;flex:0 0 116px;border:1px solid #e2eae1;border-radius:12px;background:#f7faf6;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#829083;font-size:.75rem}.battle-image-wrap img{width:100%;height:100%;object-fit:contain}.battle-pokemon-fields{min-width:0;flex:1}.side-condition{margin-top:14px;padding-top:10px;border-top:1px solid #e2eae1}.side-condition h4{margin:0 0 8px;color:#244c37}.condition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.condition-grid label{margin:0}.condition-grid input,.condition-grid select{margin-top:4px}.damage-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:12px 0}.damage-metric{background:#f7faf6;border:1px solid #e2eae1;border-radius:10px;padding:10px}.damage-metric strong{display:block;font-size:1.2rem;color:#244c37;margin-top:3px}.hp-bar{height:12px;background:#e8eee7;border-radius:20px;overflow:hidden;margin:6px 0}.hp-bar span{display:block;height:100%;background:#4b9565}.damage-percent{font-weight:700;font-size:1.08rem}@media(max-width:600px){.battle-image-wrap{width:88px;height:88px;flex-basis:88px}.condition-grid{grid-template-columns:1fr 1fr}}
+.detail-box label{display:block;margin:9px 0;line-height:1.7}.detail-box input[type="checkbox"]{width:auto;min-width:0;vertical-align:middle}.detail-box select{margin-top:4px}.move-choice{font-weight:600;color:#244c37}.set-card-heading{display:flex;align-items:center;gap:12px;min-height:88px}.set-card-heading h3{margin:0}.set-sprite{width:88px;height:88px;object-fit:contain;image-rendering:pixelated;flex:0 0 88px}.battle-image-wrap{background:#fff}.battle-image-wrap img{object-fit:contain;image-rendering:pixelated;padding:5px}.battle-sides{align-items:start}.battle-side{min-width:0}.battle-pokemon{display:flex;gap:12px;align-items:center;margin:8px 0 12px}.battle-image-wrap{width:116px;height:116px;flex:0 0 116px;border:1px solid #e2eae1;border-radius:12px;background:#f7faf6;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#829083;font-size:.75rem}.battle-image-wrap img{width:100%;height:100%;object-fit:contain}.battle-pokemon-fields{min-width:0;flex:1}.side-condition{margin-top:14px;padding-top:10px;border-top:1px solid #e2eae1}.side-condition h4{margin:0 0 8px;color:#244c37}.condition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.condition-grid label{margin:0}.condition-grid input,.condition-grid select{margin-top:4px}.damage-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:12px 0}.damage-metric{background:#f7faf6;border:1px solid #e2eae1;border-radius:10px;padding:10px}.damage-metric strong{display:block;font-size:1.2rem;color:#244c37;margin-top:3px}.hp-bar{height:12px;background:#e8eee7;border-radius:20px;overflow:hidden;margin:6px 0}.hp-bar span{display:block;height:100%;background:#4b9565}.damage-percent{font-weight:700;font-size:1.08rem}@media(max-width:600px){.battle-image-wrap{width:88px;height:88px;flex-basis:88px}.condition-grid{grid-template-columns:1fr 1fr}}
 
 
 @media(max-width:600px){header{padding:18px}main{margin:14px auto}.panel{padding:13px}}
@@ -316,8 +316,9 @@ function render(){
    '<section class="detail-box"><h4>努力値配分</h4>'+effortValueTable(x.evSpread)+'<p class="stat">合計 '+esc(x.evSpread?.totalAssigned??"不明")+' / 510</p></section>'+
    '<section class="detail-box" style="grid-column:1/-1"><h4>技の詳細</h4>'+moveTable(x.moves)+'</section>'+
    '</div></details>';
-  return '<article class="card"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3><p>'+moveTags+'</p><div>タイプ：'+esc(types)+'</div><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+' ／ 性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">出現：'+esc((x.levelModes||[]).join("・"))+' ／ ランク：'+esc((x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===lv&&v.rank===rank)).join("・"))+'</div>'+detail+'<hr>'+modes+'</article>';
+  return '<article class="card"><div class="set-card-heading"><img class="set-sprite" data-sprite-species="'+esc(x.species?.id||"")+'" alt="'+esc(x.species?.ja||"ポケモン")+'のエメラルドドット絵" loading="lazy"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3></div><p>'+moveTags+'</p><div>タイプ：'+esc(types)+'</div><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+' ／ 性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">出現：'+esc((x.levelModes||[]).join("・"))+' ／ ランク：'+esc((x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===lv&&v.rank===rank)).join("・"))+'</div>'+detail+'<hr>'+modes+'</article>';
  }).join("");
+ el.querySelectorAll("img[data-sprite-species]").forEach(img=>loadEmeraldSprite(img,img.dataset.spriteSpecies,"front"));
  if(rows.length>300)el.insertAdjacentHTML("beforeend",'<p class="stat">表示は先頭300件まで（該当'+rows.length+'件）。検索条件を追加してください。</p>');
 }
 let searchLevelMode="Lv.50";
@@ -414,14 +415,45 @@ function showBattleMoveInfo(){
 }
 
 const pokemonImageCache=new Map();
+async function getEmeraldSprites(slug){
+ let promise=pokemonImageCache.get(slug);
+ if(!promise){
+  promise=fetch("https://pokeapi.co/api/v2/pokemon/"+encodeURIComponent(slug)).then(r=>{if(!r.ok)throw Error("sprite data unavailable");return r.json()}).then(p=>{
+   const emerald=p.sprites?.versions?.["generation-iii"]?.emerald||{};
+   return {front:emerald.front_default||null,back:emerald.back_default||null};
+  });
+  pokemonImageCache.set(slug,promise);
+ }
+ return promise;
+}
+function loadEmeraldSprite(img,slug,side="front",placeholder){
+ if(!img||!slug)return;
+ img.hidden=true;if(placeholder){placeholder.hidden=false;placeholder.textContent="ドット絵を読み込み中…"}
+ getEmeraldSprites(slug).then(s=>{
+  const src=side==="back"?(s.back||s.front):s.front;
+  if(!src)throw Error("Emerald sprite not found");
+  img.onload=()=>{img.hidden=false;if(placeholder)placeholder.hidden=true};
+  img.onerror=()=>{img.hidden=true;if(placeholder){placeholder.hidden=false;placeholder.textContent="画像なし"}};
+  img.src=src;
+ }).catch(()=>{if(placeholder){placeholder.hidden=false;placeholder.textContent="画像なし"}});
+}
 async function showBattlePokemonImage(side,rental){
- const img=document.getElementById(side+"-image"),placeholder=document.getElementById(side+"-image-placeholder");if(!img||!placeholder)return;
- img.hidden=true;placeholder.hidden=false;placeholder.textContent="画像を読み込み中…";if(!rental?.species?.id){placeholder.textContent="画像なし";return}
- const slug=rental.species.id;
- try{let promise=pokemonImageCache.get(slug);if(!promise){promise=fetch("https://pokeapi.co/api/v2/pokemon/"+encodeURIComponent(slug)).then(r=>{if(!r.ok)throw Error("no image");return r.json()}).then(p=>p.sprites?.other?.["official-artwork"]?.front_default||p.sprites?.front_default||"");pokemonImageCache.set(slug,promise)}
- const src=await promise,current=dataset.find(x=>String(x.sourceIndex)===String(document.getElementById(side+"-set").value));if(!current||current.species.id!==slug)return;if(!src)throw Error("no image");
- img.onload=()=>{img.hidden=false;placeholder.hidden=true};img.onerror=()=>{img.hidden=true;placeholder.hidden=false;placeholder.textContent="画像なし"};img.src=src;
- }catch(e){placeholder.textContent="画像を取得できません"}
+ const img=document.getElementById(side+"-image"),placeholder=document.getElementById(side+"-image-placeholder");
+ if(!img||!placeholder)return;
+ img.hidden=true;placeholder.hidden=false;placeholder.textContent="画像なし";
+ if(!rental?.species?.id)return;
+ const slug=rental.species.id,selected=String(rental.sourceIndex);
+ placeholder.textContent="ドット絵を読み込み中…";
+ try{
+  const sprites=await getEmeraldSprites(slug);
+  const current=dataset.find(x=>String(x.sourceIndex)===String(document.getElementById(side+"-set").value));
+  if(!current||current.species.id!==slug||String(current.sourceIndex)!==selected)return;
+  const src=side==="defender"?(sprites.back||sprites.front):sprites.front;
+  if(!src)throw Error("sprite missing");
+  img.onload=()=>{img.hidden=false;placeholder.hidden=true};
+  img.onerror=()=>{img.hidden=true;placeholder.hidden=false;placeholder.textContent="画像なし"};
+  img.src=src;
+ }catch(e){placeholder.textContent="画像なし"}
 }
 function damageRankList(r){return (r.ranks||[]).filter(n=>(r.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&v.rank===n))}
 function damageAtStats(a,d,m,atk,def){
