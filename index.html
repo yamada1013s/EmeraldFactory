@@ -393,10 +393,21 @@ function fillBattleSets(side){
  showBattleInfo(side);
 }
 function showBattleInfo(side){
+ const typed=document.getElementById(side+"-species").value.trim().toLowerCase();
  const selected=document.getElementById(side+"-set").value;
  const rental=dataset.find(x=>String(x.sourceIndex)===String(selected));
  const target=document.getElementById(side+"-info");
- if(!rental){target.textContent="ポケモン名を入力すると、該当するレンタルセットが表示されます。";return}
+ if(!rental){
+  if(!typed){target.textContent="ポケモン名を入力すると、該当するレンタルセットが表示されます。";return}
+  const available=dataset.some(x=>{
+   const name=(x.species?.ja||"").toLowerCase(),id=(x.species?.id||"").toLowerCase();
+   return (name.includes(typed)||id.includes(typed))&&(x.levelModes||[]).includes(battleLevelMode);
+  });
+  target.textContent=available
+   ?"このランクには該当するレンタルセットがありません。ランク指定を「指定しない」にするか、別のランクを選択してください。"
+   :"このレベル区分では該当するポケモンをレンタルできません。候補一覧から選び直してください。";
+  return
+ }
  const moves=(rental.moves||[]).map(m=>m.ja||m.id).join("／");
  const types=[...new Set(rental.speciesData?.typeNames||[])].join("・")||"不明";
  const abilities=(rental.speciesData?.abilities||[]).map(a=>ABILITY_NAMES_JA[a.id]||a.name||a.id).join("・")||"不明";
@@ -449,7 +460,18 @@ function initializeBattleSelectors(){
  document.querySelectorAll("[data-battle-level]").forEach(button=>button.addEventListener("click",()=>{
   battleLevelMode=button.dataset.battleLevel;
   document.querySelectorAll("[data-battle-level]").forEach(b=>b.classList.toggle("active",b===button));
-  ["attacker","defender"].forEach(side=>fillBattleSets(side));
+  ["attacker","defender"].forEach(side=>{
+   const input=document.getElementById(side+"-species");
+   const typed=input.value.trim().toLowerCase();
+   if(typed){
+    const stillAvailable=dataset.some(x=>{
+     const name=(x.species?.ja||"").toLowerCase(),id=(x.species?.id||"").toLowerCase();
+     return (name.includes(typed)||id.includes(typed))&&(x.levelModes||[]).includes(battleLevelMode);
+    });
+    if(!stillAvailable)input.value="";
+   }
+   fillBattleSpecies(side);
+  });
   fillBattleMoveOptions();
  }));
 }
