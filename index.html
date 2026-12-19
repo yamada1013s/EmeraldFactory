@@ -603,7 +603,9 @@ function getMoveType(m){
 }
 function getBattleTypes(pokemon,ability){
  const weather=document.getElementById("battle-weather").value;
+ const weatherSuppressed=["attacker-ability","defender-ability"].some(id=>document.getElementById(id).value==="cloud_nine");
  if(ability==="forecast"&&pokemon.species?.id==="castform"){
+  if(weatherSuppressed)return ["TYPE_NORMAL"];
   if(weather==="sun")return ["TYPE_FIRE"];
   if(weather==="rain")return ["TYPE_WATER"];
   if(weather==="hail")return ["TYPE_ICE"];
@@ -698,7 +700,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  if(m.id==="pursuit"&&document.getElementById("defender-switching").checked)power*=2;
  if((m.id==="gust"||m.id==="twister")&&document.getElementById("defender-airborne").checked)power*=2;
  if((m.id==="earthquake"||m.id==="magnitude")&&document.getElementById("defender-underground").checked)power*=2;
- if(m.id==="surf"&&document.getElementById("defender-underwater").checked)power*=2;
+ if((m.id==="surf"||m.id==="whirlpool")&&document.getElementById("defender-underwater").checked)power*=2;
  if(m.id==="revenge"&&document.getElementById("attacker-was-hit").checked)power*=2;
  if(m.id==="focus-punch"&&document.getElementById("attacker-was-hit").checked)return {damage:0,effectiveness,stab,cls};
  if(m.id==="dream-eater"&&document.getElementById("defender-status").value!=="sleep")return {damage:0,effectiveness,stab,cls};
