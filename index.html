@@ -98,10 +98,40 @@ function baseStatTable(speciesData){
  if(!stats)return '<p class="stat">種族値データなし</p>';
  return '<table><tbody>'+Object.keys(STAT_NAMES).map(k=>'<tr><td>'+STAT_NAMES[k]+'</td><td>'+esc(stats[k])+'</td></tr>').join("")+'</tbody></table>';
 }
+const ABILITY_NAMES_JA={
+ arena_trap:"ありじごく",battle_armor:"カブトアーマー",blaze:"もうか",
+ chlorophyll:"ようりょくそ",clear_body:"クリアボディ",cloud_nine:"ノーてんき",
+ color_change:"へんしょく",compound_eyes:"ふくがん",cute_charm:"メロメロボディ",
+ damp:"しめりけ",early_bird:"はやおき",effect_spore:"ほうし",
+ flame_body:"ほのおのからだ",flash_fire:"もらいび",forecast:"てんきや",
+ guts:"こんじょう",huge_power:"ちからもち",hustle:"はりきり",
+ hyper_cutter:"かいりきバサミ",illuminate:"はっこう",immunity:"めんえき",
+ inner_focus:"せいしんりょく",insomnia:"ふみん",intimidate:"いかく",
+ keen_eye:"するどいめ",levitate:"ふゆう",lightning_rod:"ひらいしん",
+ limber:"じゅうなん",liquid_ooze:"ヘドロえき",magma_armor:"マグマのよろい",
+ magnet_pull:"じりょく",marvel_scale:"ふしぎなうろこ",minus:"マイナス",
+ natural_cure:"しぜんかいふく",oblivious:"どんかん",overgrow:"しんりょく",
+ own_tempo:"マイペース",pickup:"ものひろい",plus:"プラス",
+ poison_point:"どくのトゲ",pressure:"プレッシャー",pure_power:"ヨガパワー",
+ rain_dish:"あめうけざら",rock_head:"いしあたま",rough_skin:"さめはだ",
+ run_away:"にげあし",sand_stream:"すなおこし",sand_veil:"すながくれ",
+ serene_grace:"てんのめぐみ",shadow_tag:"かげふみ",shed_skin:"だっぴ",
+ shell_armor:"シェルアーマー",shield_dust:"りんぷん",soundproof:"ぼうおん",
+ speed_boost:"かそく",static:"せいでんき",stench:"あくしゅう",
+ sticky_hold:"ねんちゃく",sturdy:"がんじょう",suction_cups:"きゅうばん",
+ swarm:"むしのしらせ",swift_swim:"すいすい",synchronize:"シンクロ",
+ thick_fat:"あついしぼう",torrent:"げきりゅう",trace:"トレース",
+ truant:"なまけ",vital_spirit:"やるき",volt_absorb:"ちくでん",
+ water_absorb:"ちょすい",water_veil:"みずのベール",white_smoke:"しろいけむり",
+ wonder_guard:"ふしぎなまもり"
+};
 function abilityList(speciesData){
  const abilities=speciesData?.abilities||[];
  if(!abilities.length)return '<span class="stat">特性データなし</span>';
- return abilities.map(a=>'<span class="tag">'+esc(a.name||a.id)+' <small>('+esc(a.id)+')</small></span>').join("");
+ return abilities.map(a=>{
+  const name=ABILITY_NAMES_JA[a.id]||a.name||"日本語名未登録";
+  return '<span class="tag">'+esc(name)+'</span>';
+ }).join("");
 }
 const EV_STAT_NAMES={
  HP:"HP",ATTACK:"こうげき",DEFENSE:"ぼうぎょ",SPEED:"すばやさ",
