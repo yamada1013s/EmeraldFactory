@@ -167,7 +167,7 @@ body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
 <label>レンタルセット<select id="defender-set" style="width:100%"></select></label><label>特性<select id="defender-ability" style="width:100%"><option value="">特性補正なし／未指定</option></select></label><div id="defender-info" class="notice">ポケモンを選択してください。</div><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
 <label>こうげき<select id="defender-attack-stage"></select></label><label>ぼうぎょ<select id="defender-defense-stage"></select></label>
 <label>とくこう<select id="defender-spattack-stage"></select></label><label>とくぼう<select id="defender-spdefense-stage"></select></label>
-<label>すばやさ<select id="defender-speed-stage"></select></label><label>状態異常<select id="defender-status"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label>
+<label>すばやさ<select id="defender-speed-stage"></select></label><label>状態異常<select id="defender-status"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="toxic">もうどく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label>
 <label>残りHP（%）<input id="defender-hp-percent" type="number" min="1" max="100" value="100"></label></div>
 <div class="defender-screens"><label><input type="checkbox" id="battle-reflect"> リフレクター</label><label><input type="checkbox" id="battle-light-screen"> ひかりのかべ</label></div></div><div class="defender-results"><h4>被ダメージ・HP</h4><div id="damage-results" class="notice">攻撃側・防御側・技を選択すると計算結果が表示されます。</div></div></section></div>
 <p class="notice" id="damage-status">個体値範囲と乱数幅を含む暫定計算です。未対応の特性・道具・技固有効果は結果に注記します。</p>
@@ -569,7 +569,7 @@ function movePowerCandidates(m){
 }
 function getMoveType(m){
  const weather=document.getElementById("battle-weather").value;
- if(m.id==="weather-ball"&&weather!=="clear")return ({sun:"TYPE_FIRE",rain:"TYPE_WATER",sand:"TYPE_ROCK",hail:"TYPE_ICE"})[weather]||m.moveData.type;
+ if(m.id==="weather-ball"&&weather!=="none")return ({sun:"TYPE_FIRE",rain:"TYPE_WATER",sand:"TYPE_ROCK",hail:"TYPE_ICE"})[weather]||m.moveData.type;
  return m.moveData.type;
 }
 function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powerOverride=null,typeOverride=null){
@@ -631,7 +631,8 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
   const count=Math.max(1,Math.min(5,Number(document.getElementById("attacker-move-chain-count").value)||1));
   power=m.id==="fury-cutter"?Math.min(160,m.moveData.power*Math.pow(2,count-1)):m.moveData.power*Math.pow(2,count-1);
  }
- if(m.id==="weather-ball"&&document.getElementById("battle-weather").value!=="clear")power*=2;
+ if(m.id==="weather-ball"&&document.getElementById("battle-weather").value!=="none")power*=2;
+ if(power<=0)return {damage:0,effectiveness:0,stab:false,cls};
  if(attackAbility==="flash_fire"&&document.getElementById("attacker-flash-fire-boost").checked&&type==="TYPE_FIRE")power=Math.floor(power*1.5);
  if(maxHpForAbility!==null){
   const currentHp=Math.floor(maxHpForAbility*attackerHpPercent/100);
