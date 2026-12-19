@@ -65,7 +65,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
  </div>
  <div id="damage" class="hidden">
   <h2>ダメージ計算</h2>
-  <p class="notice">まずは攻撃側・防御側のレンタルセットを選択します。ダメージ値は計算仕様の検証が完了してから表示します。</p>
+  <p class="notice">攻撃側・防御側のポケモンを入力検索し、必要に応じてランクまたはレンタルセットを指定します。ダメージ値は計算仕様の検証が完了してから表示します。</p>
   <div class="tabs" id="battle-level-tabs" style="margin:12px 0">
    <button class="active" data-battle-level="Lv.50">Lv.50</button>
    <button data-battle-level="オープンレベル">オープンレベル</button>
@@ -73,14 +73,14 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
   <div class="detail-grid">
    <section class="detail-box">
     <h3>攻撃側</h3>
-    <label>ポケモン名で検索<br><input id="attacker-species" list="attacker-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="attacker-species-list"></datalist></label>
+    <label>ポケモン名で検索（部分一致）<br><input id="attacker-species" list="attacker-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="attacker-species-list"></datalist></label>
     <label>ランク（任意）<select id="attacker-rank" style="width:100%"><option value="all">指定しない</option><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select></label>
     <label>レンタルセット<br><select id="attacker-set" style="width:100%"></select></label>
     <div id="attacker-info" class="notice">ポケモンを選択してください。</div>
    </section>
    <section class="detail-box">
     <h3>防御側</h3>
-    <label>ポケモン名で検索<br><input id="defender-species" list="defender-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="defender-species-list"></datalist></label>
+    <label>ポケモン名で検索（部分一致）<br><input id="defender-species" list="defender-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="defender-species-list"></datalist></label>
     <label>ランク（任意）<select id="defender-rank" style="width:100%"><option value="all">指定しない</option><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select></label>
     <label>レンタルセット<br><select id="defender-set" style="width:100%"></select></label>
     <div id="defender-info" class="notice">ポケモンを選択してください。</div>
@@ -334,9 +334,9 @@ function rentalsForBattle(side){
  if(!typed)return [];
  return dataset.filter(x=>{
   const name=(x.species?.ja||"").toLowerCase(),id=(x.species?.id||"").toLowerCase();
-  return (name===typed||id===typed)&&
+  return (name.includes(typed)||id.includes(typed))&&
    (x.levelModes||[]).includes(battleLevelMode)&&
-   (rank==="all"||(x.ranks||[]).map(String).includes(rank));
+   (rank==="all"||(x.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&String(v.rank)===rank));
  });
 }
 function fillBattleSpecies(side){
