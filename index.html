@@ -618,7 +618,7 @@ function applyPartySlot(side){
  fillBattleSets(side);
  const set=document.getElementById(side+"-set");
  if(slot.set&&[...set.options].some(o=>o.value===slot.set))set.value=slot.set;
- ["attack-stage","defense-stage","spattack-stage","spdefense-stage","speed-stage","status"].forEach(field=>{const el=document.getElementById(side+"-"+field);if(el)el.value=slot[field.replace("-","")]??slot[field.replace("-","")]??"0"});
+ [["attack-stage","attackStage"],["defense-stage","defenseStage"],["spattack-stage","spattackStage"],["spdefense-stage","spdefenseStage"],["speed-stage","speedStage"],["status","status"]].forEach(([field,key])=>{const el=document.getElementById(side+"-"+field);if(el)el.value=slot[key]??(field==="status"?"none":"0")});
  if(side==="defender")document.getElementById("defender-hp-percent").value=slot.hpPercent||"100";
  showBattleInfo(side);
  if(side==="attacker"){fillBattleMoveOptions();const move=document.getElementById("battle-move");if([...move.options].some(o=>o.value===String(slot.move)))move.value=String(slot.move);showBattleMoveInfo()}
