@@ -54,30 +54,34 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
   <button data-tab="about">使い方・仕様</button>
  </div>
  <div id="search">
+  <div class="tabs" id="search-level-tabs" style="margin-bottom:12px">
+   <button class="active" data-search-level="Lv.50">Lv.50</button>
+   <button data-search-level="オープンレベル">オープンレベル</button>
+  </div>
   <div class="controls" style="margin-bottom:13px">
-   <input id="q" placeholder="ポケモン名・技名・持ち物で検索">
-   <select id="level"><option value="all">レベル区分：すべて</option><option>Lv.50</option><option>オープンレベル</option></select>
-   <select id="tier"><option value="all">ランク：すべて</option><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select>
+   <input id="q" type="search" placeholder="ポケモン名・技名・持ち物を入力して検索">
   </div>
   <div id="results" class="empty">データを読み込んでいます。</div>
  </div>
  <div id="damage" class="hidden">
   <h2>ダメージ計算</h2>
   <p class="notice">まずは攻撃側・防御側のレンタルセットを選択します。ダメージ値は計算仕様の検証が完了してから表示します。</p>
-  <div class="controls" style="margin:12px 0">
-   <label>レベル区分 <select id="battle-level"><option>Lv.50</option><option>オープンレベル</option></select></label>
-   <label>ランク <select id="battle-rank"><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select></label>
+  <div class="tabs" id="battle-level-tabs" style="margin:12px 0">
+   <button class="active" data-battle-level="Lv.50">Lv.50</button>
+   <button data-battle-level="オープンレベル">オープンレベル</button>
   </div>
   <div class="detail-grid">
    <section class="detail-box">
     <h3>攻撃側</h3>
-    <label>ポケモン<br><select id="attacker-species" style="width:100%"></select></label>
+    <label>ポケモン名で検索<br><input id="attacker-species" list="attacker-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="attacker-species-list"></datalist></label>
+    <label>ランク（任意）<select id="attacker-rank" style="width:100%"><option value="all">指定しない</option><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select></label>
     <label>レンタルセット<br><select id="attacker-set" style="width:100%"></select></label>
     <div id="attacker-info" class="notice">ポケモンを選択してください。</div>
    </section>
    <section class="detail-box">
     <h3>防御側</h3>
-    <label>ポケモン<br><select id="defender-species" style="width:100%"></select></label>
+    <label>ポケモン名で検索<br><input id="defender-species" list="defender-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="defender-species-list"></datalist></label>
+    <label>ランク（任意）<select id="defender-rank" style="width:100%"><option value="all">指定しない</option><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select></label>
     <label>レンタルセット<br><select id="defender-set" style="width:100%"></select></label>
     <div id="defender-info" class="notice">ポケモンを選択してください。</div>
    </section>
@@ -89,7 +93,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
   <ul>
    <li>レンタルセット882件を同梱データから自動で読み込みます。</li>
    <li>ポケモン名・技名・持ち物で検索できます。</li>
-   <li>Lv.50／オープンレベル、ランクで絞り込めます。</li>
+   <li>Lv.50／オープンレベルをタブで切り替え、名前・技・持ち物を入力検索できます。</li>
    <li>各セットの詳細から、個体値範囲を反映した実数値の最低値・最高値を確認できます。</li>
    <li>JSONの読み込みと書き出しは、バックアップ・差し替え用です。</li>
   </ul>
@@ -298,20 +302,18 @@ function moveTable(moves){
 function render(){
  document.getElementById("count").textContent="登録セット："+dataset.length+"件";
  const q=document.getElementById("q").value.trim().toLowerCase();
- const lv=document.getElementById("level").value,tier=document.getElementById("tier").value;
+ const lv=searchLevelMode;
  const rows=dataset.filter(x=>{
   const blob=[x.species?.ja,x.species?.id,...(x.moves||[]).flatMap(m=>[m.ja,m.id]),x.item?.ja,x.item?.id,x.nature?.ja,x.nature?.id,...(x.speciesData?.abilities||[]).flatMap(a=>[a.name,a.id])].join(" ").toLowerCase();
-  return (!q||blob.includes(q))&&(lv==="all"||(x.levelModes||[]).includes(lv))&&(tier==="all"||(x.ranks||[]).map(String).includes(tier));
+  return (!q||blob.includes(q))&&(x.levelModes||[]).includes(lv);
  });
  const el=document.getElementById("results");
  if(!rows.length){el.className="empty";el.textContent=loaded?"条件に一致するセットはありません。":"データを読み込んでいます。";return}
  el.className="grid";
  el.innerHTML=rows.slice(0,300).map(x=>{
   const moveTags=(x.moves||[]).map(m=>'<span class="tag">'+esc(m.ja||m.id)+'</span>').join("");
-  const modes=(x.levelModes||[]).map(mode=>{
-   const ranks=(x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===mode&&v.rank===rank));
-   return '<div><strong>'+esc(mode)+'</strong></div>'+ranks.map(rank=>'<details><summary>ランク'+rank+'：実数値を見る</summary>'+statTable(x,mode,rank)+'</details>').join("");
-  }).join("");
+  const ranks=(x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===lv&&v.rank===rank));
+  const modes='<div><strong>'+esc(lv)+'</strong></div>'+ranks.map(rank=>'<details><summary>ランク'+rank+'：実数値を見る</summary>'+statTable(x,lv,rank)+'</details>').join("");
   const types=[...new Set(x.speciesData?.typeNames||[])].join("・")||"不明";
   const detail='<details><summary>セット詳細を開く</summary><div class="detail-grid">'+
    '<section class="detail-box"><h4>種族値</h4>'+baseStatTable(x.speciesData)+'</section>'+
@@ -320,32 +322,35 @@ function render(){
    '<section class="detail-box"><h4>努力値配分</h4>'+effortValueTable(x.evSpread)+'<p class="stat">合計 '+esc(x.evSpread?.totalAssigned??"不明")+' / 510</p></section>'+
    '<section class="detail-box" style="grid-column:1/-1"><h4>技の詳細</h4>'+moveTable(x.moves)+'</section>'+
    '</div></details>';
-  return '<article class="card"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3><div class="stat">元データ番号：'+esc(x.sourceIndex)+'</div><p>'+moveTags+'</p><div>タイプ：'+esc(types)+'</div><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+' ／ 性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">出現：'+esc((x.levelModes||[]).join("・"))+' ／ ランク：'+esc((x.ranks||[]).join("・"))+'</div>'+detail+'<hr>'+modes+'</article>';
+  return '<article class="card"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3><div class="stat">元データ番号：'+esc(x.sourceIndex)+'</div><p>'+moveTags+'</p><div>タイプ：'+esc(types)+'</div><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+' ／ 性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">出現：'+esc((x.levelModes||[]).join("・"))+' ／ ランク：'+esc((x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===lv&&v.rank===rank)).join("・"))+'</div>'+detail+'<hr>'+modes+'</article>';
  }).join("");
  if(rows.length>300)el.insertAdjacentHTML("beforeend",'<p class="stat">表示は先頭300件まで（該当'+rows.length+'件）。検索条件を追加してください。</p>');
 }
+let searchLevelMode="Lv.50";
+let battleLevelMode="Lv.50";
 function rentalsForBattle(side){
- const speciesId=document.getElementById(side+"-species").value;
- const levelMode=document.getElementById("battle-level").value;
- const rank=Number(document.getElementById("battle-rank").value);
- return dataset.filter(x=>x.species?.id===speciesId&&
-  (x.levelModes||[]).includes(levelMode)&&
-  (x.ranks||[]).includes(rank));
+ const typed=document.getElementById(side+"-species").value.trim().toLowerCase();
+ const rank=document.getElementById(side+"-rank").value;
+ if(!typed)return [];
+ return dataset.filter(x=>{
+  const name=(x.species?.ja||"").toLowerCase(),id=(x.species?.id||"").toLowerCase();
+  return (name===typed||id===typed)&&
+   (x.levelModes||[]).includes(battleLevelMode)&&
+   (rank==="all"||(x.ranks||[]).map(String).includes(rank));
+ });
 }
 function fillBattleSpecies(side){
- const select=document.getElementById(side+"-species");
- const previous=select.value;
  const names=new Map();
  dataset.forEach(x=>{if(x.species?.id)names.set(x.species.id,x.species.ja||x.species.id)});
- select.innerHTML=[...names.entries()].sort((a,b)=>a[1].localeCompare(b[1],"ja"))
-  .map(([id,name])=>'<option value="'+esc(id)+'">'+esc(name)+'</option>').join("");
- if(names.has(previous))select.value=previous;
+ document.getElementById(side+"-species-list").innerHTML=[...names.entries()]
+  .sort((a,b)=>a[1].localeCompare(b[1],"ja"))
+  .map(([id,name])=>'<option value="'+esc(name)+'"></option><option value="'+esc(id)+'"></option>').join("");
  fillBattleSets(side);
 }
 function fillBattleSets(side){
  const select=document.getElementById(side+"-set");
  const matches=rentalsForBattle(side);
- select.innerHTML=matches.map(x=>'<option value="'+x.sourceIndex+'">セット '+x.sourceIndex+' ／ '+(x.moves||[]).map(m=>esc(m.ja||m.id)).join("・")+'</option>').join("");
+ select.innerHTML=matches.map(x=>'<option value="'+x.sourceIndex+'">ランク'+(x.ranks||[]).filter(r=>(x.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&v.rank===r)).join("/")+' ／ セット '+x.sourceIndex+' ／ '+(x.moves||[]).map(m=>esc(m.ja||m.id)).join("・")+'</option>').join("");
  if(!matches.length)select.innerHTML='<option value="">該当セットなし</option>';
  showBattleInfo(side);
 }
@@ -353,24 +358,31 @@ function showBattleInfo(side){
  const selected=document.getElementById(side+"-set").value;
  const rental=dataset.find(x=>String(x.sourceIndex)===String(selected));
  const target=document.getElementById(side+"-info");
- if(!rental){target.textContent="このレベル区分・ランクに該当するセットはありません。";return}
+ if(!rental){target.textContent="ポケモン名を入力すると、該当するレンタルセットが表示されます。";return}
  const moves=(rental.moves||[]).map(m=>m.ja||m.id).join("／");
  const types=[...new Set(rental.speciesData?.typeNames||[])].join("・")||"不明";
  const abilities=(rental.speciesData?.abilities||[]).map(a=>ABILITY_NAMES_JA[a.id]||a.name||a.id).join("・")||"不明";
- let statsText="";
- try{
-  const stats=calculateRentalStatsRange(rental,document.getElementById("battle-level").value,Number(document.getElementById("battle-rank").value));
-  statsText='<p>実数値（最低～最高）：HP '+stats.statRanges.hp.min+'～'+stats.statRanges.hp.max+' ／ 攻撃 '+stats.statRanges.attack.min+'～'+stats.statRanges.attack.max+' ／ 防御 '+stats.statRanges.defense.min+'～'+stats.statRanges.defense.max+' ／ 特攻 '+stats.statRanges.spAttack.min+'～'+stats.statRanges.spAttack.max+' ／ 特防 '+stats.statRanges.spDefense.min+'～'+stats.statRanges.spDefense.max+' ／ 素早さ '+stats.statRanges.speed.min+'～'+stats.statRanges.speed.max+'</p>';
- }catch(e){statsText='<p>実数値を表示できません。</p>'}
+ const rank=document.getElementById(side+"-rank").value;
+ const availableRanks=(rental.ranks||[]).filter(r=>(rental.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&v.rank===r));
+ let statsText='<p class="notice">このセットの対象ランク：'+availableRanks.join("・")+'。ランク未指定の場合、実数値は確定しません。</p>';
+ if(rank!=="all"&&availableRanks.map(String).includes(rank)){
+  try{
+   const stats=calculateRentalStatsRange(rental,battleLevelMode,Number(rank));
+   statsText='<p>実数値（最低～最高）：HP '+stats.statRanges.hp.min+'～'+stats.statRanges.hp.max+' ／ 攻撃 '+stats.statRanges.attack.min+'～'+stats.statRanges.attack.max+' ／ 防御 '+stats.statRanges.defense.min+'～'+stats.statRanges.defense.max+' ／ 特攻 '+stats.statRanges.spAttack.min+'～'+stats.statRanges.spAttack.max+' ／ 特防 '+stats.statRanges.spDefense.min+'～'+stats.statRanges.spDefense.max+' ／ 素早さ '+stats.statRanges.speed.min+'～'+stats.statRanges.speed.max+'</p>';
+  }catch(e){statsText='<p>実数値を表示できません。</p>'}
+ }
  target.innerHTML='<p><strong>タイプ：</strong>'+esc(types)+'</p><p><strong>特性候補：</strong>'+esc(abilities)+'</p><p><strong>持ち物：</strong>'+esc(rental.item?.ja||"なし")+'</p><p><strong>技：</strong>'+esc(moves)+'</p>'+statsText;
 }
 function initializeBattleSelectors(){
  ["attacker","defender"].forEach(side=>{
-  document.getElementById(side+"-species").addEventListener("change",()=>fillBattleSets(side));
+  document.getElementById(side+"-species").addEventListener("input",()=>fillBattleSets(side));
+  document.getElementById(side+"-rank").addEventListener("change",()=>fillBattleSets(side));
   document.getElementById(side+"-set").addEventListener("change",()=>showBattleInfo(side));
   fillBattleSpecies(side);
  });
- ["battle-level","battle-rank"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{
+ document.querySelectorAll("[data-battle-level]").forEach(button=>button.addEventListener("click",()=>{
+  battleLevelMode=button.dataset.battleLevel;
+  document.querySelectorAll("[data-battle-level]").forEach(b=>b.classList.toggle("active",b===button));
   ["attacker","defender"].forEach(side=>fillBattleSets(side));
  }));
 }
@@ -401,7 +413,12 @@ document.getElementById("export").onclick=()=>{
  const blob=new Blob([JSON.stringify({format:"emerald-factory-dataset-v1",records:dataset},null,2)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="emerald-factory-data.json";a.click();URL.revokeObjectURL(a.href);
 };
-["q","level","tier"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+document.getElementById("q").addEventListener("input",render);
+document.querySelectorAll("[data-search-level]").forEach(button=>button.addEventListener("click",()=>{
+ searchLevelMode=button.dataset.searchLevel;
+ document.querySelectorAll("[data-search-level]").forEach(b=>b.classList.toggle("active",b===button));
+ render();
+}));
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
  ["search","damage","about"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab));
