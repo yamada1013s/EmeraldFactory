@@ -28,6 +28,8 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
 .detail-box h4{margin:0 0 8px;font-size:.95rem;color:#244c37}
 .move-table{font-size:.84rem}.move-table th,.move-table td{padding:6px 4px;vertical-align:top}
 .pill{display:inline-block;border-radius:6px;background:#edf4ed;padding:2px 6px;font-size:.78rem}
+.detail-box label{display:block;margin:9px 0;line-height:1.7}.detail-box input[type="checkbox"]{width:auto;min-width:0;vertical-align:middle}.detail-box select{margin-top:4px}.move-choice{font-weight:600;color:#244c37}
+
 
 @media(max-width:600px){header{padding:18px}main{margin:14px auto}.panel{padding:13px}}
 </style>
@@ -86,7 +88,36 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
     <div id="defender-info" class="notice">ポケモンを選択してください。</div>
    </section>
   </div>
-  <p class="notice">現在はセット選択画面の段階です。技・能力ランク・状態異常・天候・特性・道具などの条件とダメージ計算は、第三世代の仕様確認後に追加します。</p>
+  <section class="detail-box" style="margin-top:14px">
+   <h3>攻撃技</h3>
+   <label>使用する技<br><select id="battle-move" style="width:100%"><option value="">先に攻撃側のレンタルセットを選択してください</option></select></label>
+   <div id="battle-move-info" class="notice">攻撃側セットに含まれる技から選択します。</div>
+  </section>
+  <h3 style="margin-top:18px">戦闘条件</h3>
+  <div class="detail-grid">
+   <section class="detail-box">
+    <h4>能力ランク</h4>
+    <label>攻撃側の攻撃／特攻ランク<br><select id="attacker-stage" style="width:100%"><option value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="0">+0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option></select></label>
+    <label>防御側の防御／特防ランク<br><select id="defender-stage" style="width:100%"><option value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="0">+0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option></select></label>
+   </section>
+   <section class="detail-box">
+    <h4>状態・HP</h4>
+    <label>攻撃側の状態異常<br><select id="attacker-status" style="width:100%"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label>
+    <label>攻撃側の残りHP<br><select id="attacker-hp" style="width:100%"><option value="100">100%</option><option value="75">75%</option><option value="50">50%</option><option value="33">約1/3</option><option value="25">25%</option><option value="1">瀕死寸前</option></select></label>
+   </section>
+   <section class="detail-box">
+    <h4>天候・急所</h4>
+    <label>天候<br><select id="battle-weather" style="width:100%"><option value="none">なし</option><option value="sun">ひざしがつよい</option><option value="rain">あめ</option><option value="sand">すなあらし</option><option value="hail">あられ</option></select></label>
+    <label><input type="checkbox" id="battle-critical"> 急所に当たった場合として計算</label>
+   </section>
+   <section class="detail-box">
+    <h4>防御側の補助</h4>
+    <label><input type="checkbox" id="battle-reflect"> リフレクター</label><br>
+    <label><input type="checkbox" id="battle-light-screen"> ひかりのかべ</label><br>
+    <label><input type="checkbox" id="defender-statused"> 防御側は状態異常</label>
+   </section>
+  </div>
+  <p class="notice" id="damage-status">入力欄を追加しました。ダメージ計算結果は、第三世代の計算処理と照合テストが完了してから表示します。</p>
  </div>
  <div id="about" class="hidden">
   <h2>使い方・仕様</h2>
@@ -380,11 +411,37 @@ function showBattleInfo(side){
  }
  target.innerHTML='<p><strong>タイプ：</strong>'+esc(types)+'</p><p><strong>特性候補：</strong>'+esc(abilities)+'</p><p><strong>持ち物：</strong>'+esc(rental.item?.ja||"なし")+'</p><p><strong>技：</strong>'+esc(moves)+'</p>'+statsText;
 }
+function fillBattleMoveOptions(){
+ const select=document.getElementById("battle-move");
+ const info=document.getElementById("battle-move-info");
+ const source=document.getElementById("attacker-set").value;
+ const rental=dataset.find(x=>String(x.sourceIndex)===String(source));
+ const previous=select.value;
+ if(!rental){select.innerHTML='<option value="">攻撃側のセットを選択してください</option>';info.textContent="攻撃側セットに含まれる技から選択します。";return}
+ select.innerHTML=(rental.moves||[]).map((m,i)=>{
+  const d=m.moveData||{};
+  const cls=d.damageClass==="physical"?"物理":d.damageClass==="special"?"特殊":"変化";
+  return '<option value="'+i+'">'+esc(m.ja||m.id)+'（'+esc(d.typeJa||"タイプ不明")+'・'+cls+'）</option>';
+ }).join("");
+ if(previous&&Number(previous)<(rental.moves||[]).length)select.value=previous;
+ showBattleMoveInfo();
+}
+function showBattleMoveInfo(){
+ const source=document.getElementById("attacker-set").value;
+ const rental=dataset.find(x=>String(x.sourceIndex)===String(source));
+ const index=Number(document.getElementById("battle-move").value);
+ const move=rental?.moves?.[index];
+ const info=document.getElementById("battle-move-info");
+ if(!move){info.textContent="技を選択してください。";return}
+ const d=move.moveData||{};
+ const cls=d.damageClass==="physical"?"物理":d.damageClass==="special"?"特殊":"変化";
+ info.innerHTML='<span class="move-choice">'+esc(move.ja||move.id)+'</span> ／ '+esc(d.typeJa||"タイプ不明")+' ／ '+cls+' ／ 威力 '+(d.power>0?d.power:"—")+' ／ 命中 '+(d.accuracy===0?"必中扱い":(d.accuracy??"不明")+"%");
+}
 function initializeBattleSelectors(){
  ["attacker","defender"].forEach(side=>{
   document.getElementById(side+"-species").addEventListener("input",()=>fillBattleSets(side));
   document.getElementById(side+"-rank").addEventListener("change",()=>fillBattleSets(side));
-  document.getElementById(side+"-set").addEventListener("change",()=>showBattleInfo(side));
+  document.getElementById(side+"-set").addEventListener("change",()=>{showBattleInfo(side);if(side==="attacker")fillBattleMoveOptions()});
   fillBattleSpecies(side);
  });
  document.querySelectorAll("[data-battle-level]").forEach(button=>button.addEventListener("click",()=>{
