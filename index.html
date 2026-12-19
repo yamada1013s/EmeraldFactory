@@ -63,8 +63,26 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
  </div>
  <div id="damage" class="hidden">
   <h2>ダメージ計算</h2>
-  <p>計算エンジンの基礎処理は実装済みですが、第三世代の特性・道具・天候・乱数・技ごとの特殊処理を含めた検証がまだ完了していません。</p>
-  <p class="notice">誤ったダメージ値を表示しないため、対戦条件を指定する計算画面は、計算仕様の検証後に接続します。</p>
+  <p class="notice">まずは攻撃側・防御側のレンタルセットを選択します。ダメージ値は計算仕様の検証が完了してから表示します。</p>
+  <div class="controls" style="margin:12px 0">
+   <label>レベル区分 <select id="battle-level"><option>Lv.50</option><option>オープンレベル</option></select></label>
+   <label>ランク <select id="battle-rank"><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select></label>
+  </div>
+  <div class="detail-grid">
+   <section class="detail-box">
+    <h3>攻撃側</h3>
+    <label>ポケモン<br><select id="attacker-species" style="width:100%"></select></label>
+    <label>レンタルセット<br><select id="attacker-set" style="width:100%"></select></label>
+    <div id="attacker-info" class="notice">ポケモンを選択してください。</div>
+   </section>
+   <section class="detail-box">
+    <h3>防御側</h3>
+    <label>ポケモン<br><select id="defender-species" style="width:100%"></select></label>
+    <label>レンタルセット<br><select id="defender-set" style="width:100%"></select></label>
+    <div id="defender-info" class="notice">ポケモンを選択してください。</div>
+   </section>
+  </div>
+  <p class="notice">現在はセット選択画面の段階です。技・能力ランク・状態異常・天候・特性・道具などの条件とダメージ計算は、第三世代の仕様確認後に追加します。</p>
  </div>
  <div id="about" class="hidden">
   <h2>使い方・仕様</h2>
@@ -306,6 +324,56 @@ function render(){
  }).join("");
  if(rows.length>300)el.insertAdjacentHTML("beforeend",'<p class="stat">表示は先頭300件まで（該当'+rows.length+'件）。検索条件を追加してください。</p>');
 }
+function rentalsForBattle(side){
+ const speciesId=document.getElementById(side+"-species").value;
+ const levelMode=document.getElementById("battle-level").value;
+ const rank=Number(document.getElementById("battle-rank").value);
+ return dataset.filter(x=>x.species?.id===speciesId&&
+  (x.levelModes||[]).includes(levelMode)&&
+  (x.ranks||[]).includes(rank));
+}
+function fillBattleSpecies(side){
+ const select=document.getElementById(side+"-species");
+ const previous=select.value;
+ const names=new Map();
+ dataset.forEach(x=>{if(x.species?.id)names.set(x.species.id,x.species.ja||x.species.id)});
+ select.innerHTML=[...names.entries()].sort((a,b)=>a[1].localeCompare(b[1],"ja"))
+  .map(([id,name])=>'<option value="'+esc(id)+'">'+esc(name)+'</option>').join("");
+ if(names.has(previous))select.value=previous;
+ fillBattleSets(side);
+}
+function fillBattleSets(side){
+ const select=document.getElementById(side+"-set");
+ const matches=rentalsForBattle(side);
+ select.innerHTML=matches.map(x=>'<option value="'+x.sourceIndex+'">セット '+x.sourceIndex+' ／ '+(x.moves||[]).map(m=>esc(m.ja||m.id)).join("・")+'</option>').join("");
+ if(!matches.length)select.innerHTML='<option value="">該当セットなし</option>';
+ showBattleInfo(side);
+}
+function showBattleInfo(side){
+ const selected=document.getElementById(side+"-set").value;
+ const rental=dataset.find(x=>String(x.sourceIndex)===String(selected));
+ const target=document.getElementById(side+"-info");
+ if(!rental){target.textContent="このレベル区分・ランクに該当するセットはありません。";return}
+ const moves=(rental.moves||[]).map(m=>m.ja||m.id).join("／");
+ const types=[...new Set(rental.speciesData?.typeNames||[])].join("・")||"不明";
+ const abilities=(rental.speciesData?.abilities||[]).map(a=>ABILITY_NAMES_JA[a.id]||a.name||a.id).join("・")||"不明";
+ let statsText="";
+ try{
+  const stats=calculateRentalStatsRange(rental,document.getElementById("battle-level").value,Number(document.getElementById("battle-rank").value));
+  statsText='<p>実数値（最低～最高）：HP '+stats.statRanges.hp.min+'～'+stats.statRanges.hp.max+' ／ 攻撃 '+stats.statRanges.attack.min+'～'+stats.statRanges.attack.max+' ／ 防御 '+stats.statRanges.defense.min+'～'+stats.statRanges.defense.max+' ／ 特攻 '+stats.statRanges.spAttack.min+'～'+stats.statRanges.spAttack.max+' ／ 特防 '+stats.statRanges.spDefense.min+'～'+stats.statRanges.spDefense.max+' ／ 素早さ '+stats.statRanges.speed.min+'～'+stats.statRanges.speed.max+'</p>';
+ }catch(e){statsText='<p>実数値を表示できません。</p>'}
+ target.innerHTML='<p><strong>タイプ：</strong>'+esc(types)+'</p><p><strong>特性候補：</strong>'+esc(abilities)+'</p><p><strong>持ち物：</strong>'+esc(rental.item?.ja||"なし")+'</p><p><strong>技：</strong>'+esc(moves)+'</p>'+statsText;
+}
+function initializeBattleSelectors(){
+ ["attacker","defender"].forEach(side=>{
+  document.getElementById(side+"-species").addEventListener("change",()=>fillBattleSets(side));
+  document.getElementById(side+"-set").addEventListener("change",()=>showBattleInfo(side));
+  fillBattleSpecies(side);
+ });
+ ["battle-level","battle-rank"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{
+  ["attacker","defender"].forEach(side=>fillBattleSets(side));
+ }));
+}
 async function loadBundledData(){
  const message=document.getElementById("load-message");
  try{
@@ -315,6 +383,7 @@ async function loadBundledData(){
   if(!Array.isArray(parsed))throw new Error("JSONの形式が違います");
   dataset=parsed;loaded=true;message.textContent="同梱データを読み込みました。";
   render();
+  initializeBattleSelectors();
  }catch(err){
   loaded=false;message.textContent="自動読み込みに失敗しました："+err.message+"。ローカルサーバー経由で開いているか確認してください。";
   document.getElementById("results").textContent="データを読み込めませんでした。";
