@@ -83,7 +83,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
 <label>残りHP（%）<input id="defender-hp-percent" type="number" min="1" max="100" value="100"></label></div>
 <div class="defender-results"><h4>被ダメージ・HP</h4><div id="damage-results" class="notice">攻撃側・防御側・技を選択すると計算結果が表示されます。</div></div></div></section></div>
 <section class="detail-box move-box"><h3>使用する技</h3><label>攻撃側の技<select id="battle-move"><option value="">先に攻撃側のレンタルセットを選択してください</option></select></label><div id="battle-move-info" class="notice">攻撃側セットに含まれる技から選択します。</div></section>
-<section class="detail-box" style="margin-top:14px"><h3>使用する技</h3><label>攻撃側の技<select id="battle-move" style="width:100%"><option value="">先に攻撃側のレンタルセットを選択してください</option></select></label><div id="battle-move-info" class="notice">攻撃側セットに含まれる技から選択します。</div></section>
+
 <h3 style="margin-top:18px">場の条件</h3><div class="detail-grid"><section class="detail-box"><label>天候<select id="battle-weather" style="width:100%"><option value="none">なし</option><option value="sun">ひざしがつよい</option><option value="rain">あめ</option><option value="sand">すなあらし</option><option value="hail">あられ</option></select></label><label><input type="checkbox" id="battle-critical"> 急所に当たった場合</label></section><section class="detail-box"><label><input type="checkbox" id="battle-reflect"> リフレクター</label><br><label><input type="checkbox" id="battle-light-screen"> ひかりのかべ</label></section></div>
 <p class="notice" id="damage-status">個体値範囲と乱数幅を含む暫定計算です。未対応の特性・道具・技固有効果は結果に注記します。</p>
 </div>
@@ -506,8 +506,12 @@ function bindDamageInputs(){["attacker-attack-stage","attacker-spattack-stage","
 function populateStageSelectors(){["attacker-attack-stage","attacker-spattack-stage","attacker-defense-stage","attacker-spdefense-stage","attacker-speed-stage","defender-attack-stage","defender-spattack-stage","defender-defense-stage","defender-spdefense-stage","defender-speed-stage"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=[0,-1,-2,-3,-4,-5,-6,1,2,3,4,5,6].map(n=>'<option value="'+n+'">'+(n>0?"+"+n:n===0?"±0":n)+'</option>').join("")})}
 function swapBattleSides(){
  const fields=["species","rank","set","attack-stage","defense-stage","spattack-stage","spdefense-stage","speed-stage","status"];
+ const wantedAttackerSet=document.getElementById("defender-set").value,wantedDefenderSet=document.getElementById("attacker-set").value;
  fields.forEach(field=>{const a=document.getElementById("attacker-"+field),d=document.getElementById("defender-"+field);if(!a||!d)return;const v=a.value;a.value=d.value;d.value=v});
  ["attacker","defender"].forEach(side=>fillBattleSets(side));
+ const as=document.getElementById("attacker-set"),ds=document.getElementById("defender-set");
+ if([...as.options].some(o=>o.value===wantedAttackerSet))as.value=wantedAttackerSet;
+ if([...ds.options].some(o=>o.value===wantedDefenderSet))ds.value=wantedDefenderSet;
  ["attacker","defender"].forEach(side=>showBattleInfo(side));
  fillBattleMoveOptions();renderDamageResults();
 }
