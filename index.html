@@ -444,10 +444,13 @@ function initializeBattleSelectors(){
   document.getElementById(side+"-set").addEventListener("change",()=>{showBattleInfo(side);if(side==="attacker")fillBattleMoveOptions()});
   fillBattleSpecies(side);
  });
+ document.getElementById("battle-move").addEventListener("change",showBattleMoveInfo);
+ fillBattleMoveOptions();
  document.querySelectorAll("[data-battle-level]").forEach(button=>button.addEventListener("click",()=>{
   battleLevelMode=button.dataset.battleLevel;
   document.querySelectorAll("[data-battle-level]").forEach(b=>b.classList.toggle("active",b===button));
   ["attacker","defender"].forEach(side=>fillBattleSets(side));
+  fillBattleMoveOptions();
  }));
 }
 async function loadBundledData(){
