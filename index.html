@@ -644,7 +644,8 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  atk=applyStatStage(atk,critical?Math.max(0,attackStage):attackStage);
  def=applyStatStage(def,critical?Math.min(0,defenseStage):defenseStage);
  const foresight=document.getElementById("defender-foresight").checked&&(type==="TYPE_NORMAL"||type==="TYPE_FIGHTING");
- const effectiveness=getTypeEffectiveness(type,foresight?defenderTypes.filter(t=>t!=="TYPE_GHOST"):defenderTypes);
+ const effectiveDefenderTypes=foresight?defenderTypes.filter(t=>t!=="TYPE_GHOST"):defenderTypes;
+ const effectiveness=effectiveDefenderTypes.length?getTypeEffectiveness(type,effectiveDefenderTypes):1;
  const stab=attackerTypes.includes(type);
  if(attackStatus==="freeze"||(attackStatus==="sleep"&&m.id!=="snore"))return {damage:0,effectiveness,stab,cls};
  if((defenseAbility==="levitate"&&type==="TYPE_GROUND")||(defenseAbility==="volt_absorb"&&type==="TYPE_ELECTRIC")||(defenseAbility==="water_absorb"&&type==="TYPE_WATER")||(defenseAbility==="flash_fire"&&type==="TYPE_FIRE")||((defenseAbility==="damp"||attackAbility==="damp")&&(m.id==="explosion"||m.id==="self-destruct"))||(defenseAbility==="soundproof"&&["hyper-voice","snore","uproar"].includes(m.id)))return {damage:0,effectiveness:0,stab,cls};
