@@ -1,0 +1,9538 @@
+{
+  "sunkern": {
+    "baseStats": {
+      "hp": 30,
+      "attack": 30,
+      "defense": 30,
+      "speed": 30,
+      "spAttack": 30,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "azurill": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 20,
+      "defense": 40,
+      "speed": 20,
+      "spAttack": 20,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      },
+      {
+        "id": "huge_power",
+        "name": null
+      }
+    ]
+  },
+  "caterpie": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 30,
+      "defense": 35,
+      "speed": 45,
+      "spAttack": 20,
+      "spDefense": 20
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_BUG"
+    ],
+    "typeNames": [
+      "むし",
+      "むし"
+    ],
+    "abilities": [
+      {
+        "id": "shield_dust",
+        "name": null
+      }
+    ]
+  },
+  "weedle": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 35,
+      "defense": 30,
+      "speed": 50,
+      "spAttack": 20,
+      "spDefense": 20
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "むし",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "shield_dust",
+        "name": null
+      }
+    ]
+  },
+  "wurmple": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 45,
+      "defense": 35,
+      "speed": 20,
+      "spAttack": 20,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_BUG"
+    ],
+    "typeNames": [
+      "むし",
+      "むし"
+    ],
+    "abilities": [
+      {
+        "id": "shield_dust",
+        "name": null
+      }
+    ]
+  },
+  "ralts": {
+    "baseStats": {
+      "hp": 28,
+      "attack": 25,
+      "defense": 25,
+      "speed": 40,
+      "spAttack": 45,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "synchronize",
+        "name": "シンクロ"
+      },
+      {
+        "id": "trace",
+        "name": "トレース"
+      }
+    ]
+  },
+  "magikarp": {
+    "baseStats": {
+      "hp": 20,
+      "attack": 10,
+      "defense": 55,
+      "speed": 80,
+      "spAttack": 15,
+      "spDefense": 20
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      }
+    ]
+  },
+  "feebas": {
+    "baseStats": {
+      "hp": 20,
+      "attack": 15,
+      "defense": 20,
+      "speed": 80,
+      "spAttack": 10,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      }
+    ]
+  },
+  "metapod": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 20,
+      "defense": 55,
+      "speed": 30,
+      "spAttack": 25,
+      "spDefense": 25
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_BUG"
+    ],
+    "typeNames": [
+      "むし",
+      "むし"
+    ],
+    "abilities": [
+      {
+        "id": "shed_skin",
+        "name": null
+      }
+    ]
+  },
+  "kakuna": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 25,
+      "defense": 50,
+      "speed": 35,
+      "spAttack": 25,
+      "spDefense": 25
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "むし",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "shed_skin",
+        "name": null
+      }
+    ]
+  },
+  "pichu": {
+    "baseStats": {
+      "hp": 20,
+      "attack": 40,
+      "defense": 15,
+      "speed": 60,
+      "spAttack": 35,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "static",
+        "name": "せいでんき"
+      }
+    ]
+  },
+  "silcoon": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 35,
+      "defense": 55,
+      "speed": 15,
+      "spAttack": 25,
+      "spDefense": 25
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_BUG"
+    ],
+    "typeNames": [
+      "むし",
+      "むし"
+    ],
+    "abilities": [
+      {
+        "id": "shed_skin",
+        "name": null
+      }
+    ]
+  },
+  "cascoon": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 35,
+      "defense": 55,
+      "speed": 15,
+      "spAttack": 25,
+      "spDefense": 25
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_BUG"
+    ],
+    "typeNames": [
+      "むし",
+      "むし"
+    ],
+    "abilities": [
+      {
+        "id": "shed_skin",
+        "name": null
+      }
+    ]
+  },
+  "igglybuff": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 30,
+      "defense": 15,
+      "speed": 15,
+      "spAttack": 40,
+      "spDefense": 20
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "cute_charm",
+        "name": null
+      }
+    ]
+  },
+  "wooper": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 45,
+      "defense": 45,
+      "speed": 15,
+      "spAttack": 25,
+      "spDefense": 25
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "みず",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "damp",
+        "name": "しめりけ"
+      },
+      {
+        "id": "water_absorb",
+        "name": null
+      }
+    ]
+  },
+  "tyrogue": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 35,
+      "defense": 35,
+      "speed": 35,
+      "spAttack": 35,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "かくとう",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "sentret": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 46,
+      "defense": 34,
+      "speed": 20,
+      "spAttack": 35,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "run_away",
+        "name": null
+      },
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "cleffa": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 25,
+      "defense": 28,
+      "speed": 15,
+      "spAttack": 45,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "cute_charm",
+        "name": null
+      }
+    ]
+  },
+  "seedot": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 40,
+      "defense": 50,
+      "speed": 30,
+      "spAttack": 30,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      },
+      {
+        "id": "early_bird",
+        "name": null
+      }
+    ]
+  },
+  "lotad": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 30,
+      "defense": 30,
+      "speed": 30,
+      "spAttack": 40,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "みず",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      },
+      {
+        "id": "rain_dish",
+        "name": null
+      }
+    ]
+  },
+  "poochyena": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 55,
+      "defense": 35,
+      "speed": 35,
+      "spAttack": 30,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_DARK",
+      "TYPE_DARK"
+    ],
+    "typeNames": [
+      "あく",
+      "あく"
+    ],
+    "abilities": [
+      {
+        "id": "run_away",
+        "name": null
+      }
+    ]
+  },
+  "shedinja": {
+    "baseStats": {
+      "hp": 1,
+      "attack": 90,
+      "defense": 45,
+      "speed": 40,
+      "spAttack": 30,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_GHOST"
+    ],
+    "typeNames": [
+      "むし",
+      "ゴースト"
+    ],
+    "abilities": [
+      {
+        "id": "wonder_guard",
+        "name": null
+      }
+    ]
+  },
+  "makuhita": {
+    "baseStats": {
+      "hp": 72,
+      "attack": 60,
+      "defense": 30,
+      "speed": 25,
+      "spAttack": 20,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "かくとう",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      },
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "whismur": {
+    "baseStats": {
+      "hp": 64,
+      "attack": 51,
+      "defense": 23,
+      "speed": 28,
+      "spAttack": 51,
+      "spDefense": 23
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "soundproof",
+        "name": "ぼうおん"
+      }
+    ]
+  },
+  "zigzagoon": {
+    "baseStats": {
+      "hp": 38,
+      "attack": 30,
+      "defense": 41,
+      "speed": 60,
+      "spAttack": 30,
+      "spDefense": 41
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "pickup",
+        "name": "ものひろい"
+      }
+    ]
+  },
+  "zubat": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 35,
+      "speed": 55,
+      "spAttack": 30,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "どく",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "inner_focus",
+        "name": null
+      }
+    ]
+  },
+  "togepi": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 20,
+      "defense": 65,
+      "speed": 20,
+      "spAttack": 40,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "hustle",
+        "name": "はりきり"
+      },
+      {
+        "id": "serene_grace",
+        "name": null
+      }
+    ]
+  },
+  "spinarak": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 60,
+      "defense": 40,
+      "speed": 30,
+      "spAttack": 40,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "むし",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "swarm",
+        "name": "むしのしらせ"
+      },
+      {
+        "id": "insomnia",
+        "name": "ふみん"
+      }
+    ]
+  },
+  "marill": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 20,
+      "defense": 50,
+      "speed": 40,
+      "spAttack": 20,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      },
+      {
+        "id": "huge_power",
+        "name": null
+      }
+    ]
+  },
+  "hoppip": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 35,
+      "defense": 40,
+      "speed": 50,
+      "spAttack": 35,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "くさ",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "slugma": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 40,
+      "defense": 40,
+      "speed": 20,
+      "spAttack": 70,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "magma_armor",
+        "name": null
+      },
+      {
+        "id": "flame_body",
+        "name": null
+      }
+    ]
+  },
+  "swinub": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 50,
+      "defense": 40,
+      "speed": 50,
+      "spAttack": 30,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_ICE",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "こおり",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      }
+    ]
+  },
+  "smeargle": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 20,
+      "defense": 35,
+      "speed": 75,
+      "spAttack": 20,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "own_tempo",
+        "name": null
+      }
+    ]
+  },
+  "pidgey": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 40,
+      "speed": 56,
+      "spAttack": 35,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "rattata": {
+    "baseStats": {
+      "hp": 30,
+      "attack": 56,
+      "defense": 35,
+      "speed": 72,
+      "spAttack": 25,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "run_away",
+        "name": null
+      },
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "wynaut": {
+    "baseStats": {
+      "hp": 95,
+      "attack": 23,
+      "defense": 48,
+      "speed": 23,
+      "spAttack": 23,
+      "spDefense": 48
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "shadow_tag",
+        "name": null
+      }
+    ]
+  },
+  "skitty": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 45,
+      "defense": 45,
+      "speed": 50,
+      "spAttack": 35,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "cute_charm",
+        "name": null
+      }
+    ]
+  },
+  "spearow": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 60,
+      "defense": 30,
+      "speed": 70,
+      "spAttack": 31,
+      "spDefense": 31
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "hoothoot": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 30,
+      "defense": 30,
+      "speed": 50,
+      "spAttack": 36,
+      "spDefense": 56
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "insomnia",
+        "name": "ふみん"
+      },
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "diglett": {
+    "baseStats": {
+      "hp": 10,
+      "attack": 55,
+      "defense": 25,
+      "speed": 95,
+      "spAttack": 35,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "じめん",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "sand_veil",
+        "name": null
+      },
+      {
+        "id": "arena_trap",
+        "name": null
+      }
+    ]
+  },
+  "ledyba": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 20,
+      "defense": 30,
+      "speed": 55,
+      "spAttack": 40,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "むし",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "swarm",
+        "name": "むしのしらせ"
+      },
+      {
+        "id": "early_bird",
+        "name": null
+      }
+    ]
+  },
+  "nincada": {
+    "baseStats": {
+      "hp": 31,
+      "attack": 45,
+      "defense": 90,
+      "speed": 40,
+      "spAttack": 30,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "むし",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "compound_eyes",
+        "name": null
+      }
+    ]
+  },
+  "surskit": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 30,
+      "defense": 32,
+      "speed": 65,
+      "spAttack": 50,
+      "spDefense": 52
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "むし",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      }
+    ]
+  },
+  "jigglypuff": {
+    "baseStats": {
+      "hp": 115,
+      "attack": 45,
+      "defense": 20,
+      "speed": 20,
+      "spAttack": 45,
+      "spDefense": 25
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "cute_charm",
+        "name": null
+      }
+    ]
+  },
+  "taillow": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 55,
+      "defense": 30,
+      "speed": 85,
+      "spAttack": 30,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "wingull": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 30,
+      "defense": 30,
+      "speed": 85,
+      "spAttack": 55,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "みず",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "nidoran-m": {
+    "baseStats": {
+      "hp": 46,
+      "attack": 57,
+      "defense": 40,
+      "speed": 50,
+      "spAttack": 40,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "poison_point",
+        "name": null
+      }
+    ]
+  },
+  "nidoran-f": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 47,
+      "defense": 52,
+      "speed": 41,
+      "spAttack": 40,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "poison_point",
+        "name": null
+      }
+    ]
+  },
+  "kirlia": {
+    "baseStats": {
+      "hp": 38,
+      "attack": 35,
+      "defense": 35,
+      "speed": 50,
+      "spAttack": 65,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "synchronize",
+        "name": "シンクロ"
+      },
+      {
+        "id": "trace",
+        "name": "トレース"
+      }
+    ]
+  },
+  "mareep": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 40,
+      "defense": 40,
+      "speed": 35,
+      "spAttack": 65,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "static",
+        "name": "せいでんき"
+      }
+    ]
+  },
+  "meditite": {
+    "baseStats": {
+      "hp": 30,
+      "attack": 40,
+      "defense": 55,
+      "speed": 60,
+      "spAttack": 40,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "かくとう",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "pure_power",
+        "name": null
+      }
+    ]
+  },
+  "slakoth": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 60,
+      "defense": 60,
+      "speed": 30,
+      "spAttack": 35,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "truant",
+        "name": "なまけ"
+      }
+    ]
+  },
+  "paras": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 70,
+      "defense": 55,
+      "speed": 25,
+      "spAttack": 45,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "むし",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "effect_spore",
+        "name": null
+      }
+    ]
+  },
+  "ekans": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 60,
+      "defense": 44,
+      "speed": 55,
+      "spAttack": 40,
+      "spDefense": 54
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      },
+      {
+        "id": "shed_skin",
+        "name": null
+      }
+    ]
+  },
+  "ditto": {
+    "baseStats": {
+      "hp": 48,
+      "attack": 48,
+      "defense": 48,
+      "speed": 48,
+      "spAttack": 48,
+      "spDefense": 48
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "limber",
+        "name": "じゅうなん"
+      }
+    ]
+  },
+  "barboach": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 48,
+      "defense": 43,
+      "speed": 60,
+      "spAttack": 46,
+      "spDefense": 41
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "みず",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      }
+    ]
+  },
+  "meowth": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 35,
+      "speed": 90,
+      "spAttack": 40,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "pickup",
+        "name": "ものひろい"
+      }
+    ]
+  },
+  "pineco": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 65,
+      "defense": 90,
+      "speed": 15,
+      "spAttack": 35,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_BUG"
+    ],
+    "typeNames": [
+      "むし",
+      "むし"
+    ],
+    "abilities": [
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      }
+    ]
+  },
+  "trapinch": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 100,
+      "defense": 45,
+      "speed": 10,
+      "spAttack": 45,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "じめん",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "hyper_cutter",
+        "name": null
+      },
+      {
+        "id": "arena_trap",
+        "name": null
+      }
+    ]
+  },
+  "spheal": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 40,
+      "defense": 50,
+      "speed": 25,
+      "spAttack": 55,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_ICE",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "こおり",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      }
+    ]
+  },
+  "horsea": {
+    "baseStats": {
+      "hp": 30,
+      "attack": 40,
+      "defense": 70,
+      "speed": 60,
+      "spAttack": 70,
+      "spDefense": 25
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      }
+    ]
+  },
+  "shroomish": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 40,
+      "defense": 60,
+      "speed": 35,
+      "spAttack": 40,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "effect_spore",
+        "name": null
+      }
+    ]
+  },
+  "shuppet": {
+    "baseStats": {
+      "hp": 44,
+      "attack": 75,
+      "defense": 35,
+      "speed": 45,
+      "spAttack": 63,
+      "spDefense": 33
+    },
+    "types": [
+      "TYPE_GHOST",
+      "TYPE_GHOST"
+    ],
+    "typeNames": [
+      "ゴースト",
+      "ゴースト"
+    ],
+    "abilities": [
+      {
+        "id": "insomnia",
+        "name": "ふみん"
+      }
+    ]
+  },
+  "duskull": {
+    "baseStats": {
+      "hp": 20,
+      "attack": 40,
+      "defense": 90,
+      "speed": 25,
+      "spAttack": 30,
+      "spDefense": 90
+    },
+    "types": [
+      "TYPE_GHOST",
+      "TYPE_GHOST"
+    ],
+    "typeNames": [
+      "ゴースト",
+      "ゴースト"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "electrike": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 40,
+      "speed": 65,
+      "spAttack": 65,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "static",
+        "name": "せいでんき"
+      },
+      {
+        "id": "lightning_rod",
+        "name": null
+      }
+    ]
+  },
+  "vulpix": {
+    "baseStats": {
+      "hp": 38,
+      "attack": 41,
+      "defense": 40,
+      "speed": 65,
+      "spAttack": 50,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "flash_fire",
+        "name": null
+      }
+    ]
+  },
+  "pikachu": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 55,
+      "defense": 30,
+      "speed": 90,
+      "spAttack": 50,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "static",
+        "name": "せいでんき"
+      }
+    ]
+  },
+  "sandshrew": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 75,
+      "defense": 85,
+      "speed": 40,
+      "spAttack": 20,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "じめん",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "sand_veil",
+        "name": null
+      }
+    ]
+  },
+  "poliwag": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 50,
+      "defense": 40,
+      "speed": 90,
+      "spAttack": 40,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "water_absorb",
+        "name": null
+      },
+      {
+        "id": "damp",
+        "name": "しめりけ"
+      }
+    ]
+  },
+  "bellsprout": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 75,
+      "defense": 35,
+      "speed": 40,
+      "spAttack": 70,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "くさ",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "geodude": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 80,
+      "defense": 100,
+      "speed": 20,
+      "spAttack": 30,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "いわ",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "rock_head",
+        "name": null
+      },
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      }
+    ]
+  },
+  "dratini": {
+    "baseStats": {
+      "hp": 41,
+      "attack": 64,
+      "defense": 45,
+      "speed": 50,
+      "spAttack": 50,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_DRAGON",
+      "TYPE_DRAGON"
+    ],
+    "typeNames": [
+      "ドラゴン",
+      "ドラゴン"
+    ],
+    "abilities": [
+      {
+        "id": "shed_skin",
+        "name": null
+      }
+    ]
+  },
+  "snubbull": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 80,
+      "defense": 50,
+      "speed": 30,
+      "spAttack": 40,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      },
+      {
+        "id": "run_away",
+        "name": null
+      }
+    ]
+  },
+  "remoraid": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 65,
+      "defense": 35,
+      "speed": 65,
+      "spAttack": 65,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "hustle",
+        "name": "はりきり"
+      }
+    ]
+  },
+  "larvitar": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 64,
+      "defense": 50,
+      "speed": 41,
+      "spAttack": 45,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "いわ",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "baltoy": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 40,
+      "defense": 55,
+      "speed": 55,
+      "spAttack": 40,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "じめん",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "snorunt": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 50,
+      "defense": 50,
+      "speed": 50,
+      "spAttack": 50,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_ICE",
+      "TYPE_ICE"
+    ],
+    "typeNames": [
+      "こおり",
+      "こおり"
+    ],
+    "abilities": [
+      {
+        "id": "inner_focus",
+        "name": null
+      }
+    ]
+  },
+  "bagon": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 75,
+      "defense": 60,
+      "speed": 50,
+      "spAttack": 40,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_DRAGON",
+      "TYPE_DRAGON"
+    ],
+    "typeNames": [
+      "ドラゴン",
+      "ドラゴン"
+    ],
+    "abilities": [
+      {
+        "id": "rock_head",
+        "name": null
+      }
+    ]
+  },
+  "beldum": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 55,
+      "defense": 80,
+      "speed": 30,
+      "spAttack": 35,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_STEEL",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "はがね",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "clear_body",
+        "name": null
+      }
+    ]
+  },
+  "gulpin": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 43,
+      "defense": 53,
+      "speed": 40,
+      "spAttack": 43,
+      "spDefense": 53
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "liquid_ooze",
+        "name": null
+      },
+      {
+        "id": "sticky_hold",
+        "name": null
+      }
+    ]
+  },
+  "venonat": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 55,
+      "defense": 50,
+      "speed": 45,
+      "spAttack": 40,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "むし",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "compound_eyes",
+        "name": null
+      }
+    ]
+  },
+  "mankey": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 80,
+      "defense": 35,
+      "speed": 70,
+      "spAttack": 35,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "かくとう",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "vital_spirit",
+        "name": null
+      }
+    ]
+  },
+  "machop": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 80,
+      "defense": 50,
+      "speed": 35,
+      "spAttack": 35,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "かくとう",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "shellder": {
+    "baseStats": {
+      "hp": 30,
+      "attack": 65,
+      "defense": 100,
+      "speed": 40,
+      "spAttack": 45,
+      "spDefense": 25
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "shell_armor",
+        "name": null
+      }
+    ]
+  },
+  "smoochum": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 30,
+      "defense": 15,
+      "speed": 65,
+      "spAttack": 85,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_ICE",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "こおり",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      }
+    ]
+  },
+  "numel": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 60,
+      "defense": 40,
+      "speed": 35,
+      "spAttack": 65,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "ほのお",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      }
+    ]
+  },
+  "carvanha": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 90,
+      "defense": 20,
+      "speed": 65,
+      "spAttack": 65,
+      "spDefense": 20
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_DARK"
+    ],
+    "typeNames": [
+      "みず",
+      "あく"
+    ],
+    "abilities": [
+      {
+        "id": "rough_skin",
+        "name": null
+      }
+    ]
+  },
+  "corphish": {
+    "baseStats": {
+      "hp": 43,
+      "attack": 80,
+      "defense": 65,
+      "speed": 35,
+      "spAttack": 50,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "hyper_cutter",
+        "name": null
+      },
+      {
+        "id": "shell_armor",
+        "name": null
+      }
+    ]
+  },
+  "charmander": {
+    "baseStats": {
+      "hp": 39,
+      "attack": 52,
+      "defense": 43,
+      "speed": 65,
+      "spAttack": 60,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "blaze",
+        "name": "もうか"
+      }
+    ]
+  },
+  "cyndaquil": {
+    "baseStats": {
+      "hp": 39,
+      "attack": 52,
+      "defense": 43,
+      "speed": 65,
+      "spAttack": 60,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "blaze",
+        "name": "もうか"
+      }
+    ]
+  },
+  "abra": {
+    "baseStats": {
+      "hp": 25,
+      "attack": 20,
+      "defense": 15,
+      "speed": 90,
+      "spAttack": 105,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "synchronize",
+        "name": "シンクロ"
+      },
+      {
+        "id": "inner_focus",
+        "name": null
+      }
+    ]
+  },
+  "doduo": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 85,
+      "defense": 45,
+      "speed": 75,
+      "spAttack": 35,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "run_away",
+        "name": null
+      },
+      {
+        "id": "early_bird",
+        "name": null
+      }
+    ]
+  },
+  "gastly": {
+    "baseStats": {
+      "hp": 30,
+      "attack": 35,
+      "defense": 30,
+      "speed": 80,
+      "spAttack": 100,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_GHOST",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "ゴースト",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "swablu": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 40,
+      "defense": 60,
+      "speed": 50,
+      "spAttack": 40,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "natural_cure",
+        "name": null
+      }
+    ]
+  },
+  "treecko": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 35,
+      "speed": 70,
+      "spAttack": 65,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "overgrow",
+        "name": "しんりょく"
+      }
+    ]
+  },
+  "torchic": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 60,
+      "defense": 40,
+      "speed": 45,
+      "spAttack": 70,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "blaze",
+        "name": "もうか"
+      }
+    ]
+  },
+  "mudkip": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 70,
+      "defense": 50,
+      "speed": 40,
+      "spAttack": 50,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "torrent",
+        "name": "げきりゅう"
+      }
+    ]
+  },
+  "squirtle": {
+    "baseStats": {
+      "hp": 44,
+      "attack": 48,
+      "defense": 65,
+      "speed": 43,
+      "spAttack": 50,
+      "spDefense": 64
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "torrent",
+        "name": "げきりゅう"
+      }
+    ]
+  },
+  "totodile": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 65,
+      "defense": 64,
+      "speed": 43,
+      "spAttack": 44,
+      "spDefense": 48
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "torrent",
+        "name": "げきりゅう"
+      }
+    ]
+  },
+  "slowpoke": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 65,
+      "defense": 65,
+      "speed": 15,
+      "spAttack": 40,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "みず",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      },
+      {
+        "id": "own_tempo",
+        "name": null
+      }
+    ]
+  },
+  "bulbasaur": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 49,
+      "defense": 49,
+      "speed": 45,
+      "spAttack": 65,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "くさ",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "overgrow",
+        "name": "しんりょく"
+      }
+    ]
+  },
+  "chikorita": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 49,
+      "defense": 65,
+      "speed": 45,
+      "spAttack": 49,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "overgrow",
+        "name": "しんりょく"
+      }
+    ]
+  },
+  "oddish": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 50,
+      "defense": 55,
+      "speed": 30,
+      "spAttack": 75,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "くさ",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "psyduck": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 52,
+      "defense": 48,
+      "speed": 55,
+      "spAttack": 65,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "damp",
+        "name": "しめりけ"
+      },
+      {
+        "id": "cloud_nine",
+        "name": null
+      }
+    ]
+  },
+  "cubone": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 50,
+      "defense": 95,
+      "speed": 35,
+      "spAttack": 40,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "じめん",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "rock_head",
+        "name": null
+      },
+      {
+        "id": "lightning_rod",
+        "name": null
+      }
+    ]
+  },
+  "goldeen": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 67,
+      "defense": 60,
+      "speed": 63,
+      "spAttack": 35,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      },
+      {
+        "id": "water_veil",
+        "name": null
+      }
+    ]
+  },
+  "natu": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 50,
+      "defense": 45,
+      "speed": 70,
+      "spAttack": 70,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "エスパー",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "synchronize",
+        "name": "シンクロ"
+      },
+      {
+        "id": "early_bird",
+        "name": null
+      }
+    ]
+  },
+  "clefairy": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 45,
+      "defense": 48,
+      "speed": 35,
+      "spAttack": 60,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "cute_charm",
+        "name": null
+      }
+    ]
+  },
+  "magnemite": {
+    "baseStats": {
+      "hp": 25,
+      "attack": 35,
+      "defense": 70,
+      "speed": 45,
+      "spAttack": 95,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_STEEL"
+    ],
+    "typeNames": [
+      "でんき",
+      "はがね"
+    ],
+    "abilities": [
+      {
+        "id": "magnet_pull",
+        "name": null
+      },
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      }
+    ]
+  },
+  "seel": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 45,
+      "defense": 55,
+      "speed": 45,
+      "spAttack": 45,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      }
+    ]
+  },
+  "grimer": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 80,
+      "defense": 50,
+      "speed": 25,
+      "spAttack": 40,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "stench",
+        "name": "あくしゅう"
+      },
+      {
+        "id": "sticky_hold",
+        "name": null
+      }
+    ]
+  },
+  "krabby": {
+    "baseStats": {
+      "hp": 30,
+      "attack": 105,
+      "defense": 90,
+      "speed": 50,
+      "spAttack": 25,
+      "spDefense": 25
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "hyper_cutter",
+        "name": null
+      },
+      {
+        "id": "shell_armor",
+        "name": null
+      }
+    ]
+  },
+  "exeggcute": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 40,
+      "defense": 80,
+      "speed": 40,
+      "spAttack": 60,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "くさ",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "eevee": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 55,
+      "defense": 50,
+      "speed": 55,
+      "spAttack": 45,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "run_away",
+        "name": null
+      }
+    ]
+  },
+  "drowzee": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 48,
+      "defense": 45,
+      "speed": 42,
+      "spAttack": 43,
+      "spDefense": 90
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "insomnia",
+        "name": "ふみん"
+      }
+    ]
+  },
+  "voltorb": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 30,
+      "defense": 50,
+      "speed": 100,
+      "spAttack": 55,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "soundproof",
+        "name": "ぼうおん"
+      },
+      {
+        "id": "static",
+        "name": "せいでんき"
+      }
+    ]
+  },
+  "chinchou": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 38,
+      "defense": 38,
+      "speed": 67,
+      "spAttack": 56,
+      "spDefense": 56
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "みず",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "volt_absorb",
+        "name": null
+      },
+      {
+        "id": "illuminate",
+        "name": "はっこう"
+      }
+    ]
+  },
+  "teddiursa": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 80,
+      "defense": 50,
+      "speed": 40,
+      "spAttack": 50,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "pickup",
+        "name": "ものひろい"
+      }
+    ]
+  },
+  "delibird": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 55,
+      "defense": 45,
+      "speed": 75,
+      "spAttack": 65,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_ICE",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "こおり",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "vital_spirit",
+        "name": null
+      },
+      {
+        "id": "hustle",
+        "name": "はりきり"
+      }
+    ]
+  },
+  "houndour": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 60,
+      "defense": 30,
+      "speed": 65,
+      "spAttack": 80,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_DARK",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "あく",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "early_bird",
+        "name": null
+      },
+      {
+        "id": "flash_fire",
+        "name": null
+      }
+    ]
+  },
+  "phanpy": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 60,
+      "defense": 60,
+      "speed": 40,
+      "spAttack": 40,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "じめん",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "pickup",
+        "name": "ものひろい"
+      }
+    ]
+  },
+  "spoink": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 25,
+      "defense": 35,
+      "speed": 60,
+      "spAttack": 70,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      },
+      {
+        "id": "own_tempo",
+        "name": null
+      }
+    ]
+  },
+  "aron": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 70,
+      "defense": 100,
+      "speed": 30,
+      "spAttack": 40,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_STEEL",
+      "TYPE_ROCK"
+    ],
+    "typeNames": [
+      "はがね",
+      "いわ"
+    ],
+    "abilities": [
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      },
+      {
+        "id": "rock_head",
+        "name": null
+      }
+    ]
+  },
+  "luvdisc": {
+    "baseStats": {
+      "hp": 43,
+      "attack": 30,
+      "defense": 55,
+      "speed": 97,
+      "spAttack": 40,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      }
+    ]
+  },
+  "tentacool": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 40,
+      "defense": 35,
+      "speed": 70,
+      "spAttack": 50,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "みず",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "clear_body",
+        "name": null
+      },
+      {
+        "id": "liquid_ooze",
+        "name": null
+      }
+    ]
+  },
+  "cacnea": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 85,
+      "defense": 40,
+      "speed": 35,
+      "spAttack": 85,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "sand_veil",
+        "name": null
+      }
+    ]
+  },
+  "unown": {
+    "baseStats": {
+      "hp": 48,
+      "attack": 72,
+      "defense": 48,
+      "speed": 48,
+      "spAttack": 72,
+      "spDefense": 48
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "koffing": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 65,
+      "defense": 95,
+      "speed": 35,
+      "spAttack": 60,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "staryu": {
+    "baseStats": {
+      "hp": 30,
+      "attack": 45,
+      "defense": 55,
+      "speed": 85,
+      "spAttack": 70,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "illuminate",
+        "name": "はっこう"
+      },
+      {
+        "id": "natural_cure",
+        "name": null
+      }
+    ]
+  },
+  "skiploom": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 45,
+      "defense": 50,
+      "speed": 80,
+      "spAttack": 45,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "くさ",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "nuzleaf": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 70,
+      "defense": 40,
+      "speed": 60,
+      "spAttack": 60,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_DARK"
+    ],
+    "typeNames": [
+      "くさ",
+      "あく"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      },
+      {
+        "id": "early_bird",
+        "name": null
+      }
+    ]
+  },
+  "lombre": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 50,
+      "defense": 50,
+      "speed": 50,
+      "spAttack": 60,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "みず",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      },
+      {
+        "id": "rain_dish",
+        "name": null
+      }
+    ]
+  },
+  "vibrava": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 70,
+      "defense": 50,
+      "speed": 70,
+      "spAttack": 50,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_DRAGON"
+    ],
+    "typeNames": [
+      "じめん",
+      "ドラゴン"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      },
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "rhyhorn": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 85,
+      "defense": 95,
+      "speed": 25,
+      "spAttack": 30,
+      "spDefense": 30
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_ROCK"
+    ],
+    "typeNames": [
+      "じめん",
+      "いわ"
+    ],
+    "abilities": [
+      {
+        "id": "lightning_rod",
+        "name": null
+      },
+      {
+        "id": "rock_head",
+        "name": null
+      }
+    ]
+  },
+  "clamperl": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 64,
+      "defense": 85,
+      "speed": 32,
+      "spAttack": 74,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "shell_armor",
+        "name": null
+      }
+    ]
+  },
+  "pidgeotto": {
+    "baseStats": {
+      "hp": 63,
+      "attack": 60,
+      "defense": 55,
+      "speed": 71,
+      "spAttack": 50,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "growlithe": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 70,
+      "defense": 45,
+      "speed": 60,
+      "spAttack": 70,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      },
+      {
+        "id": "flash_fire",
+        "name": null
+      }
+    ]
+  },
+  "farfetchd": {
+    "baseStats": {
+      "hp": 52,
+      "attack": 65,
+      "defense": 55,
+      "speed": 60,
+      "spAttack": 58,
+      "spDefense": 62
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "keen_eye",
+        "name": null
+      },
+      {
+        "id": "inner_focus",
+        "name": null
+      }
+    ]
+  },
+  "omanyte": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 40,
+      "defense": 100,
+      "speed": 35,
+      "spAttack": 90,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "いわ",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      },
+      {
+        "id": "shell_armor",
+        "name": null
+      }
+    ]
+  },
+  "kabuto": {
+    "baseStats": {
+      "hp": 30,
+      "attack": 80,
+      "defense": 90,
+      "speed": 55,
+      "spAttack": 55,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "いわ",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      },
+      {
+        "id": "battle_armor",
+        "name": null
+      }
+    ]
+  },
+  "lileep": {
+    "baseStats": {
+      "hp": 66,
+      "attack": 41,
+      "defense": 77,
+      "speed": 23,
+      "spAttack": 61,
+      "spDefense": 87
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "いわ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "suction_cups",
+        "name": null
+      }
+    ]
+  },
+  "anorith": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 95,
+      "defense": 50,
+      "speed": 75,
+      "spAttack": 40,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_BUG"
+    ],
+    "typeNames": [
+      "いわ",
+      "むし"
+    ],
+    "abilities": [
+      {
+        "id": "battle_armor",
+        "name": null
+      }
+    ]
+  },
+  "aipom": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 70,
+      "defense": 55,
+      "speed": 85,
+      "spAttack": 40,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "run_away",
+        "name": null
+      },
+      {
+        "id": "pickup",
+        "name": "ものひろい"
+      }
+    ]
+  },
+  "elekid": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 63,
+      "defense": 37,
+      "speed": 95,
+      "spAttack": 65,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "static",
+        "name": "せいでんき"
+      }
+    ]
+  },
+  "loudred": {
+    "baseStats": {
+      "hp": 84,
+      "attack": 71,
+      "defense": 43,
+      "speed": 48,
+      "spAttack": 71,
+      "spDefense": 43
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "soundproof",
+        "name": "ぼうおん"
+      }
+    ]
+  },
+  "spinda": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 60,
+      "defense": 60,
+      "speed": 60,
+      "spAttack": 60,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "own_tempo",
+        "name": null
+      }
+    ]
+  },
+  "nidorina": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 62,
+      "defense": 67,
+      "speed": 56,
+      "spAttack": 55,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "poison_point",
+        "name": null
+      }
+    ]
+  },
+  "nidorino": {
+    "baseStats": {
+      "hp": 61,
+      "attack": 72,
+      "defense": 57,
+      "speed": 65,
+      "spAttack": 55,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "poison_point",
+        "name": null
+      }
+    ]
+  },
+  "flaaffy": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 55,
+      "defense": 55,
+      "speed": 45,
+      "spAttack": 80,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "static",
+        "name": "せいでんき"
+      }
+    ]
+  },
+  "magby": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 75,
+      "defense": 37,
+      "speed": 83,
+      "spAttack": 70,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "flame_body",
+        "name": null
+      }
+    ]
+  },
+  "nosepass": {
+    "baseStats": {
+      "hp": 30,
+      "attack": 45,
+      "defense": 135,
+      "speed": 30,
+      "spAttack": 45,
+      "spDefense": 90
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_ROCK"
+    ],
+    "typeNames": [
+      "いわ",
+      "いわ"
+    ],
+    "abilities": [
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      },
+      {
+        "id": "magnet_pull",
+        "name": null
+      }
+    ]
+  },
+  "corsola": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 55,
+      "defense": 85,
+      "speed": 35,
+      "spAttack": 65,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_ROCK"
+    ],
+    "typeNames": [
+      "みず",
+      "いわ"
+    ],
+    "abilities": [
+      {
+        "id": "hustle",
+        "name": "はりきり"
+      },
+      {
+        "id": "natural_cure",
+        "name": null
+      }
+    ]
+  },
+  "mawile": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 85,
+      "defense": 85,
+      "speed": 50,
+      "spAttack": 55,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_STEEL",
+      "TYPE_STEEL"
+    ],
+    "typeNames": [
+      "はがね",
+      "はがね"
+    ],
+    "abilities": [
+      {
+        "id": "hyper_cutter",
+        "name": null
+      },
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      }
+    ]
+  },
+  "butterfree": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 45,
+      "defense": 50,
+      "speed": 70,
+      "spAttack": 80,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "むし",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "compound_eyes",
+        "name": null
+      }
+    ]
+  },
+  "beedrill": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 80,
+      "defense": 40,
+      "speed": 75,
+      "spAttack": 45,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "むし",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "swarm",
+        "name": "むしのしらせ"
+      }
+    ]
+  },
+  "poliwhirl": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 65,
+      "defense": 65,
+      "speed": 90,
+      "spAttack": 50,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "water_absorb",
+        "name": null
+      },
+      {
+        "id": "damp",
+        "name": "しめりけ"
+      }
+    ]
+  },
+  "onix": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 45,
+      "defense": 160,
+      "speed": 70,
+      "spAttack": 30,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "いわ",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "rock_head",
+        "name": null
+      },
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      }
+    ]
+  },
+  "beautifly": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 70,
+      "defense": 50,
+      "speed": 65,
+      "spAttack": 90,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "むし",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "swarm",
+        "name": "むしのしらせ"
+      }
+    ]
+  },
+  "dustox": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 50,
+      "defense": 70,
+      "speed": 65,
+      "spAttack": 50,
+      "spDefense": 90
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "むし",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "shield_dust",
+        "name": null
+      }
+    ]
+  },
+  "ledian": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 35,
+      "defense": 50,
+      "speed": 85,
+      "spAttack": 55,
+      "spDefense": 110
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "むし",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "swarm",
+        "name": "むしのしらせ"
+      },
+      {
+        "id": "early_bird",
+        "name": null
+      }
+    ]
+  },
+  "ariados": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 90,
+      "defense": 70,
+      "speed": 40,
+      "spAttack": 60,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "むし",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "swarm",
+        "name": "むしのしらせ"
+      },
+      {
+        "id": "insomnia",
+        "name": "ふみん"
+      }
+    ]
+  },
+  "yanma": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 65,
+      "defense": 45,
+      "speed": 95,
+      "spAttack": 75,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "むし",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "speed_boost",
+        "name": null
+      },
+      {
+        "id": "compound_eyes",
+        "name": null
+      }
+    ]
+  },
+  "delcatty": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 65,
+      "defense": 65,
+      "speed": 70,
+      "spAttack": 55,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "cute_charm",
+        "name": null
+      }
+    ]
+  },
+  "sableye": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 75,
+      "defense": 75,
+      "speed": 50,
+      "spAttack": 65,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_DARK",
+      "TYPE_GHOST"
+    ],
+    "typeNames": [
+      "あく",
+      "ゴースト"
+    ],
+    "abilities": [
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "lickitung": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 55,
+      "defense": 75,
+      "speed": 30,
+      "spAttack": 60,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "own_tempo",
+        "name": null
+      },
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      }
+    ]
+  },
+  "weepinbell": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 90,
+      "defense": 50,
+      "speed": 55,
+      "spAttack": 85,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "くさ",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "graveler": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 95,
+      "defense": 115,
+      "speed": 35,
+      "spAttack": 45,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "いわ",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "rock_head",
+        "name": null
+      },
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      }
+    ]
+  },
+  "gloom": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 65,
+      "defense": 70,
+      "speed": 40,
+      "spAttack": 85,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "くさ",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "porygon": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 60,
+      "defense": 70,
+      "speed": 40,
+      "spAttack": 85,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "trace",
+        "name": "トレース"
+      }
+    ]
+  },
+  "kadabra": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 35,
+      "defense": 30,
+      "speed": 105,
+      "spAttack": 120,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "synchronize",
+        "name": "シンクロ"
+      },
+      {
+        "id": "inner_focus",
+        "name": null
+      }
+    ]
+  },
+  "wailmer": {
+    "baseStats": {
+      "hp": 130,
+      "attack": 70,
+      "defense": 35,
+      "speed": 60,
+      "spAttack": 70,
+      "spDefense": 35
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "water_veil",
+        "name": null
+      },
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      }
+    ]
+  },
+  "roselia": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 60,
+      "defense": 45,
+      "speed": 65,
+      "spAttack": 100,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "くさ",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "natural_cure",
+        "name": null
+      },
+      {
+        "id": "poison_point",
+        "name": null
+      }
+    ]
+  },
+  "volbeat": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 73,
+      "defense": 55,
+      "speed": 85,
+      "spAttack": 47,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_BUG"
+    ],
+    "typeNames": [
+      "むし",
+      "むし"
+    ],
+    "abilities": [
+      {
+        "id": "illuminate",
+        "name": "はっこう"
+      },
+      {
+        "id": "swarm",
+        "name": "むしのしらせ"
+      }
+    ]
+  },
+  "illumise": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 47,
+      "defense": 55,
+      "speed": 85,
+      "spAttack": 73,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_BUG"
+    ],
+    "typeNames": [
+      "むし",
+      "むし"
+    ],
+    "abilities": [
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      }
+    ]
+  },
+  "ivysaur": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 62,
+      "defense": 63,
+      "speed": 60,
+      "spAttack": 80,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "くさ",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "overgrow",
+        "name": "しんりょく"
+      }
+    ]
+  },
+  "charmeleon": {
+    "baseStats": {
+      "hp": 58,
+      "attack": 64,
+      "defense": 58,
+      "speed": 80,
+      "spAttack": 80,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "blaze",
+        "name": "もうか"
+      }
+    ]
+  },
+  "wartortle": {
+    "baseStats": {
+      "hp": 59,
+      "attack": 63,
+      "defense": 80,
+      "speed": 58,
+      "spAttack": 65,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "torrent",
+        "name": "げきりゅう"
+      }
+    ]
+  },
+  "parasect": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 95,
+      "defense": 80,
+      "speed": 30,
+      "spAttack": 60,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "むし",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "effect_spore",
+        "name": null
+      }
+    ]
+  },
+  "machoke": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 100,
+      "defense": 70,
+      "speed": 45,
+      "spAttack": 50,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "かくとう",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "haunter": {
+    "baseStats": {
+      "hp": 45,
+      "attack": 50,
+      "defense": 45,
+      "speed": 95,
+      "spAttack": 115,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_GHOST",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "ゴースト",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "bayleef": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 62,
+      "defense": 80,
+      "speed": 60,
+      "spAttack": 63,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "overgrow",
+        "name": "しんりょく"
+      }
+    ]
+  },
+  "quilava": {
+    "baseStats": {
+      "hp": 58,
+      "attack": 64,
+      "defense": 58,
+      "speed": 80,
+      "spAttack": 80,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "blaze",
+        "name": "もうか"
+      }
+    ]
+  },
+  "croconaw": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 80,
+      "defense": 80,
+      "speed": 58,
+      "spAttack": 59,
+      "spDefense": 63
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "torrent",
+        "name": "げきりゅう"
+      }
+    ]
+  },
+  "togetic": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 40,
+      "defense": 85,
+      "speed": 40,
+      "spAttack": 80,
+      "spDefense": 105
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "hustle",
+        "name": "はりきり"
+      },
+      {
+        "id": "serene_grace",
+        "name": null
+      }
+    ]
+  },
+  "murkrow": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 85,
+      "defense": 42,
+      "speed": 91,
+      "spAttack": 85,
+      "spDefense": 42
+    },
+    "types": [
+      "TYPE_DARK",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "あく",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "insomnia",
+        "name": "ふみん"
+      }
+    ]
+  },
+  "wobbuffet": {
+    "baseStats": {
+      "hp": 190,
+      "attack": 33,
+      "defense": 58,
+      "speed": 33,
+      "spAttack": 33,
+      "spDefense": 58
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "shadow_tag",
+        "name": null
+      }
+    ]
+  },
+  "plusle": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 50,
+      "defense": 40,
+      "speed": 95,
+      "spAttack": 85,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "plus",
+        "name": "プラス"
+      }
+    ]
+  },
+  "minun": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 40,
+      "defense": 50,
+      "speed": 95,
+      "spAttack": 75,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "minus",
+        "name": "マイナス"
+      }
+    ]
+  },
+  "grovyle": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 65,
+      "defense": 45,
+      "speed": 95,
+      "spAttack": 85,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "overgrow",
+        "name": "しんりょく"
+      }
+    ]
+  },
+  "combusken": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 85,
+      "defense": 60,
+      "speed": 55,
+      "spAttack": 85,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "ほのお",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "blaze",
+        "name": "もうか"
+      }
+    ]
+  },
+  "marshtomp": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 85,
+      "defense": 70,
+      "speed": 50,
+      "spAttack": 60,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "みず",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "torrent",
+        "name": "げきりゅう"
+      }
+    ]
+  },
+  "ponyta": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 85,
+      "defense": 55,
+      "speed": 90,
+      "spAttack": 65,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "run_away",
+        "name": null
+      },
+      {
+        "id": "flash_fire",
+        "name": null
+      }
+    ]
+  },
+  "azumarill": {
+    "baseStats": {
+      "hp": 100,
+      "attack": 50,
+      "defense": 80,
+      "speed": 50,
+      "spAttack": 50,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      },
+      {
+        "id": "huge_power",
+        "name": null
+      }
+    ]
+  },
+  "sudowoodo": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 100,
+      "defense": 115,
+      "speed": 30,
+      "spAttack": 30,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_ROCK"
+    ],
+    "typeNames": [
+      "いわ",
+      "いわ"
+    ],
+    "abilities": [
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      },
+      {
+        "id": "rock_head",
+        "name": null
+      }
+    ]
+  },
+  "magcargo": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 50,
+      "defense": 120,
+      "speed": 30,
+      "spAttack": 80,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_ROCK"
+    ],
+    "typeNames": [
+      "ほのお",
+      "いわ"
+    ],
+    "abilities": [
+      {
+        "id": "magma_armor",
+        "name": null
+      },
+      {
+        "id": "flame_body",
+        "name": null
+      }
+    ]
+  },
+  "pupitar": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 84,
+      "defense": 70,
+      "speed": 51,
+      "spAttack": 65,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "いわ",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "shed_skin",
+        "name": null
+      }
+    ]
+  },
+  "sealeo": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 60,
+      "defense": 70,
+      "speed": 45,
+      "spAttack": 75,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_ICE",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "こおり",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      }
+    ]
+  },
+  "raticate": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 81,
+      "defense": 60,
+      "speed": 97,
+      "spAttack": 50,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "run_away",
+        "name": null
+      },
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "masquerain": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 60,
+      "defense": 62,
+      "speed": 60,
+      "spAttack": 80,
+      "spDefense": 82
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "むし",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      }
+    ]
+  },
+  "furret": {
+    "baseStats": {
+      "hp": 85,
+      "attack": 76,
+      "defense": 64,
+      "speed": 90,
+      "spAttack": 45,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "run_away",
+        "name": null
+      },
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "dunsparce": {
+    "baseStats": {
+      "hp": 100,
+      "attack": 70,
+      "defense": 70,
+      "speed": 45,
+      "spAttack": 65,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "serene_grace",
+        "name": null
+      },
+      {
+        "id": "run_away",
+        "name": null
+      }
+    ]
+  },
+  "dragonair": {
+    "baseStats": {
+      "hp": 61,
+      "attack": 84,
+      "defense": 65,
+      "speed": 70,
+      "spAttack": 70,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_DRAGON",
+      "TYPE_DRAGON"
+    ],
+    "typeNames": [
+      "ドラゴン",
+      "ドラゴン"
+    ],
+    "abilities": [
+      {
+        "id": "shed_skin",
+        "name": null
+      }
+    ]
+  },
+  "mightyena": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 90,
+      "defense": 70,
+      "speed": 70,
+      "spAttack": 60,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_DARK",
+      "TYPE_DARK"
+    ],
+    "typeNames": [
+      "あく",
+      "あく"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      }
+    ]
+  },
+  "linoone": {
+    "baseStats": {
+      "hp": 78,
+      "attack": 70,
+      "defense": 61,
+      "speed": 100,
+      "spAttack": 50,
+      "spDefense": 61
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "pickup",
+        "name": "ものひろい"
+      }
+    ]
+  },
+  "castform": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 70,
+      "defense": 70,
+      "speed": 70,
+      "spAttack": 70,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "forecast",
+        "name": "てんきや"
+      }
+    ]
+  },
+  "shelgon": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 95,
+      "defense": 100,
+      "speed": 50,
+      "spAttack": 60,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_DRAGON",
+      "TYPE_DRAGON"
+    ],
+    "typeNames": [
+      "ドラゴン",
+      "ドラゴン"
+    ],
+    "abilities": [
+      {
+        "id": "rock_head",
+        "name": null
+      }
+    ]
+  },
+  "metang": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 75,
+      "defense": 100,
+      "speed": 50,
+      "spAttack": 55,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_STEEL",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "はがね",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "clear_body",
+        "name": null
+      }
+    ]
+  },
+  "wigglytuff": {
+    "baseStats": {
+      "hp": 140,
+      "attack": 70,
+      "defense": 45,
+      "speed": 45,
+      "spAttack": 75,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "cute_charm",
+        "name": null
+      }
+    ]
+  },
+  "sunflora": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 75,
+      "defense": 55,
+      "speed": 30,
+      "spAttack": 105,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "chimecho": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 50,
+      "defense": 70,
+      "speed": 65,
+      "spAttack": 95,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "gligar": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 75,
+      "defense": 105,
+      "speed": 85,
+      "spAttack": 35,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "じめん",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "hyper_cutter",
+        "name": null
+      },
+      {
+        "id": "sand_veil",
+        "name": null
+      }
+    ]
+  },
+  "qwilfish": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 95,
+      "defense": 75,
+      "speed": 85,
+      "spAttack": 55,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "みず",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "poison_point",
+        "name": null
+      },
+      {
+        "id": "swift_swim",
+        "name": null
+      }
+    ]
+  },
+  "sneasel": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 95,
+      "defense": 55,
+      "speed": 115,
+      "spAttack": 35,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_DARK",
+      "TYPE_ICE"
+    ],
+    "typeNames": [
+      "あく",
+      "こおり"
+    ],
+    "abilities": [
+      {
+        "id": "inner_focus",
+        "name": null
+      },
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "pelipper": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 50,
+      "defense": 100,
+      "speed": 65,
+      "spAttack": 85,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "みず",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "swellow": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 85,
+      "defense": 60,
+      "speed": 125,
+      "spAttack": 50,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "lairon": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 90,
+      "defense": 140,
+      "speed": 40,
+      "spAttack": 50,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_STEEL",
+      "TYPE_ROCK"
+    ],
+    "typeNames": [
+      "はがね",
+      "いわ"
+    ],
+    "abilities": [
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      },
+      {
+        "id": "rock_head",
+        "name": null
+      }
+    ]
+  },
+  "tangela": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 55,
+      "defense": 115,
+      "speed": 60,
+      "spAttack": 100,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "arbok": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 85,
+      "defense": 69,
+      "speed": 80,
+      "spAttack": 65,
+      "spDefense": 79
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      },
+      {
+        "id": "shed_skin",
+        "name": null
+      }
+    ]
+  },
+  "persian": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 70,
+      "defense": 60,
+      "speed": 115,
+      "spAttack": 65,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "limber",
+        "name": "じゅうなん"
+      }
+    ]
+  },
+  "seadra": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 65,
+      "defense": 95,
+      "speed": 85,
+      "spAttack": 95,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "poison_point",
+        "name": null
+      }
+    ]
+  },
+  "kecleon": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 90,
+      "defense": 70,
+      "speed": 40,
+      "spAttack": 60,
+      "spDefense": 120
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "color_change",
+        "name": null
+      }
+    ]
+  },
+  "vigoroth": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 80,
+      "defense": 80,
+      "speed": 90,
+      "spAttack": 55,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "vital_spirit",
+        "name": null
+      }
+    ]
+  },
+  "lunatone": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 55,
+      "defense": 65,
+      "speed": 70,
+      "spAttack": 95,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "いわ",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "solrock": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 95,
+      "defense": 85,
+      "speed": 70,
+      "spAttack": 55,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "いわ",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "noctowl": {
+    "baseStats": {
+      "hp": 100,
+      "attack": 50,
+      "defense": 50,
+      "speed": 70,
+      "spAttack": 76,
+      "spDefense": 96
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "insomnia",
+        "name": "ふみん"
+      },
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "sandslash": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 100,
+      "defense": 110,
+      "speed": 65,
+      "spAttack": 45,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "じめん",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "sand_veil",
+        "name": null
+      }
+    ]
+  },
+  "venomoth": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 65,
+      "defense": 60,
+      "speed": 90,
+      "spAttack": 90,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "むし",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "shield_dust",
+        "name": null
+      }
+    ]
+  },
+  "chansey": {
+    "baseStats": {
+      "hp": 250,
+      "attack": 5,
+      "defense": 5,
+      "speed": 50,
+      "spAttack": 35,
+      "spDefense": 105
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "natural_cure",
+        "name": null
+      },
+      {
+        "id": "serene_grace",
+        "name": null
+      }
+    ]
+  },
+  "seaking": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 92,
+      "defense": 65,
+      "speed": 68,
+      "spAttack": 65,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      },
+      {
+        "id": "water_veil",
+        "name": null
+      }
+    ]
+  },
+  "jumpluff": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 55,
+      "defense": 70,
+      "speed": 110,
+      "spAttack": 55,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "くさ",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "piloswine": {
+    "baseStats": {
+      "hp": 100,
+      "attack": 100,
+      "defense": 80,
+      "speed": 50,
+      "spAttack": 60,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_ICE",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "こおり",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      }
+    ]
+  },
+  "golbat": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 80,
+      "defense": 70,
+      "speed": 90,
+      "spAttack": 65,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "どく",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "inner_focus",
+        "name": null
+      }
+    ]
+  },
+  "primeape": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 105,
+      "defense": 60,
+      "speed": 95,
+      "spAttack": 60,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "かくとう",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "vital_spirit",
+        "name": null
+      }
+    ]
+  },
+  "hitmonlee": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 120,
+      "defense": 53,
+      "speed": 87,
+      "spAttack": 35,
+      "spDefense": 110
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "かくとう",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "limber",
+        "name": "じゅうなん"
+      }
+    ]
+  },
+  "hitmonchan": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 105,
+      "defense": 79,
+      "speed": 76,
+      "spAttack": 35,
+      "spDefense": 110
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "かくとう",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "girafarig": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 80,
+      "defense": 65,
+      "speed": 85,
+      "spAttack": 90,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "inner_focus",
+        "name": null
+      },
+      {
+        "id": "early_bird",
+        "name": null
+      }
+    ]
+  },
+  "hitmontop": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 95,
+      "defense": 95,
+      "speed": 70,
+      "spAttack": 35,
+      "spDefense": 110
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "かくとう",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      }
+    ]
+  },
+  "banette": {
+    "baseStats": {
+      "hp": 64,
+      "attack": 115,
+      "defense": 65,
+      "speed": 65,
+      "spAttack": 83,
+      "spDefense": 63
+    },
+    "types": [
+      "TYPE_GHOST",
+      "TYPE_GHOST"
+    ],
+    "typeNames": [
+      "ゴースト",
+      "ゴースト"
+    ],
+    "abilities": [
+      {
+        "id": "insomnia",
+        "name": "ふみん"
+      }
+    ]
+  },
+  "ninjask": {
+    "baseStats": {
+      "hp": 61,
+      "attack": 90,
+      "defense": 45,
+      "speed": 160,
+      "spAttack": 50,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "むし",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "speed_boost",
+        "name": null
+      }
+    ]
+  },
+  "seviper": {
+    "baseStats": {
+      "hp": 73,
+      "attack": 100,
+      "defense": 60,
+      "speed": 65,
+      "spAttack": 100,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "shed_skin",
+        "name": null
+      }
+    ]
+  },
+  "zangoose": {
+    "baseStats": {
+      "hp": 73,
+      "attack": 115,
+      "defense": 60,
+      "speed": 90,
+      "spAttack": 60,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "immunity",
+        "name": "めんえき"
+      }
+    ]
+  },
+  "camerupt": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 100,
+      "defense": 70,
+      "speed": 40,
+      "spAttack": 105,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "ほのお",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "magma_armor",
+        "name": null
+      }
+    ]
+  },
+  "sharpedo": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 120,
+      "defense": 40,
+      "speed": 95,
+      "spAttack": 95,
+      "spDefense": 40
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_DARK"
+    ],
+    "typeNames": [
+      "みず",
+      "あく"
+    ],
+    "abilities": [
+      {
+        "id": "rough_skin",
+        "name": null
+      }
+    ]
+  },
+  "tropius": {
+    "baseStats": {
+      "hp": 99,
+      "attack": 68,
+      "defense": 83,
+      "speed": 51,
+      "spAttack": 72,
+      "spDefense": 87
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "くさ",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "magneton": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 60,
+      "defense": 95,
+      "speed": 70,
+      "spAttack": 120,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_STEEL"
+    ],
+    "typeNames": [
+      "でんき",
+      "はがね"
+    ],
+    "abilities": [
+      {
+        "id": "magnet_pull",
+        "name": null
+      },
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      }
+    ]
+  },
+  "mantine": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 40,
+      "defense": 70,
+      "speed": 70,
+      "spAttack": 80,
+      "spDefense": 140
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "みず",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      },
+      {
+        "id": "water_absorb",
+        "name": null
+      }
+    ]
+  },
+  "stantler": {
+    "baseStats": {
+      "hp": 73,
+      "attack": 95,
+      "defense": 62,
+      "speed": 85,
+      "spAttack": 85,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      }
+    ]
+  },
+  "absol": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 130,
+      "defense": 60,
+      "speed": 75,
+      "spAttack": 75,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_DARK",
+      "TYPE_DARK"
+    ],
+    "typeNames": [
+      "あく",
+      "あく"
+    ],
+    "abilities": [
+      {
+        "id": "pressure",
+        "name": "プレッシャー"
+      }
+    ]
+  },
+  "swalot": {
+    "baseStats": {
+      "hp": 100,
+      "attack": 73,
+      "defense": 83,
+      "speed": 55,
+      "spAttack": 73,
+      "spDefense": 83
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "liquid_ooze",
+        "name": null
+      },
+      {
+        "id": "sticky_hold",
+        "name": null
+      }
+    ]
+  },
+  "crawdaunt": {
+    "baseStats": {
+      "hp": 63,
+      "attack": 120,
+      "defense": 85,
+      "speed": 55,
+      "spAttack": 90,
+      "spDefense": 55
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_DARK"
+    ],
+    "typeNames": [
+      "みず",
+      "あく"
+    ],
+    "abilities": [
+      {
+        "id": "hyper_cutter",
+        "name": null
+      },
+      {
+        "id": "shell_armor",
+        "name": null
+      }
+    ]
+  },
+  "pidgeot": {
+    "baseStats": {
+      "hp": 83,
+      "attack": 80,
+      "defense": 75,
+      "speed": 91,
+      "spAttack": 70,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "grumpig": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 45,
+      "defense": 65,
+      "speed": 80,
+      "spAttack": 90,
+      "spDefense": 110
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      },
+      {
+        "id": "own_tempo",
+        "name": null
+      }
+    ]
+  },
+  "torkoal": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 85,
+      "defense": 140,
+      "speed": 20,
+      "spAttack": 85,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "white_smoke",
+        "name": null
+      }
+    ]
+  },
+  "kingler": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 130,
+      "defense": 115,
+      "speed": 75,
+      "spAttack": 50,
+      "spDefense": 50
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "hyper_cutter",
+        "name": null
+      },
+      {
+        "id": "shell_armor",
+        "name": null
+      }
+    ]
+  },
+  "cacturne": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 115,
+      "defense": 60,
+      "speed": 55,
+      "spAttack": 115,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_DARK"
+    ],
+    "typeNames": [
+      "くさ",
+      "あく"
+    ],
+    "abilities": [
+      {
+        "id": "sand_veil",
+        "name": null
+      }
+    ]
+  },
+  "bellossom": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 80,
+      "defense": 85,
+      "speed": 50,
+      "spAttack": 90,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "octillery": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 105,
+      "defense": 75,
+      "speed": 45,
+      "spAttack": 105,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "suction_cups",
+        "name": null
+      }
+    ]
+  },
+  "huntail": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 104,
+      "defense": 105,
+      "speed": 52,
+      "spAttack": 94,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      }
+    ]
+  },
+  "gorebyss": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 84,
+      "defense": 105,
+      "speed": 52,
+      "spAttack": 114,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      }
+    ]
+  },
+  "relicanth": {
+    "baseStats": {
+      "hp": 100,
+      "attack": 90,
+      "defense": 130,
+      "speed": 55,
+      "spAttack": 45,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_ROCK"
+    ],
+    "typeNames": [
+      "みず",
+      "いわ"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      },
+      {
+        "id": "rock_head",
+        "name": null
+      }
+    ]
+  },
+  "omastar": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 60,
+      "defense": 125,
+      "speed": 55,
+      "spAttack": 115,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "いわ",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      },
+      {
+        "id": "shell_armor",
+        "name": null
+      }
+    ]
+  },
+  "kabutops": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 115,
+      "defense": 105,
+      "speed": 80,
+      "spAttack": 65,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "いわ",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      },
+      {
+        "id": "battle_armor",
+        "name": null
+      }
+    ]
+  },
+  "poliwrath": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 85,
+      "defense": 95,
+      "speed": 70,
+      "spAttack": 70,
+      "spDefense": 90
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "みず",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "water_absorb",
+        "name": null
+      },
+      {
+        "id": "damp",
+        "name": "しめりけ"
+      }
+    ]
+  },
+  "scyther": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 110,
+      "defense": 80,
+      "speed": 105,
+      "spAttack": 55,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "むし",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "swarm",
+        "name": "むしのしらせ"
+      }
+    ]
+  },
+  "pinsir": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 125,
+      "defense": 100,
+      "speed": 85,
+      "spAttack": 55,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_BUG"
+    ],
+    "typeNames": [
+      "むし",
+      "むし"
+    ],
+    "abilities": [
+      {
+        "id": "hyper_cutter",
+        "name": null
+      }
+    ]
+  },
+  "politoed": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 75,
+      "defense": 75,
+      "speed": 70,
+      "spAttack": 90,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "water_absorb",
+        "name": null
+      },
+      {
+        "id": "damp",
+        "name": "しめりけ"
+      }
+    ]
+  },
+  "cloyster": {
+    "baseStats": {
+      "hp": 50,
+      "attack": 95,
+      "defense": 180,
+      "speed": 70,
+      "spAttack": 85,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_ICE"
+    ],
+    "typeNames": [
+      "みず",
+      "こおり"
+    ],
+    "abilities": [
+      {
+        "id": "shell_armor",
+        "name": null
+      }
+    ]
+  },
+  "dugtrio": {
+    "baseStats": {
+      "hp": 35,
+      "attack": 80,
+      "defense": 50,
+      "speed": 120,
+      "spAttack": 50,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "じめん",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "sand_veil",
+        "name": null
+      },
+      {
+        "id": "arena_trap",
+        "name": null
+      }
+    ]
+  },
+  "medicham": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 60,
+      "defense": 75,
+      "speed": 80,
+      "spAttack": 60,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "かくとう",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "pure_power",
+        "name": null
+      }
+    ]
+  },
+  "misdreavus": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 60,
+      "defense": 60,
+      "speed": 85,
+      "spAttack": 85,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_GHOST",
+      "TYPE_GHOST"
+    ],
+    "typeNames": [
+      "ゴースト",
+      "ゴースト"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "fearow": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 90,
+      "defense": 65,
+      "speed": 100,
+      "spAttack": 61,
+      "spDefense": 61
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "keen_eye",
+        "name": null
+      }
+    ]
+  },
+  "granbull": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 120,
+      "defense": 75,
+      "speed": 45,
+      "spAttack": 60,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      },
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      }
+    ]
+  },
+  "jynx": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 50,
+      "defense": 35,
+      "speed": 95,
+      "spAttack": 115,
+      "spDefense": 95
+    },
+    "types": [
+      "TYPE_ICE",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "こおり",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      }
+    ]
+  },
+  "dusclops": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 70,
+      "defense": 130,
+      "speed": 25,
+      "spAttack": 60,
+      "spDefense": 130
+    },
+    "types": [
+      "TYPE_GHOST",
+      "TYPE_GHOST"
+    ],
+    "typeNames": [
+      "ゴースト",
+      "ゴースト"
+    ],
+    "abilities": [
+      {
+        "id": "pressure",
+        "name": "プレッシャー"
+      }
+    ]
+  },
+  "dodrio": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 110,
+      "defense": 70,
+      "speed": 100,
+      "spAttack": 60,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "run_away",
+        "name": null
+      },
+      {
+        "id": "early_bird",
+        "name": null
+      }
+    ]
+  },
+  "mr-mime": {
+    "baseStats": {
+      "hp": 40,
+      "attack": 45,
+      "defense": 65,
+      "speed": 90,
+      "spAttack": 100,
+      "spDefense": 120
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "soundproof",
+        "name": "ぼうおん"
+      }
+    ]
+  },
+  "lanturn": {
+    "baseStats": {
+      "hp": 125,
+      "attack": 58,
+      "defense": 58,
+      "speed": 67,
+      "spAttack": 76,
+      "spDefense": 76
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "みず",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "volt_absorb",
+        "name": null
+      },
+      {
+        "id": "illuminate",
+        "name": "はっこう"
+      }
+    ]
+  },
+  "breloom": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 130,
+      "defense": 80,
+      "speed": 70,
+      "spAttack": 60,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "くさ",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "effect_spore",
+        "name": null
+      }
+    ]
+  },
+  "forretress": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 90,
+      "defense": 140,
+      "speed": 40,
+      "spAttack": 60,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_STEEL"
+    ],
+    "typeNames": [
+      "むし",
+      "はがね"
+    ],
+    "abilities": [
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      }
+    ]
+  },
+  "whiscash": {
+    "baseStats": {
+      "hp": 110,
+      "attack": 78,
+      "defense": 73,
+      "speed": 60,
+      "spAttack": 76,
+      "spDefense": 71
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "みず",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      }
+    ]
+  },
+  "xatu": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 75,
+      "defense": 70,
+      "speed": 95,
+      "spAttack": 95,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "エスパー",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "synchronize",
+        "name": "シンクロ"
+      },
+      {
+        "id": "early_bird",
+        "name": null
+      }
+    ]
+  },
+  "skarmory": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 80,
+      "defense": 140,
+      "speed": 70,
+      "spAttack": 40,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_STEEL",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "はがね",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "keen_eye",
+        "name": null
+      },
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      }
+    ]
+  },
+  "marowak": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 80,
+      "defense": 110,
+      "speed": 45,
+      "spAttack": 50,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "じめん",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "rock_head",
+        "name": null
+      },
+      {
+        "id": "lightning_rod",
+        "name": null
+      }
+    ]
+  },
+  "quagsire": {
+    "baseStats": {
+      "hp": 95,
+      "attack": 85,
+      "defense": 85,
+      "speed": 35,
+      "spAttack": 65,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "みず",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "damp",
+        "name": "しめりけ"
+      },
+      {
+        "id": "water_absorb",
+        "name": null
+      }
+    ]
+  },
+  "clefable": {
+    "baseStats": {
+      "hp": 95,
+      "attack": 70,
+      "defense": 73,
+      "speed": 60,
+      "spAttack": 85,
+      "spDefense": 90
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "cute_charm",
+        "name": null
+      }
+    ]
+  },
+  "hariyama": {
+    "baseStats": {
+      "hp": 144,
+      "attack": 120,
+      "defense": 60,
+      "speed": 50,
+      "spAttack": 40,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "かくとう",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      },
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "raichu": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 90,
+      "defense": 55,
+      "speed": 100,
+      "spAttack": 90,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "static",
+        "name": "せいでんき"
+      }
+    ]
+  },
+  "dewgong": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 70,
+      "defense": 80,
+      "speed": 70,
+      "spAttack": 70,
+      "spDefense": 95
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_ICE"
+    ],
+    "typeNames": [
+      "みず",
+      "こおり"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      }
+    ]
+  },
+  "manectric": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 75,
+      "defense": 60,
+      "speed": 105,
+      "spAttack": 105,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "static",
+        "name": "せいでんき"
+      },
+      {
+        "id": "lightning_rod",
+        "name": null
+      }
+    ]
+  },
+  "vileplume": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 80,
+      "defense": 85,
+      "speed": 50,
+      "spAttack": 100,
+      "spDefense": 90
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "くさ",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "victreebel": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 105,
+      "defense": 65,
+      "speed": 70,
+      "spAttack": 100,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "くさ",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "electrode": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 50,
+      "defense": 70,
+      "speed": 140,
+      "spAttack": 80,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "soundproof",
+        "name": "ぼうおん"
+      },
+      {
+        "id": "static",
+        "name": "せいでんき"
+      }
+    ]
+  },
+  "exploud": {
+    "baseStats": {
+      "hp": 104,
+      "attack": 91,
+      "defense": 63,
+      "speed": 68,
+      "spAttack": 91,
+      "spDefense": 63
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "soundproof",
+        "name": "ぼうおん"
+      }
+    ]
+  },
+  "shiftry": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 100,
+      "defense": 60,
+      "speed": 80,
+      "spAttack": 90,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_DARK"
+    ],
+    "typeNames": [
+      "くさ",
+      "あく"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      },
+      {
+        "id": "early_bird",
+        "name": null
+      }
+    ]
+  },
+  "glalie": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 80,
+      "defense": 80,
+      "speed": 80,
+      "spAttack": 80,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_ICE",
+      "TYPE_ICE"
+    ],
+    "typeNames": [
+      "こおり",
+      "こおり"
+    ],
+    "abilities": [
+      {
+        "id": "inner_focus",
+        "name": null
+      }
+    ]
+  },
+  "ludicolo": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 70,
+      "defense": 70,
+      "speed": 70,
+      "spAttack": 90,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "みず",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      },
+      {
+        "id": "rain_dish",
+        "name": null
+      }
+    ]
+  },
+  "hypno": {
+    "baseStats": {
+      "hp": 85,
+      "attack": 73,
+      "defense": 70,
+      "speed": 67,
+      "spAttack": 73,
+      "spDefense": 115
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "insomnia",
+        "name": "ふみん"
+      }
+    ]
+  },
+  "golem": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 110,
+      "defense": 130,
+      "speed": 45,
+      "spAttack": 55,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "いわ",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "rock_head",
+        "name": null
+      },
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      }
+    ]
+  },
+  "rhydon": {
+    "baseStats": {
+      "hp": 105,
+      "attack": 130,
+      "defense": 120,
+      "speed": 40,
+      "spAttack": 45,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_ROCK"
+    ],
+    "typeNames": [
+      "じめん",
+      "いわ"
+    ],
+    "abilities": [
+      {
+        "id": "lightning_rod",
+        "name": null
+      },
+      {
+        "id": "rock_head",
+        "name": null
+      }
+    ]
+  },
+  "alakazam": {
+    "baseStats": {
+      "hp": 55,
+      "attack": 50,
+      "defense": 45,
+      "speed": 120,
+      "spAttack": 135,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "synchronize",
+        "name": "シンクロ"
+      },
+      {
+        "id": "inner_focus",
+        "name": null
+      }
+    ]
+  },
+  "weezing": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 90,
+      "defense": 120,
+      "speed": 60,
+      "spAttack": 85,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "kangaskhan": {
+    "baseStats": {
+      "hp": 105,
+      "attack": 95,
+      "defense": 80,
+      "speed": 90,
+      "spAttack": 40,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "early_bird",
+        "name": null
+      }
+    ]
+  },
+  "electabuzz": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 83,
+      "defense": 57,
+      "speed": 105,
+      "spAttack": 95,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "static",
+        "name": "せいでんき"
+      }
+    ]
+  },
+  "tauros": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 100,
+      "defense": 95,
+      "speed": 110,
+      "spAttack": 40,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      }
+    ]
+  },
+  "slowbro": {
+    "baseStats": {
+      "hp": 95,
+      "attack": 75,
+      "defense": 110,
+      "speed": 30,
+      "spAttack": 100,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "みず",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      },
+      {
+        "id": "own_tempo",
+        "name": null
+      }
+    ]
+  },
+  "slowking": {
+    "baseStats": {
+      "hp": 95,
+      "attack": 75,
+      "defense": 80,
+      "speed": 30,
+      "spAttack": 100,
+      "spDefense": 110
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "みず",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      },
+      {
+        "id": "own_tempo",
+        "name": null
+      }
+    ]
+  },
+  "miltank": {
+    "baseStats": {
+      "hp": 95,
+      "attack": 80,
+      "defense": 105,
+      "speed": 100,
+      "spAttack": 40,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      }
+    ]
+  },
+  "altaria": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 70,
+      "defense": 90,
+      "speed": 80,
+      "spAttack": 70,
+      "spDefense": 105
+    },
+    "types": [
+      "TYPE_DRAGON",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ドラゴン",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "natural_cure",
+        "name": null
+      }
+    ]
+  },
+  "nidoqueen": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 82,
+      "defense": 87,
+      "speed": 76,
+      "spAttack": 75,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "どく",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "poison_point",
+        "name": null
+      }
+    ]
+  },
+  "nidoking": {
+    "baseStats": {
+      "hp": 81,
+      "attack": 92,
+      "defense": 77,
+      "speed": 85,
+      "spAttack": 85,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "どく",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "poison_point",
+        "name": null
+      }
+    ]
+  },
+  "magmar": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 95,
+      "defense": 57,
+      "speed": 93,
+      "spAttack": 100,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "flame_body",
+        "name": null
+      }
+    ]
+  },
+  "cradily": {
+    "baseStats": {
+      "hp": 86,
+      "attack": 81,
+      "defense": 97,
+      "speed": 43,
+      "spAttack": 81,
+      "spDefense": 107
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "いわ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "suction_cups",
+        "name": null
+      }
+    ]
+  },
+  "armaldo": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 125,
+      "defense": 100,
+      "speed": 45,
+      "spAttack": 70,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_BUG"
+    ],
+    "typeNames": [
+      "いわ",
+      "むし"
+    ],
+    "abilities": [
+      {
+        "id": "battle_armor",
+        "name": null
+      }
+    ]
+  },
+  "golduck": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 82,
+      "defense": 78,
+      "speed": 85,
+      "spAttack": 95,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "damp",
+        "name": "しめりけ"
+      },
+      {
+        "id": "cloud_nine",
+        "name": null
+      }
+    ]
+  },
+  "rapidash": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 100,
+      "defense": 70,
+      "speed": 105,
+      "spAttack": 80,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "run_away",
+        "name": null
+      },
+      {
+        "id": "flash_fire",
+        "name": null
+      }
+    ]
+  },
+  "muk": {
+    "baseStats": {
+      "hp": 105,
+      "attack": 105,
+      "defense": 75,
+      "speed": 50,
+      "spAttack": 65,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "どく",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "stench",
+        "name": "あくしゅう"
+      },
+      {
+        "id": "sticky_hold",
+        "name": null
+      }
+    ]
+  },
+  "gengar": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 65,
+      "defense": 60,
+      "speed": 110,
+      "spAttack": 130,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_GHOST",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "ゴースト",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "ampharos": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 75,
+      "defense": 75,
+      "speed": 55,
+      "spAttack": 115,
+      "spDefense": 90
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "static",
+        "name": "せいでんき"
+      }
+    ]
+  },
+  "scizor": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 130,
+      "defense": 100,
+      "speed": 65,
+      "spAttack": 55,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_STEEL"
+    ],
+    "typeNames": [
+      "むし",
+      "はがね"
+    ],
+    "abilities": [
+      {
+        "id": "swarm",
+        "name": "むしのしらせ"
+      }
+    ]
+  },
+  "heracross": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 125,
+      "defense": 75,
+      "speed": 85,
+      "spAttack": 40,
+      "spDefense": 95
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "むし",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "swarm",
+        "name": "むしのしらせ"
+      },
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "ursaring": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 130,
+      "defense": 75,
+      "speed": 55,
+      "spAttack": 75,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "houndoom": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 90,
+      "defense": 50,
+      "speed": 95,
+      "spAttack": 110,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_DARK",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "あく",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "early_bird",
+        "name": null
+      },
+      {
+        "id": "flash_fire",
+        "name": null
+      }
+    ]
+  },
+  "donphan": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 120,
+      "defense": 120,
+      "speed": 50,
+      "spAttack": 60,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "じめん",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      }
+    ]
+  },
+  "claydol": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 70,
+      "defense": 105,
+      "speed": 75,
+      "spAttack": 70,
+      "spDefense": 120
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "じめん",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "wailord": {
+    "baseStats": {
+      "hp": 170,
+      "attack": 90,
+      "defense": 45,
+      "speed": 60,
+      "spAttack": 90,
+      "spDefense": 45
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "water_veil",
+        "name": null
+      },
+      {
+        "id": "oblivious",
+        "name": "どんかん"
+      }
+    ]
+  },
+  "ninetales": {
+    "baseStats": {
+      "hp": 73,
+      "attack": 76,
+      "defense": 75,
+      "speed": 100,
+      "spAttack": 81,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "flash_fire",
+        "name": null
+      }
+    ]
+  },
+  "machamp": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 130,
+      "defense": 80,
+      "speed": 55,
+      "spAttack": 65,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_FIGHTING",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "かくとう",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "guts",
+        "name": "こんじょう"
+      }
+    ]
+  },
+  "shuckle": {
+    "baseStats": {
+      "hp": 20,
+      "attack": 10,
+      "defense": 230,
+      "speed": 5,
+      "spAttack": 10,
+      "spDefense": 230
+    },
+    "types": [
+      "TYPE_BUG",
+      "TYPE_ROCK"
+    ],
+    "typeNames": [
+      "むし",
+      "いわ"
+    ],
+    "abilities": [
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      }
+    ]
+  },
+  "steelix": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 85,
+      "defense": 200,
+      "speed": 30,
+      "spAttack": 55,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_STEEL",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "はがね",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "rock_head",
+        "name": null
+      },
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      }
+    ]
+  },
+  "tentacruel": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 70,
+      "defense": 65,
+      "speed": 100,
+      "spAttack": 80,
+      "spDefense": 120
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "みず",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "clear_body",
+        "name": null
+      },
+      {
+        "id": "liquid_ooze",
+        "name": null
+      }
+    ]
+  },
+  "aerodactyl": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 105,
+      "defense": 65,
+      "speed": 130,
+      "spAttack": 60,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "いわ",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "rock_head",
+        "name": null
+      },
+      {
+        "id": "pressure",
+        "name": "プレッシャー"
+      }
+    ]
+  },
+  "porygon2": {
+    "baseStats": {
+      "hp": 85,
+      "attack": 80,
+      "defense": 90,
+      "speed": 60,
+      "spAttack": 105,
+      "spDefense": 95
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "trace",
+        "name": "トレース"
+      }
+    ]
+  },
+  "gardevoir": {
+    "baseStats": {
+      "hp": 68,
+      "attack": 65,
+      "defense": 65,
+      "speed": 80,
+      "spAttack": 125,
+      "spDefense": 115
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "synchronize",
+        "name": "シンクロ"
+      },
+      {
+        "id": "trace",
+        "name": "トレース"
+      }
+    ]
+  },
+  "exeggutor": {
+    "baseStats": {
+      "hp": 95,
+      "attack": 95,
+      "defense": 85,
+      "speed": 55,
+      "spAttack": 125,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "くさ",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "chlorophyll",
+        "name": "ようりょくそ"
+      }
+    ]
+  },
+  "starmie": {
+    "baseStats": {
+      "hp": 60,
+      "attack": 75,
+      "defense": 85,
+      "speed": 115,
+      "spAttack": 100,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "みず",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "illuminate",
+        "name": "はっこう"
+      },
+      {
+        "id": "natural_cure",
+        "name": null
+      }
+    ]
+  },
+  "flygon": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 100,
+      "defense": 80,
+      "speed": 100,
+      "spAttack": 80,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_GROUND",
+      "TYPE_DRAGON"
+    ],
+    "typeNames": [
+      "じめん",
+      "ドラゴン"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      },
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "venusaur": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 82,
+      "defense": 83,
+      "speed": 80,
+      "spAttack": 100,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_POISON"
+    ],
+    "typeNames": [
+      "くさ",
+      "どく"
+    ],
+    "abilities": [
+      {
+        "id": "overgrow",
+        "name": "しんりょく"
+      }
+    ]
+  },
+  "vaporeon": {
+    "baseStats": {
+      "hp": 130,
+      "attack": 65,
+      "defense": 60,
+      "speed": 65,
+      "spAttack": 110,
+      "spDefense": 95
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "water_absorb",
+        "name": null
+      }
+    ]
+  },
+  "jolteon": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 65,
+      "defense": 60,
+      "speed": 130,
+      "spAttack": 110,
+      "spDefense": 95
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "volt_absorb",
+        "name": null
+      }
+    ]
+  },
+  "flareon": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 130,
+      "defense": 60,
+      "speed": 65,
+      "spAttack": 95,
+      "spDefense": 110
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "flash_fire",
+        "name": null
+      }
+    ]
+  },
+  "meganium": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 82,
+      "defense": 100,
+      "speed": 80,
+      "spAttack": 83,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "overgrow",
+        "name": "しんりょく"
+      }
+    ]
+  },
+  "espeon": {
+    "baseStats": {
+      "hp": 65,
+      "attack": 65,
+      "defense": 60,
+      "speed": 110,
+      "spAttack": 130,
+      "spDefense": 95
+    },
+    "types": [
+      "TYPE_PSYCHIC",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "エスパー",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "synchronize",
+        "name": "シンクロ"
+      }
+    ]
+  },
+  "umbreon": {
+    "baseStats": {
+      "hp": 95,
+      "attack": 65,
+      "defense": 110,
+      "speed": 65,
+      "spAttack": 60,
+      "spDefense": 130
+    },
+    "types": [
+      "TYPE_DARK",
+      "TYPE_DARK"
+    ],
+    "typeNames": [
+      "あく",
+      "あく"
+    ],
+    "abilities": [
+      {
+        "id": "synchronize",
+        "name": "シンクロ"
+      }
+    ]
+  },
+  "blastoise": {
+    "baseStats": {
+      "hp": 79,
+      "attack": 83,
+      "defense": 100,
+      "speed": 78,
+      "spAttack": 85,
+      "spDefense": 105
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "torrent",
+        "name": "げきりゅう"
+      }
+    ]
+  },
+  "feraligatr": {
+    "baseStats": {
+      "hp": 85,
+      "attack": 105,
+      "defense": 100,
+      "speed": 78,
+      "spAttack": 79,
+      "spDefense": 83
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "torrent",
+        "name": "げきりゅう"
+      }
+    ]
+  },
+  "aggron": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 110,
+      "defense": 180,
+      "speed": 50,
+      "spAttack": 60,
+      "spDefense": 60
+    },
+    "types": [
+      "TYPE_STEEL",
+      "TYPE_ROCK"
+    ],
+    "typeNames": [
+      "はがね",
+      "いわ"
+    ],
+    "abilities": [
+      {
+        "id": "sturdy",
+        "name": "がんじょう"
+      },
+      {
+        "id": "rock_head",
+        "name": null
+      }
+    ]
+  },
+  "blaziken": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 120,
+      "defense": 70,
+      "speed": 80,
+      "spAttack": 110,
+      "spDefense": 70
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIGHTING"
+    ],
+    "typeNames": [
+      "ほのお",
+      "かくとう"
+    ],
+    "abilities": [
+      {
+        "id": "blaze",
+        "name": "もうか"
+      }
+    ]
+  },
+  "walrein": {
+    "baseStats": {
+      "hp": 110,
+      "attack": 80,
+      "defense": 90,
+      "speed": 65,
+      "spAttack": 95,
+      "spDefense": 90
+    },
+    "types": [
+      "TYPE_ICE",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "こおり",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "thick_fat",
+        "name": null
+      }
+    ]
+  },
+  "sceptile": {
+    "baseStats": {
+      "hp": 70,
+      "attack": 85,
+      "defense": 65,
+      "speed": 120,
+      "spAttack": 105,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_GRASS",
+      "TYPE_GRASS"
+    ],
+    "typeNames": [
+      "くさ",
+      "くさ"
+    ],
+    "abilities": [
+      {
+        "id": "overgrow",
+        "name": "しんりょく"
+      }
+    ]
+  },
+  "charizard": {
+    "baseStats": {
+      "hp": 78,
+      "attack": 84,
+      "defense": 78,
+      "speed": 100,
+      "spAttack": 109,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "blaze",
+        "name": "もうか"
+      }
+    ]
+  },
+  "typhlosion": {
+    "baseStats": {
+      "hp": 78,
+      "attack": 84,
+      "defense": 78,
+      "speed": 100,
+      "spAttack": 109,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "blaze",
+        "name": "もうか"
+      }
+    ]
+  },
+  "lapras": {
+    "baseStats": {
+      "hp": 130,
+      "attack": 85,
+      "defense": 80,
+      "speed": 60,
+      "spAttack": 85,
+      "spDefense": 95
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_ICE"
+    ],
+    "typeNames": [
+      "みず",
+      "こおり"
+    ],
+    "abilities": [
+      {
+        "id": "water_absorb",
+        "name": null
+      },
+      {
+        "id": "shell_armor",
+        "name": null
+      }
+    ]
+  },
+  "crobat": {
+    "baseStats": {
+      "hp": 85,
+      "attack": 90,
+      "defense": 80,
+      "speed": 130,
+      "spAttack": 70,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_POISON",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "どく",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "inner_focus",
+        "name": null
+      }
+    ]
+  },
+  "swampert": {
+    "baseStats": {
+      "hp": 100,
+      "attack": 110,
+      "defense": 90,
+      "speed": 60,
+      "spAttack": 85,
+      "spDefense": 90
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_GROUND"
+    ],
+    "typeNames": [
+      "みず",
+      "じめん"
+    ],
+    "abilities": [
+      {
+        "id": "torrent",
+        "name": "げきりゅう"
+      }
+    ]
+  },
+  "gyarados": {
+    "baseStats": {
+      "hp": 95,
+      "attack": 125,
+      "defense": 79,
+      "speed": 81,
+      "spAttack": 60,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "みず",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      }
+    ]
+  },
+  "snorlax": {
+    "baseStats": {
+      "hp": 160,
+      "attack": 110,
+      "defense": 65,
+      "speed": 30,
+      "spAttack": 65,
+      "spDefense": 110
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "immunity",
+        "name": "めんえき"
+      },
+      {
+        "id": "thick_fat",
+        "name": null
+      }
+    ]
+  },
+  "kingdra": {
+    "baseStats": {
+      "hp": 75,
+      "attack": 95,
+      "defense": 95,
+      "speed": 85,
+      "spAttack": 95,
+      "spDefense": 95
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_DRAGON"
+    ],
+    "typeNames": [
+      "みず",
+      "ドラゴン"
+    ],
+    "abilities": [
+      {
+        "id": "swift_swim",
+        "name": null
+      }
+    ]
+  },
+  "blissey": {
+    "baseStats": {
+      "hp": 255,
+      "attack": 10,
+      "defense": 10,
+      "speed": 55,
+      "spAttack": 75,
+      "spDefense": 135
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "natural_cure",
+        "name": null
+      },
+      {
+        "id": "serene_grace",
+        "name": null
+      }
+    ]
+  },
+  "milotic": {
+    "baseStats": {
+      "hp": 95,
+      "attack": 60,
+      "defense": 79,
+      "speed": 81,
+      "spAttack": 100,
+      "spDefense": 125
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "marvel_scale",
+        "name": null
+      }
+    ]
+  },
+  "arcanine": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 110,
+      "defense": 80,
+      "speed": 95,
+      "spAttack": 100,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      },
+      {
+        "id": "flash_fire",
+        "name": null
+      }
+    ]
+  },
+  "salamence": {
+    "baseStats": {
+      "hp": 95,
+      "attack": 135,
+      "defense": 80,
+      "speed": 100,
+      "spAttack": 110,
+      "spDefense": 80
+    },
+    "types": [
+      "TYPE_DRAGON",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ドラゴン",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "intimidate",
+        "name": "いかく"
+      }
+    ]
+  },
+  "metagross": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 135,
+      "defense": 130,
+      "speed": 70,
+      "spAttack": 95,
+      "spDefense": 90
+    },
+    "types": [
+      "TYPE_STEEL",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "はがね",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "clear_body",
+        "name": null
+      }
+    ]
+  },
+  "slaking": {
+    "baseStats": {
+      "hp": 150,
+      "attack": 160,
+      "defense": 100,
+      "speed": 100,
+      "spAttack": 95,
+      "spDefense": 65
+    },
+    "types": [
+      "TYPE_NORMAL",
+      "TYPE_NORMAL"
+    ],
+    "typeNames": [
+      "ノーマル",
+      "ノーマル"
+    ],
+    "abilities": [
+      {
+        "id": "truant",
+        "name": "なまけ"
+      }
+    ]
+  },
+  "articuno": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 85,
+      "defense": 100,
+      "speed": 85,
+      "spAttack": 95,
+      "spDefense": 125
+    },
+    "types": [
+      "TYPE_ICE",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "こおり",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "pressure",
+        "name": "プレッシャー"
+      }
+    ]
+  },
+  "zapdos": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 90,
+      "defense": 85,
+      "speed": 100,
+      "spAttack": 125,
+      "spDefense": 90
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "でんき",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "pressure",
+        "name": "プレッシャー"
+      }
+    ]
+  },
+  "moltres": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 100,
+      "defense": 90,
+      "speed": 90,
+      "spAttack": 125,
+      "spDefense": 85
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "pressure",
+        "name": "プレッシャー"
+      }
+    ]
+  },
+  "raikou": {
+    "baseStats": {
+      "hp": 90,
+      "attack": 85,
+      "defense": 75,
+      "speed": 115,
+      "spAttack": 115,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_ELECTRIC",
+      "TYPE_ELECTRIC"
+    ],
+    "typeNames": [
+      "でんき",
+      "でんき"
+    ],
+    "abilities": [
+      {
+        "id": "pressure",
+        "name": "プレッシャー"
+      }
+    ]
+  },
+  "entei": {
+    "baseStats": {
+      "hp": 115,
+      "attack": 115,
+      "defense": 85,
+      "speed": 100,
+      "spAttack": 90,
+      "spDefense": 75
+    },
+    "types": [
+      "TYPE_FIRE",
+      "TYPE_FIRE"
+    ],
+    "typeNames": [
+      "ほのお",
+      "ほのお"
+    ],
+    "abilities": [
+      {
+        "id": "pressure",
+        "name": "プレッシャー"
+      }
+    ]
+  },
+  "suicune": {
+    "baseStats": {
+      "hp": 100,
+      "attack": 75,
+      "defense": 115,
+      "speed": 85,
+      "spAttack": 90,
+      "spDefense": 115
+    },
+    "types": [
+      "TYPE_WATER",
+      "TYPE_WATER"
+    ],
+    "typeNames": [
+      "みず",
+      "みず"
+    ],
+    "abilities": [
+      {
+        "id": "pressure",
+        "name": "プレッシャー"
+      }
+    ]
+  },
+  "regirock": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 100,
+      "defense": 200,
+      "speed": 50,
+      "spAttack": 50,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_ROCK"
+    ],
+    "typeNames": [
+      "いわ",
+      "いわ"
+    ],
+    "abilities": [
+      {
+        "id": "clear_body",
+        "name": null
+      }
+    ]
+  },
+  "regice": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 50,
+      "defense": 100,
+      "speed": 50,
+      "spAttack": 100,
+      "spDefense": 200
+    },
+    "types": [
+      "TYPE_ICE",
+      "TYPE_ICE"
+    ],
+    "typeNames": [
+      "こおり",
+      "こおり"
+    ],
+    "abilities": [
+      {
+        "id": "clear_body",
+        "name": null
+      }
+    ]
+  },
+  "registeel": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 75,
+      "defense": 150,
+      "speed": 50,
+      "spAttack": 75,
+      "spDefense": 150
+    },
+    "types": [
+      "TYPE_STEEL",
+      "TYPE_STEEL"
+    ],
+    "typeNames": [
+      "はがね",
+      "はがね"
+    ],
+    "abilities": [
+      {
+        "id": "clear_body",
+        "name": null
+      }
+    ]
+  },
+  "latias": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 80,
+      "defense": 90,
+      "speed": 110,
+      "spAttack": 110,
+      "spDefense": 130
+    },
+    "types": [
+      "TYPE_DRAGON",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "ドラゴン",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "latios": {
+    "baseStats": {
+      "hp": 80,
+      "attack": 90,
+      "defense": 80,
+      "speed": 110,
+      "spAttack": 130,
+      "spDefense": 110
+    },
+    "types": [
+      "TYPE_DRAGON",
+      "TYPE_PSYCHIC"
+    ],
+    "typeNames": [
+      "ドラゴン",
+      "エスパー"
+    ],
+    "abilities": [
+      {
+        "id": "levitate",
+        "name": "ふゆう"
+      }
+    ]
+  },
+  "dragonite": {
+    "baseStats": {
+      "hp": 91,
+      "attack": 134,
+      "defense": 95,
+      "speed": 80,
+      "spAttack": 100,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_DRAGON",
+      "TYPE_FLYING"
+    ],
+    "typeNames": [
+      "ドラゴン",
+      "ひこう"
+    ],
+    "abilities": [
+      {
+        "id": "inner_focus",
+        "name": null
+      }
+    ]
+  },
+  "tyranitar": {
+    "baseStats": {
+      "hp": 100,
+      "attack": 134,
+      "defense": 110,
+      "speed": 61,
+      "spAttack": 95,
+      "spDefense": 100
+    },
+    "types": [
+      "TYPE_ROCK",
+      "TYPE_DARK"
+    ],
+    "typeNames": [
+      "いわ",
+      "あく"
+    ],
+    "abilities": [
+      {
+        "id": "sand_stream",
+        "name": null
+      }
+    ]
+  }
+}

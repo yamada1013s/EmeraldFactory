@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>バトルファクトリー実数値テスト</title>
+</head>
+<body>
+    <h1>バトルファクトリー実数値テスト</h1>
+
+    <button onclick="runTest()">バクオングを計算する</button>
+
+    <pre id="result">ボタンを押してください。</pre>
+
+    <script src="js/stat-calculator.js"></script>
+
+    <script>
+        async function runTest() {
+
+            const resultElement = document.getElementById("result");
+
+            try {
+
+                resultElement.textContent = "JSONを読み込んでいます...";
+
+                const response = await fetch(
+                    "data/factory-rentals-ja-with-items.json"
+                );
+
+                if (!response.ok) {
+                    throw new Error("JSONファイルを読み込めませんでした。");
+                }
+
+                const rentals = await response.json();
+
+                const rental = rentals.find(
+                    item => item.sourceIndex === 493
+                );
+
+                if (!rental) {
+                    throw new Error("バクオングが見つかりません。");
+                }
+
+                // 個体値最大での計算
+                const maxResult = calculateRentalStats(
+                    rental,
+                    "Lv.50",
+                    5
+                );
+
+                // 個体値最低・最高の比較
+                const rangeResult = calculateRentalStatsRange(
+                    rental,
+                    "Lv.50",
+                    5
+                );
+
+                resultElement.textContent = JSON.stringify({
+                    pokemon: rental.species.ja,
+                    level: 50,
+                    rank: 5,
+                    ivRange: rangeResult.ivRange,
+                    statRanges: rangeResult.statRanges,
+                    maxStats: maxResult.stats
+                }, null, 2);
+
+            } catch (error) {
+
+                resultElement.textContent =
+                    "エラー: " + error.message;
+
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>

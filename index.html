@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エメラルド バトルファクトリー</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#20251f;background:#f3f6f1}
+*{box-sizing:border-box}body{margin:0}header{background:#244c37;color:white;padding:22px max(18px,calc((100% - 1100px)/2))}
+h1{font-size:1.35rem;margin:0 0 5px}.sub{opacity:.85;font-size:.9rem}
+main{max-width:1100px;margin:22px auto;padding:0 16px}
+.panel{background:white;border:1px solid #dce5dc;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px #2030200a}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button,.filelabel{border:1px solid #cbd8cc;background:#fff;border-radius:9px;padding:9px 13px;font:inherit;cursor:pointer}
+button.active{background:#244c37;color:white;border-color:#244c37}
+button.primary{background:#244c37;color:white;border-color:#244c37}
+input,select{font:inherit;padding:10px;border:1px solid #cbd8cc;border-radius:9px;background:white;max-width:100%}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.controls input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.stat{color:#5d6a5e;font-size:.85rem}.empty{padding:28px;text-align:center;color:#687368;border:1px dashed #cbd8cc;border-radius:12px}
+.card{border:1px solid #dce5dc;border-radius:12px;padding:13px}
+.card h3{margin:0 0 8px}.tag{display:inline-block;background:#edf4ed;border-radius:20px;padding:3px 8px;font-size:.78rem;margin:2px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;padding:9px;border-bottom:1px solid #e6ece6}
+small{color:#687368}.hidden{display:none}.notice{font-size:.88rem;color:#5b685d;line-height:1.6}
+@media(max-width:600px){header{padding:18px}main{margin:14px auto}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+ <h1>エメラルド バトルファクトリー</h1>
+ <div class="sub">レンタルセット検索・管理ツール（試作版）</div>
+</header>
+<main>
+ <section class="panel">
+  <div class="controls">
+   <div><strong id="count">データ未登録</strong><div class="stat">データはこのブラウザ内に保存されます</div></div>
+   <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+    <label class="filelabel">JSONを読み込む<input id="import" type="file" accept=".json,application/json" hidden></label>
+    <button id="export">データを書き出す</button>
+   </div>
+  </div>
+ </section>
+ <section class="panel">
+  <div class="tabs">
+   <button class="active" data-tab="search">セット検索</button>
+   <button data-tab="damage">ダメージ計算（準備中）</button>
+   <button data-tab="about">使い方・仕様</button>
+  </div>
+  <div id="search">
+   <div class="controls" style="margin-bottom:13px">
+    <input id="q" placeholder="ポケモン名・技名・持ち物で検索">
+    <select id="level"><option value="all">レベル区分：すべて</option><option>Lv.50</option><option>オープンレベル</option></select>
+    <select id="tier"><option value="all">ランク：すべて</option><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select>
+   </div>
+   <div id="results" class="empty">まだデータが読み込まれていません。上の「JSONを読み込む」からデータファイルを選択してください。</div>
+  </div>
+  <div id="damage" class="hidden">
+   <div class="empty">ダメージ計算機能は、セットデータと第三世代の計算仕様を検証した後に追加します。未検証の数値を表示しない方針です。</div>
+  </div>
+  <div id="about" class="hidden">
+   <p>この試作版は、レンタルセットの検索・閲覧を行うための土台です。</p>
+   <ul>
+    <li>画面表示は日本語を基本にします。</li>
+    <li>英語の内部IDは照合用に保持し、日本語名とは別項目で管理します。</li>
+    <li>Lv.50とオープンレベル、ランク別の出現範囲を分けて扱います。</li>
+    <li>読み込んだデータはブラウザのローカルストレージに保存します。</li>
+    <li>「データを書き出す」でバックアップできます。</li>
+   </ul>
+   <p class="notice">注意：この配布物には、未検証のレンタルセット実データやダメージ計算結果は含めていません。データ形式と画面動作を先に確認するための試作版です。</p>
+  </div>
+ </section>
+</main>
+<script>
+const KEY="emeraldFactoryDatasetV0";
+let dataset=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(dataset));render()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ document.getElementById("count").textContent=`登録セット：${dataset.length}件`;
+ const q=document.getElementById("q").value.trim().toLowerCase();
+ const lv=document.getElementById("level").value, tier=document.getElementById("tier").value;
+ const rows=dataset.filter(x=>{
+  const blob=[x.species?.ja,x.species?.id,...(x.moves||[]).flatMap(m=>[m.ja,m.id]),x.item?.ja,x.item?.id,x.nature?.ja,x.nature?.id].join(" ").toLowerCase();
+  return (!q||blob.includes(q))&&(lv==="all"||(x.levelModes||[]).includes(lv))&&(tier==="all"||(x.ranks||[]).map(String).includes(tier));
+ });
+ const el=document.getElementById("results");
+ if(!rows.length){el.className="empty";el.textContent=dataset.length?"条件に一致するセットはありません。":"まだデータが読み込まれていません。上の「JSONを読み込む」からデータファイルを選択してください。";return}
+ el.className="grid";
+ el.innerHTML=rows.slice(0,300).map(x=>`<article class="card">
+ <h3>${esc(x.species?.ja||x.species?.id||"名称未設定")}</h3>
+ <div class="stat">データID：${esc(x.id)} ／ 元データ番号：${esc(x.sourceIndex)}</div>
+ <p>${(x.moves||[]).map(m=>`<span class="tag">${esc(m.ja||m.id)}</span>`).join("")}</p>
+ <div>持ち物：${esc(x.item?.ja||x.item?.id||"未設定")}</div>
+ <div>性格：${esc(x.nature?.ja||x.nature?.id||"未設定")}</div>
+ <div class="stat">努力値配分：${esc(x.evSpread?.raw||"未設定")}</div>
+ <div class="stat">区分：${esc((x.levelModes||[]).join("・")||"未設定")} ／ ランク：${esc((x.ranks||[]).join("・")||"未設定")}</div>
+ </article>`).join("");
+ if(rows.length>300) el.insertAdjacentHTML("beforeend",`<p class="stat">表示は先頭300件まで（該当${rows.length}件）。検索条件を追加してください。</p>`);
+}
+document.getElementById("import").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const parsed=JSON.parse(await f.text());const arr=Array.isArray(parsed)?parsed:parsed.records;
+  if(!Array.isArray(arr))throw Error("JSONの形式が違います");
+  dataset=arr;save();alert(`${dataset.length}件を読み込みました`);
+ }catch(err){alert("読み込み失敗："+err.message)}e.target.value="";
+});
+document.getElementById("export").onclick=()=>{
+ const blob=new Blob([JSON.stringify({format:"emerald-factory-dataset-v1",records:dataset},null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="emerald-factory-data.json";a.click();URL.revokeObjectURL(a.href);
+};
+["q","level","tier"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+ ["search","damage","about"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab));
+});
+render();
+</script>
+</body></html>

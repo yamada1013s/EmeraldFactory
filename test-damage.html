@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>第三世代ダメージ計算テスト</title>
+</head>
+<body>
+    <h1>第三世代ダメージ計算テスト</h1>
+
+    <button onclick="runTest()">テスト実行</button>
+
+    <pre id="result">ボタンを押してください。</pre>
+
+    <script src="js/damage-calculator.js"></script>
+
+    <script>
+        function runTest() {
+
+            try {
+
+                const tests = {
+
+                    "じしん": getDamageClass("TYPE_GROUND"),
+
+                    "ソーラービーム": getDamageClass("TYPE_GRASS"),
+
+                    "カウンター": getDamageClass("TYPE_FIGHTING"),
+
+                    "ノーマル → バクオング": getTypeEffectiveness(
+                        "TYPE_NORMAL",
+                        ["TYPE_NORMAL", "TYPE_NORMAL"]
+                    ),
+
+                    "かくとう → バクオング": getTypeEffectiveness(
+                        "TYPE_FIGHTING",
+                        ["TYPE_NORMAL", "TYPE_NORMAL"]
+                    ),
+
+                    "ゴースト → バクオング": getTypeEffectiveness(
+                        "TYPE_GHOST",
+                        ["TYPE_NORMAL", "TYPE_NORMAL"]
+                    ),
+
+                    "じめん → ほのお・ひこう": getTypeEffectiveness(
+                        "TYPE_GROUND",
+                        ["TYPE_FIRE", "TYPE_FLYING"]
+                    ),
+
+                    "こおり → くさ・じめん": getTypeEffectiveness(
+                        "TYPE_ICE",
+                        ["TYPE_GRASS", "TYPE_GROUND"]
+                    )
+                };
+
+                document.getElementById("result").textContent =
+                    JSON.stringify(tests, null, 2);
+
+            } catch (error) {
+
+                document.getElementById("result").textContent =
+                    "エラー: " + error.message;
+
+                console.error(error);
+            }
+        }
+    </script>
+<script>
+const damageTests = [
+    {
+        name: "物理技の基本ダメージ",
+        input: { level: 50, attack: 136, defense: 100, power: 100 },
+        expected: 61
+    },
+    {
+        name: "特殊技の基本ダメージ",
+        input: { level: 50, attack: 136, defense: 100, power: 120 },
+        expected: 73
+    }
+];
+
+const damageResults = damageTests.map(test => {
+    const actual = calculateBaseDamage(test.input);
+
+    return {
+        name: test.name,
+        expected: test.expected,
+        actual,
+        result: actual === test.expected ? "OK" : "NG"
+    };
+});
+
+document.body.insertAdjacentHTML(
+    "beforeend",
+    "<h2>基本ダメージ計算テスト</h2><pre>" +
+    JSON.stringify(damageResults, null, 2) +
+    "</pre>"
+);
+</script>
+<script>
+const typeModifierTests = [
+    {
+        name: "タイプ一致（ノーマル技・バクオング）",
+        input: {
+            damage: 50,
+            moveType: "TYPE_NORMAL",
+            attackerTypes: ["TYPE_NORMAL"],
+            defenderTypes: ["TYPE_NORMAL"]
+        },
+        expectedDamage: 75,
+        expectedEffectiveness: 1,
+        expectedSTAB: true
+    },
+    {
+        name: "弱点（かくとう技・バクオング）",
+        input: {
+            damage: 50,
+            moveType: "TYPE_FIGHTING",
+            attackerTypes: ["TYPE_NORMAL"],
+            defenderTypes: ["TYPE_NORMAL"]
+        },
+        expectedDamage: 100,
+        expectedEffectiveness: 2,
+        expectedSTAB: false
+    },
+    {
+        name: "半減（ゴースト技・あくタイプ）",
+        input: {
+            damage: 50,
+            moveType: "TYPE_GHOST",
+            attackerTypes: ["TYPE_GHOST"],
+            defenderTypes: ["TYPE_DARK"]
+        },
+        expectedDamage: 37,
+        expectedEffectiveness: 0.5,
+        expectedSTAB: true
+    },
+    {
+        name: "無効（ゴースト技・ノーマルタイプ）",
+        input: {
+            damage: 50,
+            moveType: "TYPE_GHOST",
+            attackerTypes: ["TYPE_GHOST"],
+            defenderTypes: ["TYPE_NORMAL"]
+        },
+        expectedDamage: 0,
+        expectedEffectiveness: 0,
+        expectedSTAB: true
+    }
+];
+
+const typeModifierResults = typeModifierTests.map(test => {
+    const actual = applyTypeModifiers(
+        test.input.damage,
+        test.input.moveType,
+        test.input.attackerTypes,
+        test.input.defenderTypes
+    );
+
+    const passed =
+        actual.damage === test.expectedDamage &&
+        actual.effectiveness === test.expectedEffectiveness &&
+        actual.hasSTAB === test.expectedSTAB;
+
+    return {
+        name: test.name,
+        expectedDamage: test.expectedDamage,
+        actualDamage: actual.damage,
+        effectiveness: actual.effectiveness,
+        hasSTAB: actual.hasSTAB,
+        result: passed ? "OK" : "NG"
+    };
+});
+
+document.body.insertAdjacentHTML(
+    "beforeend",
+    "<h2>タイプ補正テスト</h2><pre>" +
+    JSON.stringify(typeModifierResults, null, 2) +
+    "</pre>"
+);
+</script>
+<script>
+const statStageTests = [
+    { name: "ランク+1", stat: 100, stage: 1, expected: 150 },
+    { name: "ランク+2", stat: 100, stage: 2, expected: 200 },
+    { name: "ランク+3", stat: 100, stage: 3, expected: 250 },
+    { name: "ランク-1", stat: 100, stage: -1, expected: 66 },
+    { name: "ランク-2", stat: 100, stage: -2, expected: 50 },
+    { name: "ランク-3", stat: 100, stage: -3, expected: 40 },
+    { name: "ランク0", stat: 100, stage: 0, expected: 100 },
+    { name: "ランク+6", stat: 100, stage: 6, expected: 400 },
+    { name: "ランク-6", stat: 100, stage: -6, expected: 25 }
+];
+
+const statStageResults = statStageTests.map(test => {
+    const actual = applyStatStage(test.stat, test.stage);
+
+    return {
+        name: test.name,
+        expected: test.expected,
+        actual,
+        result: actual === test.expected ? "OK" : "NG"
+    };
+});
+
+document.body.insertAdjacentHTML(
+    "beforeend",
+    "<h2>能力ランク補正テスト</h2><pre>" +
+    JSON.stringify(statStageResults, null, 2) +
+    "</pre>"
+);
+</script>
+<script>
+const stageDamageTests = [
+    {
+        name: "能力ランクなし",
+        input: {
+            level: 50,
+            attack: 100,
+            defense: 100,
+            power: 100
+        },
+        expected: 46
+    },
+    {
+        name: "攻撃ランク+1",
+        input: {
+            level: 50,
+            attack: 100,
+            defense: 100,
+            power: 100,
+            attackStage: 1
+        },
+        expected: 68
+    },
+    {
+        name: "防御ランク+1",
+        input: {
+            level: 50,
+            attack: 100,
+            defense: 100,
+            power: 100,
+            defenseStage: 1
+        },
+        expected: 31
+    },
+    {
+        name: "攻撃ランク-1",
+        input: {
+            level: 50,
+            attack: 100,
+            defense: 100,
+            power: 100,
+            attackStage: -1
+        },
+        expected: 31
+    }
+];
+
+const stageDamageResults = stageDamageTests.map(test => {
+    const actual = calculateDamageWithStages(test.input);
+
+    return {
+        name: test.name,
+        expected: test.expected,
+        actual,
+        result: actual === test.expected ? "OK" : "NG"
+    };
+});
+
+document.body.insertAdjacentHTML(
+    "beforeend",
+    "<h2>能力ランク適用ダメージテスト</h2><pre>" +
+    JSON.stringify(stageDamageResults, null, 2) +
+    "</pre>"
+);
+</script>
+<script>
+const burnTests = [
+    {
+        name: "通常の物理技",
+        input: {
+            damage: 100,
+            damageClass: "physical",
+            isBurned: false
+        },
+        expected: 100
+    },
+    {
+        name: "やけど状態の物理技",
+        input: {
+            damage: 100,
+            damageClass: "physical",
+            isBurned: true
+        },
+        expected: 50
+    },
+    {
+        name: "やけど＋こんじょう",
+        input: {
+            damage: 100,
+            damageClass: "physical",
+            isBurned: true,
+            hasGuts: true
+        },
+        expected: 100
+    },
+    {
+        name: "やけど状態の特殊技",
+        input: {
+            damage: 100,
+            damageClass: "special",
+            isBurned: true
+        },
+        expected: 100
+    },
+    {
+        name: "奇数ダメージの端数処理",
+        input: {
+            damage: 51,
+            damageClass: "physical",
+            isBurned: true
+        },
+        expected: 25
+    }
+];
+
+const burnResults = burnTests.map(test => {
+    const actual = applyBurnModifier(
+        test.input.damage,
+        test.input.damageClass,
+        test.input.isBurned,
+        test.input.hasGuts ?? false
+    );
+
+    return {
+        name: test.name,
+        expected: test.expected,
+        actual,
+        result: actual === test.expected ? "OK" : "NG"
+    };
+});
+
+document.body.insertAdjacentHTML(
+    "beforeend",
+    "<h2>やけど補正テスト</h2><pre>" +
+    JSON.stringify(burnResults, null, 2) +
+    "</pre>"
+);
+</script>
+<script>
+const screenTests = [
+    {
+        name: "物理技・壁なし",
+        input: { damage: 100, damageClass: "physical" },
+        expected: 100
+    },
+    {
+        name: "物理技・リフレクター",
+        input: {
+            damage: 100,
+            damageClass: "physical",
+            hasReflect: true
+        },
+        expected: 50
+    },
+    {
+        name: "特殊技・ひかりのかべ",
+        input: {
+            damage: 100,
+            damageClass: "special",
+            hasLightScreen: true
+        },
+        expected: 50
+    },
+    {
+        name: "特殊技・リフレクター",
+        input: {
+            damage: 100,
+            damageClass: "special",
+            hasReflect: true
+        },
+        expected: 100
+    },
+    {
+        name: "物理技・ひかりのかべ",
+        input: {
+            damage: 100,
+            damageClass: "physical",
+            hasLightScreen: true
+        },
+        expected: 100
+    },
+    {
+        name: "奇数ダメージ・リフレクター",
+        input: {
+            damage: 51,
+            damageClass: "physical",
+            hasReflect: true
+        },
+        expected: 25
+    }
+];
+
+const screenResults = screenTests.map(test => {
+    const actual = applyScreenModifier(
+        test.input.damage,
+        test.input.damageClass,
+        test.input.hasReflect ?? false,
+        test.input.hasLightScreen ?? false
+    );
+
+    return {
+        name: test.name,
+        expected: test.expected,
+        actual,
+        result: actual === test.expected ? "OK" : "NG"
+    };
+});
+
+document.body.insertAdjacentHTML(
+    "beforeend",
+    "<h2>壁補正テスト</h2><pre>" +
+    JSON.stringify(screenResults, null, 2) +
+    "</pre>"
+);
+</script>
+<script>
+const itemBoostTests = [
+    {
+        name: "くろおび＋かくとう技",
+        power: 100,
+        moveType: "TYPE_FIGHTING",
+        itemId: "black-belt",
+        expected: 110
+    },
+    {
+        name: "もくたん＋ほのお技",
+        power: 100,
+        moveType: "TYPE_FIRE",
+        itemId: "charcoal",
+        expected: 110
+    },
+    {
+        name: "くろおび＋ノーマル技",
+        power: 100,
+        moveType: "TYPE_NORMAL",
+        itemId: "black-belt",
+        expected: 100
+    },
+    {
+        name: "道具なし",
+        power: 100,
+        moveType: "TYPE_WATER",
+        itemId: "none",
+        expected: 100
+    },
+    {
+        name: "威力40の技＋タイプ強化",
+        power: 40,
+        moveType: "TYPE_GRASS",
+        itemId: "miracle-seed",
+        expected: 44
+    },
+    {
+        name: "威力55の技＋タイプ強化",
+        power: 55,
+        moveType: "TYPE_ELECTRIC",
+        itemId: "magnet",
+        expected: 60
+    }
+];
+
+const itemBoostResults = itemBoostTests.map(test => {
+    const actual = applyTypeBoostItem(
+        test.power,
+        test.moveType,
+        test.itemId
+    );
+
+    return {
+        name: test.name,
+        expected: test.expected,
+        actual,
+        result: actual === test.expected ? "OK" : "NG"
+    };
+});
+
+document.body.insertAdjacentHTML(
+    "beforeend",
+    "<h2>タイプ強化アイテムテスト</h2><pre>" +
+    JSON.stringify(itemBoostResults, null, 2) +
+    "</pre>"
+);
+</script>
+</body>
+</html>

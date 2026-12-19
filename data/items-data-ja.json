@@ -1,0 +1,260 @@
+{
+  "aspear-berry": {
+    "id": "aspear-berry",
+    "ja": "ナナシのみ",
+    "holdEffect": "HOLD_EFFECT_CURE_FRZ",
+    "holdEffectParam": null
+  },
+  "black-belt": {
+    "id": "black-belt",
+    "ja": "くろおび",
+    "holdEffect": "HOLD_EFFECT_FIGHTING_POWER",
+    "holdEffectParam": 10
+  },
+  "black-glasses": {
+    "id": "black-glasses",
+    "ja": "くろいメガネ",
+    "holdEffect": "HOLD_EFFECT_DARK_POWER",
+    "holdEffectParam": 10
+  },
+  "bright-powder": {
+    "id": "bright-powder",
+    "ja": "ひかりのこな",
+    "holdEffect": "HOLD_EFFECT_EVASION_UP",
+    "holdEffectParam": 10
+  },
+  "charcoal": {
+    "id": "charcoal",
+    "ja": "もくたん",
+    "holdEffect": "HOLD_EFFECT_FIRE_POWER",
+    "holdEffectParam": 10
+  },
+  "cheri-berry": {
+    "id": "cheri-berry",
+    "ja": "クラボのみ",
+    "holdEffect": "HOLD_EFFECT_CURE_PAR",
+    "holdEffectParam": null
+  },
+  "chesto-berry": {
+    "id": "chesto-berry",
+    "ja": "カゴのみ",
+    "holdEffect": "HOLD_EFFECT_CURE_SLP",
+    "holdEffectParam": null
+  },
+  "choice-band": {
+    "id": "choice-band",
+    "ja": "こだわりハチマキ",
+    "holdEffect": "HOLD_EFFECT_CHOICE_BAND",
+    "holdEffectParam": null
+  },
+  "deep-sea-scale": {
+    "id": "deep-sea-scale",
+    "ja": "しんかいのウロコ",
+    "holdEffect": "HOLD_EFFECT_DEEP_SEA_SCALE",
+    "holdEffectParam": null
+  },
+  "focus-band": {
+    "id": "focus-band",
+    "ja": "きあいのハチマキ",
+    "holdEffect": "HOLD_EFFECT_FOCUS_BAND",
+    "holdEffectParam": 10
+  },
+  "hard-stone": {
+    "id": "hard-stone",
+    "ja": "かたいいし",
+    "holdEffect": "HOLD_EFFECT_ROCK_POWER",
+    "holdEffectParam": 10
+  },
+  "kings-rock": {
+    "id": "kings-rock",
+    "ja": "おうじゃのしるし",
+    "holdEffect": "HOLD_EFFECT_FLINCH",
+    "holdEffectParam": 10
+  },
+  "lax-incense": {
+    "id": "lax-incense",
+    "ja": "のんきのおこう",
+    "holdEffect": "HOLD_EFFECT_EVASION_UP",
+    "holdEffectParam": 5
+  },
+  "leftovers": {
+    "id": "leftovers",
+    "ja": "たべのこし",
+    "holdEffect": "HOLD_EFFECT_LEFTOVERS",
+    "holdEffectParam": 10
+  },
+  "leppa-berry": {
+    "id": "leppa-berry",
+    "ja": "ヒメリのみ",
+    "holdEffect": "HOLD_EFFECT_RESTORE_PP",
+    "holdEffectParam": 10
+  },
+  "liechi-berry": {
+    "id": "liechi-berry",
+    "ja": "チイラのみ",
+    "holdEffect": "HOLD_EFFECT_ATTACK_UP",
+    "holdEffectParam": 4
+  },
+  "light-ball": {
+    "id": "light-ball",
+    "ja": "でんきだま",
+    "holdEffect": "HOLD_EFFECT_LIGHT_BALL",
+    "holdEffectParam": null
+  },
+  "lum-berry": {
+    "id": "lum-berry",
+    "ja": "ラムのみ",
+    "holdEffect": "HOLD_EFFECT_CURE_STATUS",
+    "holdEffectParam": null
+  },
+  "magnet": {
+    "id": "magnet",
+    "ja": "じしゃく",
+    "holdEffect": "HOLD_EFFECT_ELECTRIC_POWER",
+    "holdEffectParam": 10
+  },
+  "mental-herb": {
+    "id": "mental-herb",
+    "ja": "メンタルハーブ",
+    "holdEffect": "HOLD_EFFECT_CURE_ATTRACT",
+    "holdEffectParam": null
+  },
+  "metal-coat": {
+    "id": "metal-coat",
+    "ja": "メタルコート",
+    "holdEffect": "HOLD_EFFECT_STEEL_POWER",
+    "holdEffectParam": 10
+  },
+  "metal-powder": {
+    "id": "metal-powder",
+    "ja": "メタルパウダー",
+    "holdEffect": "HOLD_EFFECT_METAL_POWDER",
+    "holdEffectParam": null
+  },
+  "miracle-seed": {
+    "id": "miracle-seed",
+    "ja": "きせきのタネ",
+    "holdEffect": "HOLD_EFFECT_GRASS_POWER",
+    "holdEffectParam": 10
+  },
+  "mystic-water": {
+    "id": "mystic-water",
+    "ja": "しんぴのしずく",
+    "holdEffect": "HOLD_EFFECT_WATER_POWER",
+    "holdEffectParam": 10
+  },
+  "never-melt-ice": {
+    "id": "never-melt-ice",
+    "ja": "とけないこおり",
+    "holdEffect": "HOLD_EFFECT_ICE_POWER",
+    "holdEffectParam": 10
+  },
+  "pecha-berry": {
+    "id": "pecha-berry",
+    "ja": "モモンのみ",
+    "holdEffect": "HOLD_EFFECT_CURE_PSN",
+    "holdEffectParam": null
+  },
+  "persim-berry": {
+    "id": "persim-berry",
+    "ja": "キーのみ",
+    "holdEffect": "HOLD_EFFECT_CURE_CONFUSION",
+    "holdEffectParam": null
+  },
+  "petaya-berry": {
+    "id": "petaya-berry",
+    "ja": "ヤタピのみ",
+    "holdEffect": "HOLD_EFFECT_SP_ATTACK_UP",
+    "holdEffectParam": 4
+  },
+  "poison-barb": {
+    "id": "poison-barb",
+    "ja": "どくバリ",
+    "holdEffect": "HOLD_EFFECT_POISON_POWER",
+    "holdEffectParam": 10
+  },
+  "quick-claw": {
+    "id": "quick-claw",
+    "ja": "せんせいのツメ",
+    "holdEffect": "HOLD_EFFECT_QUICK_CLAW",
+    "holdEffectParam": 20
+  },
+  "rawst-berry": {
+    "id": "rawst-berry",
+    "ja": "チーゴのみ",
+    "holdEffect": "HOLD_EFFECT_CURE_BRN",
+    "holdEffectParam": null
+  },
+  "salac-berry": {
+    "id": "salac-berry",
+    "ja": "カムラのみ",
+    "holdEffect": "HOLD_EFFECT_SPEED_UP",
+    "holdEffectParam": 4
+  },
+  "scope-lens": {
+    "id": "scope-lens",
+    "ja": "ピントレンズ",
+    "holdEffect": "HOLD_EFFECT_SCOPE_LENS",
+    "holdEffectParam": null
+  },
+  "sharp-beak": {
+    "id": "sharp-beak",
+    "ja": "するどいくちばし",
+    "holdEffect": "HOLD_EFFECT_FLYING_POWER",
+    "holdEffectParam": 10
+  },
+  "shell-bell": {
+    "id": "shell-bell",
+    "ja": "かいがらのすず",
+    "holdEffect": "HOLD_EFFECT_SHELL_BELL",
+    "holdEffectParam": 8
+  },
+  "silk-scarf": {
+    "id": "silk-scarf",
+    "ja": "シルクのスカーフ",
+    "holdEffect": "HOLD_EFFECT_NORMAL_POWER",
+    "holdEffectParam": 10
+  },
+  "silver-powder": {
+    "id": "silver-powder",
+    "ja": "ぎんのこな",
+    "holdEffect": "HOLD_EFFECT_BUG_POWER",
+    "holdEffectParam": 10
+  },
+  "sitrus-berry": {
+    "id": "sitrus-berry",
+    "ja": "オボンのみ",
+    "holdEffect": "HOLD_EFFECT_RESTORE_HP",
+    "holdEffectParam": 30
+  },
+  "soft-sand": {
+    "id": "soft-sand",
+    "ja": "やわらかいすな",
+    "holdEffect": "HOLD_EFFECT_GROUND_POWER",
+    "holdEffectParam": 10
+  },
+  "stick": {
+    "id": "stick",
+    "ja": "ながねぎ",
+    "holdEffect": "HOLD_EFFECT_STICK",
+    "holdEffectParam": null
+  },
+  "thick-club": {
+    "id": "thick-club",
+    "ja": "ふといホネ",
+    "holdEffect": "HOLD_EFFECT_THICK_CLUB",
+    "holdEffectParam": null
+  },
+  "twisted-spoon": {
+    "id": "twisted-spoon",
+    "ja": "まがったスプーン",
+    "holdEffect": "HOLD_EFFECT_PSYCHIC_POWER",
+    "holdEffectParam": 10
+  },
+  "white-herb": {
+    "id": "white-herb",
+    "ja": "しろいハーブ",
+    "holdEffect": "HOLD_EFFECT_RESTORE_STATS",
+    "holdEffectParam": null
+  }
+}
