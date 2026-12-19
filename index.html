@@ -568,9 +568,19 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null){
  const defenseAbility=document.getElementById("defender-ability").value;
  const attackStatus=document.getElementById("attacker-status").value;
  const defenseStatus=document.getElementById("defender-status").value;
- const attackStage=Number(document.getElementById("attacker-"+(cls==="physical"?"attack":"spattack")+"-stage").value);
+ let attackStage=Number(document.getElementById("attacker-"+(cls==="physical"?"attack":"spattack")+"-stage").value);
  const defenseStage=Number(document.getElementById("defender-"+(cls==="physical"?"defense":"spdefense")+"-stage").value);
  const attackerItem=a.item?.itemData||{},defenderItem=d.item?.itemData||{};
+ // チイラのみ・ヤタピのみ：HPが発動ライン以下なら対応する能力ランクを+1
+ if(maxHpForAbility!==null){
+  const berryPercent=Math.max(1,Math.min(100,Number(document.getElementById("attacker-hp-percent").value)||100));
+  const berryHp=Math.floor(maxHpForAbility*berryPercent/100);
+  const berryThreshold=Math.floor(maxHpForAbility/Math.max(1,Number(attackerItem.holdEffectParam)||4));
+  if(berryHp<=berryThreshold){
+   if(cls==="physical"&&attackerItem.holdEffect==="HOLD_EFFECT_ATTACK_UP")attackStage=Math.min(6,attackStage+1);
+   if(cls==="special"&&attackerItem.holdEffect==="HOLD_EFFECT_SP_ATTACK_UP")attackStage=Math.min(6,attackStage+1);
+  }
+ }
  // 第三世代のCalculateBaseDamageと同じ順序で、まず実数値側の補正を適用
  if(cls==="physical"&&(attackAbility==="huge_power"||attackAbility==="pure_power"))atk*=2;
  atk=applyTypeBoostStat(atk,type,attackerItem);
