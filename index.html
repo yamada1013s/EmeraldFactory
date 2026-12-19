@@ -23,6 +23,12 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;
 small{color:#687368}.hidden{display:none}.notice{font-size:.88rem;color:#5b685d;line-height:1.6}
 details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
 .stat-table{margin-top:8px}.stat-table th,.stat-table td{padding:5px 7px}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.detail-box{background:#f7faf6;border:1px solid #e2eae1;border-radius:10px;padding:10px;min-width:0}
+.detail-box h4{margin:0 0 8px;font-size:.95rem;color:#244c37}
+.move-table{font-size:.84rem}.move-table th,.move-table td{padding:6px 4px;vertical-align:top}
+.pill{display:inline-block;border-radius:6px;background:#edf4ed;padding:2px 6px;font-size:.78rem}
+
 @media(max-width:600px){header{padding:18px}main{margin:14px auto}.panel{padding:13px}}
 </style>
 <script src="js/stat-calculator.js"></script>
@@ -81,21 +87,85 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function statTable(rental,levelMode,rank){
  try{
   const result=calculateRentalStatsRange(rental,levelMode,rank);
-  const names=STAT_NAMES;
   let html='<table class="stat-table"><thead><tr><th>能力</th><th>最低</th><th>最高</th></tr></thead><tbody>';
-  Object.keys(names).forEach(k=>{html+='<tr><td>'+names[k]+'</td><td>'+result.statRanges[k].min+'</td><td>'+result.statRanges[k].max+'</td></tr>'});
+  Object.keys(STAT_NAMES).forEach(k=>{html+='<tr><td>'+STAT_NAMES[k]+'</td><td>'+result.statRanges[k].min+'</td><td>'+result.statRanges[k].max+'</td></tr>'});
   return html+'</tbody></table><p class="stat">個体値：'+result.ivRange.min+'～'+result.ivRange.max+' ／ レベル：'+resultLevel(levelMode)+'</p>';
  }catch(e){return '<p class="notice">実数値を計算できません：'+esc(e.message)+'</p>'}
 }
 function resultLevel(mode){return mode==="Lv.50"?"50":"100"}
+function baseStatTable(speciesData){
+ const stats=speciesData?.baseStats;
+ if(!stats)return '<p class="stat">種族値データなし</p>';
+ return '<table><tbody>'+Object.keys(STAT_NAMES).map(k=>'<tr><td>'+STAT_NAMES[k]+'</td><td>'+esc(stats[k])+'</td></tr>').join("")+'</tbody></table>';
+}
+function abilityList(speciesData){
+ const abilities=speciesData?.abilities||[];
+ if(!abilities.length)return '<span class="stat">特性データなし</span>';
+ return abilities.map(a=>'<span class="tag">'+esc(a.name||a.id)+' <small>('+esc(a.id)+')</small></span>').join("");
+}
+const ITEM_EFFECT_NAMES={
+ HOLD_EFFECT_NORMAL_POWER:"ノーマル技の威力を10%上げる",
+ HOLD_EFFECT_FIGHTING_POWER:"かくとう技の威力を10%上げる",
+ HOLD_EFFECT_FLYING_POWER:"ひこう技の威力を10%上げる",
+ HOLD_EFFECT_POISON_POWER:"どく技の威力を10%上げる",
+ HOLD_EFFECT_GROUND_POWER:"じめん技の威力を10%上げる",
+ HOLD_EFFECT_ROCK_POWER:"いわ技の威力を10%上げる",
+ HOLD_EFFECT_BUG_POWER:"むし技の威力を10%上げる",
+ HOLD_EFFECT_GHOST_POWER:"ゴースト技の威力を10%上げる",
+ HOLD_EFFECT_STEEL_POWER:"はがね技の威力を10%上げる",
+ HOLD_EFFECT_FIRE_POWER:"ほのお技の威力を10%上げる",
+ HOLD_EFFECT_WATER_POWER:"みず技の威力を10%上げる",
+ HOLD_EFFECT_GRASS_POWER:"くさ技の威力を10%上げる",
+ HOLD_EFFECT_ELECTRIC_POWER:"でんき技の威力を10%上げる",
+ HOLD_EFFECT_PSYCHIC_POWER:"エスパー技の威力を10%上げる",
+ HOLD_EFFECT_ICE_POWER:"こおり技の威力を10%上げる",
+ HOLD_EFFECT_DRAGON_POWER:"ドラゴン技の威力を10%上げる",
+ HOLD_EFFECT_DARK_POWER:"あく技の威力を10%上げる",
+ HOLD_EFFECT_CURE_PAR:"まひ状態を治す",
+ HOLD_EFFECT_CURE_SLP:"ねむり状態を治す",
+ HOLD_EFFECT_CURE_PSN:"どく・もうどく状態を治す",
+ HOLD_EFFECT_CURE_BRN:"やけど状態を治す",
+ HOLD_EFFECT_CURE_FRZ:"こおり状態を治す",
+ HOLD_EFFECT_CURE_STATUS:"状態異常を治す",
+ HOLD_EFFECT_CURE_CONFUSION:"こんらん状態を治す",
+ HOLD_EFFECT_LEFTOVERS:"ターン終了時にHPを回復する",
+ HOLD_EFFECT_CHOICE_BAND:"こうげきを1.5倍にする（技が固定される）",
+ HOLD_EFFECT_FOCUS_BAND:"ひんしになるダメージを受けてもHP1で耐えることがある",
+ HOLD_EFFECT_QUICK_CLAW:"一定確率で先制できる",
+ HOLD_EFFECT_EVASION_UP:"相手の技が命中しにくくなる",
+ HOLD_EFFECT_FLINCH:"攻撃時に相手をひるませることがある",
+ HOLD_EFFECT_SCOPE_LENS:"急所に当たりやすくなる",
+ HOLD_EFFECT_RESTORE_PP:"技のPPを回復する",
+ HOLD_EFFECT_ATTACK_UP:"HPが少なくなるとこうげきが上がる",
+ HOLD_EFFECT_SP_ATTACK_UP:"HPが少なくなるととくこうが上がる",
+ HOLD_EFFECT_SPEED_UP:"HPが少なくなるとすばやさが上がる",
+ HOLD_EFFECT_LIGHT_BALL:"ピカチュウのとくこうを上げる",
+ HOLD_EFFECT_DEEP_SEA_SCALE:"パールルのとくぼうを上げる",
+ HOLD_EFFECT_METAL_POWDER:"メタモンのぼうぎょを上げる",
+ HOLD_EFFECT_THICK_CLUB:"カラカラ・ガラガラのこうげきを上げる",
+ HOLD_EFFECT_SHELL_BELL:"相手に与えたダメージに応じてHPを回復する"
+};
+function itemDescription(item){
+ const data=item?.itemData;
+ if(!data)return "道具の効果データなし";
+ return ITEM_EFFECT_NAMES[data.holdEffect]||("効果ID："+(data.holdEffect||"不明"));
+}
+function moveTable(moves){
+ return '<table class="move-table"><thead><tr><th>技</th><th>タイプ</th><th>分類</th><th>威力</th><th>命中</th><th>PP</th></tr></thead><tbody>'+
+ (moves||[]).map(m=>{
+  const d=m.moveData;
+  if(!d)return '<tr><td>'+esc(m.ja||m.id)+'</td><td colspan="5">技データなし</td></tr>';
+  const cls=d.damageClass==="physical"?"物理":d.damageClass==="special"?"特殊":"変化";
+  const accuracy=d.accuracy===0?"必中扱い":d.accuracy+"%";
+  return '<tr><td>'+esc(m.ja||m.id)+'</td><td>'+esc(d.typeJa)+'</td><td>'+cls+'</td><td>'+(d.power>0?d.power:"—")+'</td><td>'+accuracy+'</td><td>'+d.pp+'</td></tr>';
+ }).join("")+'</tbody></table>';
+}
 function render(){
- const count=document.getElementById("count");
- count.textContent="登録セット："+dataset.length+"件";
+ document.getElementById("count").textContent="登録セット："+dataset.length+"件";
  const q=document.getElementById("q").value.trim().toLowerCase();
- const lv=document.getElementById("level").value;
- const tier=document.getElementById("tier").value;
+ const lv=document.getElementById("level").value,tier=document.getElementById("tier").value;
  const rows=dataset.filter(x=>{
-  const blob=[x.species?.ja,x.species?.id,...(x.moves||[]).flatMap(m=>[m.ja,m.id]),x.item?.ja,x.item?.id,x.nature?.ja,x.nature?.id].join(" ").toLowerCase();
+  const blob=[x.species?.ja,x.species?.id,...(x.moves||[]).flatMap(m=>[m.ja,m.id]),x.item?.ja,x.item?.id,x.nature?.ja,x.nature?.id,...(x.speciesData?.abilities||[]).flatMap(a=>[a.name,a.id])].join(" ").toLowerCase();
   return (!q||blob.includes(q))&&(lv==="all"||(x.levelModes||[]).includes(lv))&&(tier==="all"||(x.ranks||[]).map(String).includes(tier));
  });
  const el=document.getElementById("results");
@@ -103,8 +173,19 @@ function render(){
  el.className="grid";
  el.innerHTML=rows.slice(0,300).map(x=>{
   const moveTags=(x.moves||[]).map(m=>'<span class="tag">'+esc(m.ja||m.id)+'</span>').join("");
-  const modes=(x.levelModes||[]).map(mode=>'<div><strong>'+esc(mode)+'</strong></div>'+((x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===mode&&v.rank===rank)).map(rank=>'<details><summary>ランク'+rank+'：実数値を見る</summary>'+statTable(x,mode,rank)+'</details>').join("")));
-  return '<article class="card"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3><div class="stat">元データ番号：'+esc(x.sourceIndex)+'</div><p>'+moveTags+'</p><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+'</div><div>性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">努力値：'+esc((x.evSpread?.flags||[]).join("・")||"未設定")+'</div><div class="stat">タイプ：'+esc((x.speciesData?.typeNames||[]).filter((v,i,a)=>a.indexOf(v)===i).join("・"))+'</div><hr>'+modes+'</article>';
+  const modes=(x.levelModes||[]).map(mode=>{
+   const ranks=(x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===mode&&v.rank===rank));
+   return '<div><strong>'+esc(mode)+'</strong></div>'+ranks.map(rank=>'<details><summary>ランク'+rank+'：実数値を見る</summary>'+statTable(x,mode,rank)+'</details>').join("");
+  }).join("");
+  const types=[...new Set(x.speciesData?.typeNames||[])].join("・")||"不明";
+  const detail='<details><summary>セット詳細を開く</summary><div class="detail-grid">'+
+   '<section class="detail-box"><h4>種族値</h4>'+baseStatTable(x.speciesData)+'</section>'+
+   '<section class="detail-box"><h4>特性候補</h4>'+abilityList(x.speciesData)+'<p class="stat">レンタルデータには選択された特性の個別指定がないため、候補を表示しています。</p></section>'+
+   '<section class="detail-box"><h4>持ち物の効果</h4><strong>'+esc(x.item?.ja||x.item?.id||"なし")+'</strong><p>'+esc(itemDescription(x.item))+'</p><small>効果ID：'+esc(x.item?.itemData?.holdEffect||"不明")+'</small></section>'+
+   '<section class="detail-box"><h4>努力値配分</h4><p>'+esc((x.evSpread?.flags||[]).join("・")||"未設定")+'</p><p class="stat">合計 '+esc(x.evSpread?.totalAssigned??"不明")+' / 510</p><small>各能力：'+esc(JSON.stringify(x.evSpread?.evs||{}))+'</small></section>'+
+   '<section class="detail-box" style="grid-column:1/-1"><h4>技の詳細</h4>'+moveTable(x.moves)+'</section>'+
+   '</div></details>';
+  return '<article class="card"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3><div class="stat">元データ番号：'+esc(x.sourceIndex)+'</div><p>'+moveTags+'</p><div>タイプ：'+esc(types)+'</div><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+' ／ 性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">出現：'+esc((x.levelModes||[]).join("・"))+' ／ ランク：'+esc((x.ranks||[]).join("・"))+'</div>'+detail+'<hr>'+modes+'</article>';
  }).join("");
  if(rows.length>300)el.insertAdjacentHTML("beforeend",'<p class="stat">表示は先頭300件まで（該当'+rows.length+'件）。検索条件を追加してください。</p>');
 }
