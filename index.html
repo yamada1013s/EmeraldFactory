@@ -103,6 +103,17 @@ function abilityList(speciesData){
  if(!abilities.length)return '<span class="stat">特性データなし</span>';
  return abilities.map(a=>'<span class="tag">'+esc(a.name||a.id)+' <small>('+esc(a.id)+')</small></span>').join("");
 }
+const EV_STAT_NAMES={
+ HP:"HP",ATTACK:"こうげき",DEFENSE:"ぼうぎょ",SPEED:"すばやさ",
+ SP_ATTACK:"とくこう",SP_DEFENSE:"とくぼう"
+};
+function effortValueTable(evSpread){
+ const evs=evSpread?.evs;
+ if(!evs)return '<p class="stat">努力値データなし</p>';
+ return '<table><tbody>'+Object.entries(EV_STAT_NAMES).map(([key,label])=>
+  '<tr><td>'+label+'</td><td>'+esc(evs[key]??0)+'</td></tr>'
+ ).join("")+'</tbody></table>';
+}
 const ITEM_EFFECT_NAMES={
  HOLD_EFFECT_NORMAL_POWER:"ノーマル技の威力を10%上げる",
  HOLD_EFFECT_FIGHTING_POWER:"かくとう技の威力を10%上げる",
@@ -182,7 +193,7 @@ function render(){
    '<section class="detail-box"><h4>種族値</h4>'+baseStatTable(x.speciesData)+'</section>'+
    '<section class="detail-box"><h4>特性候補</h4>'+abilityList(x.speciesData)+'<p class="stat">レンタルデータには選択された特性の個別指定がないため、候補を表示しています。</p></section>'+
    '<section class="detail-box"><h4>持ち物の効果</h4><strong>'+esc(x.item?.ja||x.item?.id||"なし")+'</strong><p>'+esc(itemDescription(x.item))+'</p><small>効果ID：'+esc(x.item?.itemData?.holdEffect||"不明")+'</small></section>'+
-   '<section class="detail-box"><h4>努力値配分</h4><p>'+esc((x.evSpread?.flags||[]).join("・")||"未設定")+'</p><p class="stat">合計 '+esc(x.evSpread?.totalAssigned??"不明")+' / 510</p><small>各能力：'+esc(JSON.stringify(x.evSpread?.evs||{}))+'</small></section>'+
+   '<section class="detail-box"><h4>努力値配分</h4>'+effortValueTable(x.evSpread)+'<p class="stat">合計 '+esc(x.evSpread?.totalAssigned??"不明")+' / 510</p></section>'+
    '<section class="detail-box" style="grid-column:1/-1"><h4>技の詳細</h4>'+moveTable(x.moves)+'</section>'+
    '</div></details>';
   return '<article class="card"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3><div class="stat">元データ番号：'+esc(x.sourceIndex)+'</div><p>'+moveTags+'</p><div>タイプ：'+esc(types)+'</div><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+' ／ 性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">出現：'+esc((x.levelModes||[]).join("・"))+' ／ ランク：'+esc((x.ranks||[]).join("・"))+'</div>'+detail+'<hr>'+modes+'</article>';
