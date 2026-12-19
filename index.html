@@ -720,11 +720,11 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  if(critical)value*=2;
  // Cmd_typecalc：タイプ一致・相性を先に適用し、その後Cmd_adjustnormaldamageで乱数補正
  if(stab)value=Math.floor(value*15/10);
- const chart=TYPE_CHART[type];
- for(const defenderType of new Set(getBattleTypes(d,document.getElementById("defender-ability").value))){
-  if(chart.immune.includes(defenderType))return {damage:0,effectiveness:0,stab,cls};
-  if(chart.weak.includes(defenderType))value=Math.floor(value*2);
-  else if(chart.resist.includes(defenderType))value=Math.floor(value/2);
+ for(const [defenderType,multiplier] of (TYPE_CHART_ORDER[type]||[])){
+  if(!defenderTypes.includes(defenderType))continue;
+  if(multiplier==="immune")return {damage:0,effectiveness:0,stab,cls};
+  if(multiplier==="super")value=Math.floor(value*2);
+  else if(multiplier==="resist")value=Math.floor(value/2);
   if(value===0)value=1;
  }
  if(value>0)value=Math.max(1,Math.floor(value*randomPercent/100));
