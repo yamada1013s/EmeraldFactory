@@ -323,7 +323,7 @@ function render(){
    '<section class="detail-box"><h4>努力値配分</h4>'+effortValueTable(x.evSpread)+'<p class="stat">合計 '+esc(x.evSpread?.totalAssigned??"不明")+' / 510</p></section>'+
    '<section class="detail-box" style="grid-column:1/-1"><h4>技の詳細</h4>'+moveTable(x.moves)+'</section>'+
    '</div></details>';
-  return '<article class="card"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3><div class="stat">元データ番号：'+esc(x.sourceIndex)+'</div><p>'+moveTags+'</p><div>タイプ：'+esc(types)+'</div><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+' ／ 性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">出現：'+esc((x.levelModes||[]).join("・"))+' ／ ランク：'+esc((x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===lv&&v.rank===rank)).join("・"))+'</div>'+detail+'<hr>'+modes+'</article>';
+  return '<article class="card"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3><div class="stat"><p>'+moveTags+'</p><div>タイプ：'+esc(types)+'</div><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+' ／ 性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">出現：'+esc((x.levelModes||[]).join("・"))+' ／ ランク：'+esc((x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===lv&&v.rank===rank)).join("・"))+'</div>'+detail+'<hr>'+modes+'</article>';
  }).join("");
  if(rows.length>300)el.insertAdjacentHTML("beforeend",'<p class="stat">表示は先頭300件まで（該当'+rows.length+'件）。検索条件を追加してください。</p>');
 }
@@ -345,13 +345,17 @@ function fillBattleSpecies(side){
  dataset.forEach(x=>{if(x.species?.id)names.set(x.species.id,x.species.ja||x.species.id)});
  document.getElementById(side+"-species-list").innerHTML=[...names.entries()]
   .sort((a,b)=>a[1].localeCompare(b[1],"ja"))
-  .map(([id,name])=>'<option value="'+esc(name)+'"></option><option value="'+esc(id)+'"></option>').join("");
+  .map(([id,name])=>'<option value="'+esc(name)+'"></option>').join("");
  fillBattleSets(side);
 }
 function fillBattleSets(side){
  const select=document.getElementById(side+"-set");
  const matches=rentalsForBattle(side);
- select.innerHTML=matches.map(x=>'<option value="'+x.sourceIndex+'">ランク'+(x.ranks||[]).filter(r=>(x.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&v.rank===r)).join("/")+' ／ セット '+x.sourceIndex+' ／ '+(x.moves||[]).map(m=>esc(m.ja||m.id)).join("・")+'</option>').join("");
+ select.innerHTML=matches.map(x=>{
+  const ranks=(x.ranks||[]).filter(r=>(x.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&v.rank===r));
+  const moves=(x.moves||[]).map(m=>m.ja||m.id).join("・");
+  return '<option value="'+x.sourceIndex+'">'+(ranks.length?'ランク'+ranks.join("/")+' ／ ':'')+(x.item?.ja||'道具なし')+' ／ '+(x.nature?.ja||'性格不明')+' ／ '+moves+'</option>';
+ }).join("");
  if(!matches.length)select.innerHTML='<option value="">該当セットなし</option>';
  showBattleInfo(side);
 }
