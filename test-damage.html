@@ -429,53 +429,53 @@ document.body.insertAdjacentHTML(
 const itemBoostTests = [
     {
         name: "くろおび＋かくとう技",
-        power: 100,
+        stat: 100,
         moveType: "TYPE_FIGHTING",
-        itemId: "black-belt",
+        itemData: { holdEffect: "HOLD_EFFECT_FIGHTING_POWER", holdEffectParam: 10 },
         expected: 110
     },
     {
         name: "もくたん＋ほのお技",
-        power: 100,
+        stat: 100,
         moveType: "TYPE_FIRE",
-        itemId: "charcoal",
+        itemData: { holdEffect: "HOLD_EFFECT_FIRE_POWER", holdEffectParam: 10 },
         expected: 110
     },
     {
         name: "くろおび＋ノーマル技",
-        power: 100,
+        stat: 100,
         moveType: "TYPE_NORMAL",
-        itemId: "black-belt",
+        itemData: { holdEffect: "HOLD_EFFECT_FIGHTING_POWER", holdEffectParam: 10 },
         expected: 100
     },
     {
         name: "道具なし",
-        power: 100,
+        stat: 100,
         moveType: "TYPE_WATER",
-        itemId: "none",
+        itemData: null,
         expected: 100
     },
     {
-        name: "威力40の技＋タイプ強化",
-        power: 40,
+        name: "特攻40＋しんぴのしずく相当のタイプ補正",
+        stat: 40,
         moveType: "TYPE_GRASS",
-        itemId: "miracle-seed",
+        itemData: { holdEffect: "HOLD_EFFECT_GRASS_POWER", holdEffectParam: 10 },
         expected: 44
     },
     {
-        name: "威力55の技＋タイプ強化",
-        power: 55,
+        name: "特攻55＋じしゃく",
+        stat: 55,
         moveType: "TYPE_ELECTRIC",
-        itemId: "magnet",
+        itemData: { holdEffect: "HOLD_EFFECT_ELECTRIC_POWER", holdEffectParam: 10 },
         expected: 60
     }
 ];
 
 const itemBoostResults = itemBoostTests.map(test => {
-    const actual = applyTypeBoostItem(
-        test.power,
+    const actual = applyTypeBoostStat(
+        test.stat,
         test.moveType,
-        test.itemId
+        test.itemData
     );
 
     return {
@@ -488,7 +488,7 @@ const itemBoostResults = itemBoostTests.map(test => {
 
 document.body.insertAdjacentHTML(
     "beforeend",
-    "<h2>タイプ強化アイテムテスト</h2><pre>" +
+    "<h2>タイプ強化アイテム補正テスト</h2><pre>" +
     JSON.stringify(itemBoostResults, null, 2) +
     "</pre>"
 );
