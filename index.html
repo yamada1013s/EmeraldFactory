@@ -192,7 +192,7 @@ function render(){
   const detail='<details><summary>セット詳細を開く</summary><div class="detail-grid">'+
    '<section class="detail-box"><h4>種族値</h4>'+baseStatTable(x.speciesData)+'</section>'+
    '<section class="detail-box"><h4>特性候補</h4>'+abilityList(x.speciesData)+'<p class="stat">レンタルデータには選択された特性の個別指定がないため、候補を表示しています。</p></section>'+
-   '<section class="detail-box"><h4>持ち物の効果</h4><strong>'+esc(x.item?.ja||x.item?.id||"なし")+'</strong><p>'+esc(itemDescription(x.item))+'</p><small>効果ID：'+esc(x.item?.itemData?.holdEffect||"不明")+'</small></section>'+
+   '<section class="detail-box"><h4>持ち物の効果</h4><strong>'+esc(x.item?.ja||x.item?.id||"なし")+'</strong><p>'+esc(itemDescription(x.item))+'</p></section>'+
    '<section class="detail-box"><h4>努力値配分</h4>'+effortValueTable(x.evSpread)+'<p class="stat">合計 '+esc(x.evSpread?.totalAssigned??"不明")+' / 510</p></section>'+
    '<section class="detail-box" style="grid-column:1/-1"><h4>技の詳細</h4>'+moveTable(x.moves)+'</section>'+
    '</div></details>';
