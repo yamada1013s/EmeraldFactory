@@ -526,6 +526,7 @@ function initializeBattleSelectors(){
  fillBattleMoveOptions();
  populateStageSelectors();
  bindDamageInputs();
+ document.getElementById("swap-battle-sides").addEventListener("click",swapBattleSides);
  renderDamageResults();
  document.querySelectorAll("[data-battle-level]").forEach(button=>button.addEventListener("click",()=>{
   battleLevelMode=button.dataset.battleLevel;
