@@ -159,12 +159,12 @@ body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
 <div class="party-manager detail-box"><strong>パーティ登録</strong><div class="party-manager-controls"><select id="saved-party-list"><option value="">保存済みパーティ</option></select><button type="button" id="save-party">現在のパーティを登録</button><button type="button" id="load-party">呼び出す</button><button type="button" id="delete-party">削除</button></div><small>登録したパーティは、このブラウザに保存されます。</small></div>
 <div class="detail-grid battle-sides">
 <section class="detail-box battle-side"><h3>⚔ 攻撃側</h3><div class="party-slots" id="attacker-party-slots"><button type="button" class="active" data-party-side="attacker" data-party-slot="0">1体目</button><button type="button" data-party-side="attacker" data-party-slot="1">2体目</button><button type="button" data-party-side="attacker" data-party-slot="2">3体目</button></div><div class="battle-pokemon"><div class="battle-image-wrap"><img id="attacker-image" alt="攻撃側ポケモン" hidden><span id="attacker-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<br><input id="attacker-species" list="attacker-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="attacker-species-list"></datalist></label></div></div>
-<label>レンタルセット<select id="attacker-set" style="width:100%"></select></label><div id="attacker-info" class="notice">ポケモンを選択してください。</div><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
+<label>レンタルセット<select id="attacker-set" style="width:100%"></select></label><label>特性<select id="attacker-ability" style="width:100%"><option value="">特性補正なし／未指定</option></select></label><div id="attacker-info" class="notice">ポケモンを選択してください。</div><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
 <label>こうげき<select id="attacker-attack-stage"></select></label><label>ぼうぎょ<select id="attacker-defense-stage"></select></label>
 <label>とくこう<select id="attacker-spattack-stage"></select></label><label>とくぼう<select id="attacker-spdefense-stage"></select></label>
 <label>すばやさ<select id="attacker-speed-stage"></select></label><label>状態異常<select id="attacker-status"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label></div></div><section class="detail-box move-box"><h3>使用する技</h3><label>技<select id="battle-move"><option value="">先に攻撃側のレンタルセットを選択してください</option></select></label><div id="battle-move-info" class="notice">攻撃側セットに含まれる技から選択します。</div><label class="critical-option"><input type="checkbox" id="battle-critical"> 急所に当たった場合</label></section></section>
 <section class="detail-box battle-side"><h3>🛡 防御側</h3><div class="party-slots" id="defender-party-slots"><button type="button" class="active" data-party-side="defender" data-party-slot="0">1体目</button><button type="button" data-party-side="defender" data-party-slot="1">2体目</button><button type="button" data-party-side="defender" data-party-slot="2">3体目</button></div><div class="battle-pokemon"><div class="battle-image-wrap"><img id="defender-image" alt="防御側ポケモン" hidden><span id="defender-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<br><input id="defender-species" list="defender-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="defender-species-list"></datalist></label></div></div>
-<label>レンタルセット<select id="defender-set" style="width:100%"></select></label><div id="defender-info" class="notice">ポケモンを選択してください。</div><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
+<label>レンタルセット<select id="defender-set" style="width:100%"></select></label><label>特性<select id="defender-ability" style="width:100%"><option value="">特性補正なし／未指定</option></select></label><div id="defender-info" class="notice">ポケモンを選択してください。</div><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
 <label>こうげき<select id="defender-attack-stage"></select></label><label>ぼうぎょ<select id="defender-defense-stage"></select></label>
 <label>とくこう<select id="defender-spattack-stage"></select></label><label>とくぼう<select id="defender-spdefense-stage"></select></label>
 <label>すばやさ<select id="defender-speed-stage"></select></label><label>状態異常<select id="defender-status"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label>
@@ -445,12 +445,20 @@ function fillBattleSets(side){
  if(!matches.length)select.innerHTML='<option value="">該当セットなし</option>';
  showBattleInfo(side);
 }
+function updateBattleAbilitySelector(side,rental,preferred=""){
+ const select=document.getElementById(side+"-ability");
+ const abilities=rental?.speciesData?.abilities||[];
+ const previous=preferred||select.value;
+ select.innerHTML='<option value="">特性補正なし／未指定</option>'+abilities.map(a=>'<option value="'+esc(a.id)+'">'+esc(ABILITY_NAMES_JA[a.id]||a.name||a.id)+'</option>').join("");
+ if(abilities.length===1)select.value=abilities[0].id;
+ else if(previous&&abilities.some(a=>a.id===previous))select.value=previous;
+}
 function showBattleInfo(side){
  const typed=document.getElementById(side+"-species").value.trim().toLowerCase();
  const selected=document.getElementById(side+"-set").value;
  const rental=dataset.find(x=>String(x.sourceIndex)===String(selected));
  const target=document.getElementById(side+"-info");
- if(!rental){showBattlePokemonImage(side,null);
+ if(!rental){updateBattleAbilitySelector(side,null);showBattlePokemonImage(side,null);
   if(!typed){target.textContent="ポケモン名を入力すると、該当するレンタルセットが表示されます。";return}
   const available=dataset.some(x=>{
    const name=(x.species?.ja||"").toLowerCase(),id=(x.species?.id||"").toLowerCase();
@@ -461,6 +469,7 @@ function showBattleInfo(side){
    :"このレベル区分では該当するポケモンをレンタルできません。候補一覧から選び直してください。";
   return
  }
+ updateBattleAbilitySelector(side,rental,battleTeams[side][activePartySlot[side]]?.ability||"");
  const moves=(rental.moves||[]).map(m=>m.ja||m.id).join("／");
  const types=[...new Set(rental.speciesData?.typeNames||[])].join("・")||"不明";
  const abilities=(rental.speciesData?.abilities||[]).map(a=>ABILITY_NAMES_JA[a.id]||a.name||a.id).join("・")||"不明";
@@ -555,16 +564,32 @@ function selectedBattleRank(){const value=document.getElementById("battle-round"
 function damageRankList(r){const rank=selectedBattleRank();return (r.ranks||[]).filter(n=>(!rank||n===rank)&&(r.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&v.rank===n))}
 function damageAtStats(a,d,m,atk,def){
  const type=m.moveData.type,cls=getDamageClass(type),critical=document.getElementById("battle-critical").checked;
+ const attackAbility=document.getElementById("attacker-ability").value;
+ const defenseAbility=document.getElementById("defender-ability").value;
+ const attackStatus=document.getElementById("attacker-status").value;
+ const defenseStatus=document.getElementById("defender-status").value;
  const sa=Number(document.getElementById("attacker-"+(cls==="physical"?"attack":"spattack")+"-stage").value),sd=Number(document.getElementById("defender-"+(cls==="physical"?"defense":"spdefense")+"-stage").value);
- atk=applyStatStage(atk,critical?Math.max(0,sa):sa);def=applyStatStage(def,critical?Math.min(0,sd):sd);
- let value=calculateBaseDamage({level:battleLevelMode==="Lv.50"?50:100,attack:atk,defense:def,power:m.moveData.power,damageClass:cls});
- if(cls==="physical"&&document.getElementById("attacker-status").value==="burn"){const guts=(a.speciesData?.abilities||[]).some(x=>x.id==="guts");value=applyBurnModifier(value,cls,true,guts)}
+ atk=applyStatStage(atk,critical?Math.max(0,sa):sa);
+ def=applyStatStage(def,critical?Math.min(0,sd):sd);
+ if(cls==="physical"&&(attackAbility==="huge_power"||attackAbility==="pure_power"))atk*=2;
+ if(cls==="physical"&&attackAbility==="hustle")atk=Math.floor(atk*1.5);
+ if(cls==="physical"&&attackAbility==="guts"&&attackStatus!=="none")atk=Math.floor(atk*1.5);
+ if(cls==="physical"&&defenseAbility==="marvel_scale"&&defenseStatus!=="none")def=Math.floor(def*1.5);
+ let power=m.moveData.power;
+ if(defenseAbility==="thick_fat"&&(type==="TYPE_FIRE"||type==="TYPE_ICE"))power=Math.max(1,Math.floor(power/2));
+ let value=calculateBaseDamage({level:battleLevelMode==="Lv.50"?50:100,attack:Math.floor(atk),defense:Math.floor(def),power,damageClass:cls});
+ if(cls==="physical"&&attackStatus==="burn"&&attackAbility!=="guts")value=applyBurnModifier(value,cls,true,false);
  if(!critical)value=applyScreenModifier(value,cls,document.getElementById("battle-reflect").checked,document.getElementById("battle-light-screen").checked);
- const weather=document.getElementById("battle-weather").value;if(cls==="special"){
- if((weather==="sun"&&type==="TYPE_FIRE")||(weather==="rain"&&type==="TYPE_WATER"))value=Math.floor(value*1.5);
- if((weather==="sun"&&type==="TYPE_WATER")||(weather==="rain"&&type==="TYPE_FIRE"))value=Math.floor(value/2);
- if((weather==="rain"||weather==="sand"||weather==="hail")&&m.id==="solar-beam")value=Math.floor(value/2)}
- const mod=applyTypeModifiers(value,type,a.speciesData?.types||[],d.speciesData?.types||[]);value=critical?mod.damage*2:mod.damage;return {damage:value,effectiveness:mod.effectiveness,stab:mod.hasSTAB,cls}
+ const weather=document.getElementById("battle-weather").value;
+ if(cls==="special"){
+  if((weather==="sun"&&type==="TYPE_FIRE")||(weather==="rain"&&type==="TYPE_WATER"))value=Math.floor(value*1.5);
+  if((weather==="sun"&&type==="TYPE_WATER")||(weather==="rain"&&type==="TYPE_FIRE"))value=Math.floor(value/2);
+  if((weather==="rain"||weather==="sand"||weather==="hail")&&m.id==="solar-beam")value=Math.floor(value/2);
+ }
+ const mod=applyTypeModifiers(value,type,a.speciesData?.types||[],d.speciesData?.types||[]);
+ value=mod.damage;
+ if(critical)value*=2;
+ return {damage:value,effectiveness:mod.effectiveness,stab:mod.hasSTAB,cls};
 }
 function damageRange(a,d,m,ra,rd){
  const as=calculateRentalStatsRange(a,battleLevelMode,ra),ds=calculateRentalStatsRange(d,battleLevelMode,rd),cls=getDamageClass(m.moveData.type),ak=cls==="physical"?"attack":"spAttack",dk=cls==="physical"?"defense":"spDefense";
@@ -587,7 +612,7 @@ function renderDamageResults(){
  out.innerHTML='<p><strong>'+esc(a.species.ja)+'「'+esc(m.ja||m.id)+'」→ '+esc(d.species.ja)+'</strong></p><div class="damage-summary"><div class="damage-metric">ダメージ<strong>'+lo+'～'+hi+'</strong></div><div class="damage-metric">防御側の最大HP範囲<strong>'+hpMin+'～'+hpMax+'</strong></div><div class="damage-metric">現在HP（'+pct+'%）<strong>'+curMin+'～'+curMax+'</strong></div><div class="damage-metric">ダメージ割合<strong class="damage-percent">'+formatDamagePercent(pctMin)+'～'+formatDamagePercent(pctMax)+'（'+ko+'）</strong></div><div class="damage-metric">被弾後の残りHP<strong>'+remMin+'～'+remMax+'</strong><span class="stat">最大HP比 '+formatDamagePercent(remMin/hpMax*100)+'～'+formatDamagePercent(remMax/hpMin*100)+'</span><div class="hp-bar"><span style="width:'+Math.max(0,Math.min(100,remMax/hpMin*100))+'%"></span></div></div></div><p>タイプ相性：'+v.effectiveness+'倍 ／ タイプ一致：'+(v.stab?"あり":"なし")+' ／ '+(v.cls==="physical"?"物理":"特殊")+'</p><p class="stat">対戦回数：'+(document.getElementById("battle-round").value?(document.getElementById("battle-round").value==="8"?"8周目以降":document.getElementById("battle-round").value+"周目"):"未指定")+(document.getElementById("battle-match").value?"・"+document.getElementById("battle-match").value+"回戦":"")+(document.getElementById("battle-round").value?"（該当候補で計算）":"（全候補で比較）")+' ／ '+rows.length+'組み合わせ</p><details><summary>計算パターン別の比較</summary><table><thead><tr><th>パターン</th><th>ダメージ</th><th>割合</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.v.min+'～'+x.v.max+'</td><td>'+formatDamagePercent(x.v.min/hpMax*100)+'～'+formatDamagePercent(x.v.max/hpMin*100)+'</td></tr>').join("")+'</tbody></table></details><p class="notice">※ 乱数16段階を含む暫定計算です。特性・道具・一部の技固有効果、状態異常による防御側の特性補正などは未対応です。確定数は表示中のダメージ範囲から算出した目安です。</p>';
  }catch(e){out.textContent="計算エラー："+e.message}
 }
-function bindDamageInputs(){["attacker-attack-stage","attacker-spattack-stage","attacker-defense-stage","attacker-spdefense-stage","attacker-speed-stage","attacker-status","defender-attack-stage","defender-spattack-stage","defender-defense-stage","defender-spdefense-stage","defender-speed-stage","defender-status","defender-hp-percent","battle-weather","battle-critical","battle-reflect","battle-light-screen"].forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener("change",renderDamageResults);if(id.endsWith("-hp-percent"))el.addEventListener("input",renderDamageResults)}})}
+function bindDamageInputs(){["attacker-ability","defender-ability","attacker-attack-stage","attacker-spattack-stage","attacker-defense-stage","attacker-spdefense-stage","attacker-speed-stage","attacker-status","defender-attack-stage","defender-spattack-stage","defender-defense-stage","defender-spdefense-stage","defender-speed-stage","defender-status","defender-hp-percent","battle-weather","battle-critical","battle-reflect","battle-light-screen"].forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener("change",renderDamageResults);if(id.endsWith("-hp-percent"))el.addEventListener("input",renderDamageResults)}})}
 function populateStageSelectors(){["attacker-attack-stage","attacker-spattack-stage","attacker-defense-stage","attacker-spdefense-stage","attacker-speed-stage","defender-attack-stage","defender-spattack-stage","defender-defense-stage","defender-spdefense-stage","defender-speed-stage"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=[0,-1,-2,-3,-4,-5,-6,1,2,3,4,5,6].map(n=>'<option value="'+n+'">'+(n>0?"+"+n:n===0?"±0":n)+'</option>').join("")})}
 function swapBattleSides(){
  saveActivePartySlots();
@@ -606,10 +631,10 @@ let battleTeams={attacker:[null,null,null],defender:[null,null,null]};
 let activePartySlot={attacker:0,defender:0};
 const WORKING_PARTY_KEY="emeraldFactoryWorkingPartyV1";
 const SAVED_PARTIES_KEY="emeraldFactorySavedPartiesV1";
-function defaultPartySlot(){return {species:"",set:"",attackStage:"0",defenseStage:"0",spattackStage:"0",spdefenseStage:"0",speedStage:"0",status:"none",hpPercent:"100",move:"0"}}
+function defaultPartySlot(){return {species:"",set:"",ability:"",attackStage:"0",defenseStage:"0",spattackStage:"0",spdefenseStage:"0",speedStage:"0",status:"none",hpPercent:"100",move:"0"}}
 function ensurePartySlots(){["attacker","defender"].forEach(side=>{battleTeams[side]=Array.from({length:3},(_,i)=>battleTeams[side]?.[i]||defaultPartySlot())})}
 function capturePartySlot(side){
- const slot={species:document.getElementById(side+"-species").value,set:document.getElementById(side+"-set").value,attackStage:document.getElementById(side+"-attack-stage").value,defenseStage:document.getElementById(side+"-defense-stage").value,spattackStage:document.getElementById(side+"-spattack-stage").value,spdefenseStage:document.getElementById(side+"-spdefense-stage").value,speedStage:document.getElementById(side+"-speed-stage").value,status:document.getElementById(side+"-status").value};
+ const slot={species:document.getElementById(side+"-species").value,set:document.getElementById(side+"-set").value,ability:document.getElementById(side+"-ability").value,attackStage:document.getElementById(side+"-attack-stage").value,defenseStage:document.getElementById(side+"-defense-stage").value,spattackStage:document.getElementById(side+"-spattack-stage").value,spdefenseStage:document.getElementById(side+"-spdefense-stage").value,speedStage:document.getElementById(side+"-speed-stage").value,status:document.getElementById(side+"-status").value};
  if(side==="defender")slot.hpPercent=document.getElementById("defender-hp-percent").value;
  if(side==="attacker")slot.move=document.getElementById("battle-move").value;
  battleTeams[side][activePartySlot[side]]=slot;
@@ -626,6 +651,7 @@ function applyPartySlot(side){
  [["attack-stage","attackStage"],["defense-stage","defenseStage"],["spattack-stage","spattackStage"],["spdefense-stage","spdefenseStage"],["speed-stage","speedStage"],["status","status"]].forEach(([field,key])=>{const el=document.getElementById(side+"-"+field);if(el)el.value=slot[key]??(field==="status"?"none":"0")});
  if(side==="defender")document.getElementById("defender-hp-percent").value=slot.hpPercent||"100";
  showBattleInfo(side);
+ document.getElementById(side+"-ability").value=slot.ability||"";
  if(side==="attacker"){fillBattleMoveOptions();const move=document.getElementById("battle-move");if([...move.options].some(o=>o.value===String(slot.move)))move.value=String(slot.move);showBattleMoveInfo()}
  renderDamageResults();
 }
@@ -664,7 +690,7 @@ function initializePartySystem(){
   delete saved[name];localStorage.setItem(SAVED_PARTIES_KEY,JSON.stringify(saved));refreshSavedPartyList();alert("削除しました。");
  });
  ["attacker","defender"].forEach(side=>{
-  const ids=[side+"-species",side+"-set",side+"-attack-stage",side+"-defense-stage",side+"-spattack-stage",side+"-spdefense-stage",side+"-speed-stage",side+"-status"];
+  const ids=[side+"-species",side+"-set",side+"-ability",side+"-attack-stage",side+"-defense-stage",side+"-spattack-stage",side+"-spdefense-stage",side+"-speed-stage",side+"-status"];
   if(side==="defender")ids.push("defender-hp-percent");
   ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("change",()=>{capturePartySlot(side);saveWorkingPartyState()});el.addEventListener("input",()=>{capturePartySlot(side);saveWorkingPartyState()})});
  });
@@ -674,7 +700,8 @@ function initializePartySystem(){
 function initializeBattleSelectors(){
  ["attacker","defender"].forEach(side=>{
   document.getElementById(side+"-species").addEventListener("input",()=>{fillBattleSets(side);if(side==="attacker")fillBattleMoveOptions();renderDamageResults()});
-document.getElementById(side+"-set").addEventListener("change",()=>{showBattleInfo(side);if(side==="attacker")fillBattleMoveOptions();renderDamageResults()});
+document.getElementById(side+"-set").addEventListener("change",()=>{showBattleInfo(side);capturePartySlot(side);saveWorkingPartyState();if(side==="attacker")fillBattleMoveOptions();renderDamageResults()});
+  document.getElementById(side+"-ability").addEventListener("change",()=>{capturePartySlot(side);saveWorkingPartyState();renderDamageResults()});
   fillBattleSpecies(side);
  });
  ["battle-round","battle-match"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{["attacker","defender"].forEach(side=>fillBattleSets(side));fillBattleMoveOptions();renderDamageResults()}));
