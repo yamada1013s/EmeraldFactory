@@ -97,8 +97,8 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
   <div class="detail-grid">
    <section class="detail-box">
     <h4>能力ランク</h4>
-    <label>攻撃側の攻撃／特攻ランク<br><select id="attacker-stage" style="width:100%"><option value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="0">+0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option></select></label>
-    <label>防御側の防御／特防ランク<br><select id="defender-stage" style="width:100%"><option value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="0">+0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option></select></label>
+    <label>攻撃側の攻撃／特攻ランク<br><select id="attacker-stage" style="width:100%"><option value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></label>
+    <label>防御側の防御／特防ランク<br><select id="defender-stage" style="width:100%"><option value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></label>
    </section>
    <section class="detail-box">
     <h4>状態・HP</h4>
@@ -439,8 +439,8 @@ function showBattleMoveInfo(){
 }
 function initializeBattleSelectors(){
  ["attacker","defender"].forEach(side=>{
-  document.getElementById(side+"-species").addEventListener("input",()=>fillBattleSets(side));
-  document.getElementById(side+"-rank").addEventListener("change",()=>fillBattleSets(side));
+  document.getElementById(side+"-species").addEventListener("input",()=>{fillBattleSets(side);if(side==="attacker")fillBattleMoveOptions()});
+  document.getElementById(side+"-rank").addEventListener("change",()=>{fillBattleSets(side);if(side==="attacker")fillBattleMoveOptions()});
   document.getElementById(side+"-set").addEventListener("change",()=>{showBattleInfo(side);if(side==="attacker")fillBattleMoveOptions()});
   fillBattleSpecies(side);
  });
