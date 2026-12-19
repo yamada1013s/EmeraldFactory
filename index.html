@@ -562,7 +562,7 @@ async function showBattlePokemonImage(side,rental){
 }
 function selectedBattleRank(){const value=document.getElementById("battle-round")?.value;return value?Math.min(Number(value),8):null}
 function damageRankList(r){const rank=selectedBattleRank();return (r.ranks||[]).filter(n=>(!rank||n===rank)&&(r.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&v.rank===n))}
-function damageAtStats(a,d,m,atk,def){
+function damageAtStats(a,d,m,atk,def,randomPercent=100){
  const type=m.moveData.type,cls=getDamageClass(type),critical=document.getElementById("battle-critical").checked;
  const attackAbility=document.getElementById("attacker-ability").value;
  const defenseAbility=document.getElementById("defender-ability").value;
@@ -614,6 +614,8 @@ function damageAtStats(a,d,m,atk,def){
  // 本編のCalculateBaseDamageが返す「+2」、続いてCmd_damagecalcの急所倍率
  value+=2;
  if(critical)value*=2;
+ // 本編ではCmd_adjustnormaldamageの乱数補正がCmd_typecalc（STAB・相性）より先
+ value=Math.floor(value*randomPercent/100);
  // Cmd_typecalc：タイプ一致を先に適用し、その後タイプごとに個別に切り捨て
  if(stab)value=Math.floor(value*15/10);
  const chart=TYPE_CHART[type];
@@ -627,9 +629,14 @@ function damageAtStats(a,d,m,atk,def){
 }
 function damageRange(a,d,m,ra,rd){
  const as=calculateRentalStatsRange(a,battleLevelMode,ra),ds=calculateRentalStatsRange(d,battleLevelMode,rd),cls=getDamageClass(m.moveData.type),ak=cls==="physical"?"attack":"spAttack",dk=cls==="physical"?"defense":"spDefense";
- const x=damageAtStats(a,d,m,as.minStats[ak],ds.maxStats[dk]),y=damageAtStats(a,d,m,as.maxStats[ak],ds.minStats[dk]),baseMin=Math.min(x.damage,y.damage),baseMax=Math.max(x.damage,y.damage);
- const lows=Array.from({length:16},(_,i)=>baseMin===0?0:Math.max(1,Math.floor(baseMin*(85+i)/100))),highs=Array.from({length:16},(_,i)=>baseMax===0?0:Math.max(1,Math.floor(baseMax*(85+i)/100)));
- return {min:Math.min(...lows),max:Math.max(...highs),hpMin:ds.minStats.hp,hpMax:ds.maxStats.hp,effectiveness:y.effectiveness,stab:y.stab,cls}
+ const rolls=Array.from({length:16},(_,i)=>85+i),values=[];
+ for(const roll of rolls){
+  const x=damageAtStats(a,d,m,as.minStats[ak],ds.maxStats[dk],roll);
+  const y=damageAtStats(a,d,m,as.maxStats[ak],ds.minStats[dk],roll);
+  values.push(x.damage,y.damage);
+ }
+ const meta=damageAtStats(a,d,m,as.maxStats[ak],ds.minStats[dk],100);
+ return {min:Math.min(...values),max:Math.max(...values),hpMin:ds.minStats.hp,hpMax:ds.maxStats.hp,effectiveness:meta.effectiveness,stab:meta.stab,cls}
 }
 function formatDamagePercent(n){return (Math.round(n*10)/10).toFixed(1).replace(/\.0$/,"")+"%"}
 function getKoLabel(minDamage,maxDamage,minHp,maxHp){if(minDamage>=maxHp)return "確1";if(maxDamage>=minHp)return "乱1";for(let n=2;n<=10;n++){if(minDamage*n>=maxHp)return "確"+n;if(maxDamage*n>=minHp)return "乱"+n}return "11発以上"}
