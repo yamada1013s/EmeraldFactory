@@ -615,7 +615,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100){
  value+=2;
  if(critical)value*=2;
  // 本編ではCmd_adjustnormaldamageの乱数補正がCmd_typecalc（STAB・相性）より先
- value=Math.floor(value*randomPercent/100);
+ if(value>0)value=Math.max(1,Math.floor(value*randomPercent/100));
  // Cmd_typecalc：タイプ一致を先に適用し、その後タイプごとに個別に切り捨て
  if(stab)value=Math.floor(value*15/10);
  const chart=TYPE_CHART[type];
