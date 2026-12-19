@@ -739,7 +739,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  if(m.id==="dream-eater"&&document.getElementById("defender-status").value!=="sleep")return {damage:0,effectiveness,stab,cls};
  if(m.id==="snore"&&attackStatus!=="sleep")return {damage:0,effectiveness,stab,cls};
  if(power<=0)return {damage:0,effectiveness:0,stab:false,cls};
- if(attackAbility==="flash_fire"&&document.getElementById("attacker-flash-fire-boost").checked&&type==="TYPE_FIRE")power=Math.floor(power*1.5);
+ 
  if(m.id==="rollout"&&document.getElementById("attacker-defense-curl").checked)power*=2;
  if(m.id==="stomp"&&document.getElementById("defender-minimized").checked)power*=2;
  if(maxHpForAbility!==null){
@@ -761,6 +761,8 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
    if(weather==="sun"&&type==="TYPE_FIRE")value=Math.floor(value*1.5);
    if(weather==="sun"&&type==="TYPE_WATER")value=Math.floor(value/2);
   }
+  // もらいびの発動補正は天候補正後、+2より前に適用する（エメラルド本編準拠）
+  if(attackAbility==="flash_fire"&&document.getElementById("attacker-flash-fire-boost").checked&&type==="TYPE_FIRE")value=Math.floor(value*1.5);
  }
  // 第三世代の物理計算は、やけど・壁の処理後に最低1ダメージを保証してから+2する
  if(cls==="physical"&&value===0)value=1;
@@ -784,7 +786,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
 }
 function damageRange(a,d,m,ra,rd){
  const as=calculateRentalStatsRange(a,battleLevelMode,ra),ds=calculateRentalStatsRange(d,battleLevelMode,rd),cls=getDamageClass(getMoveType(m)),ak=cls==="physical"?"attack":"spAttack",dk=cls==="physical"?"defense":"spDefense";
- const rolls=m.id==="psywave"?Array.from({length:11},(_,i)=>50+i*10):Array.from({length:16},(_,i)=>85+i),values=[];
+ const rolls=m.id==="psywave"?Array.from({length:101},(_,i)=>50+i):Array.from({length:16},(_,i)=>85+i),values=[];
  for(const sequence of movePowerSequences(m))for(const roll of rolls){
   let xDamage=0,yDamage=0;
   for(const power of sequence){
