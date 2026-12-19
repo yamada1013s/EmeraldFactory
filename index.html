@@ -22,6 +22,23 @@ input,select{font:inherit;padding:10px;border:1px solid #cbd8cc;border-radius:9p
 table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;padding:7px;border-bottom:1px solid #e6ece6}
 small{color:#687368}.hidden{display:none}.notice{font-size:.88rem;color:#5b685d;line-height:1.6}
 details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}.special-conditions{margin-top:9px;border:1px solid #dce5dc;border-radius:9px;background:#fff;overflow:hidden}.special-conditions>summary{padding:9px 11px;background:#edf4ed;list-style-position:inside}.special-conditions[open]>summary{border-bottom:1px solid #dce5dc}.special-conditions-content{padding:8px 10px}.special-conditions-content>label{display:block;margin:8px 0}.special-conditions-content .condition-grid{margin-top:8px}.special-conditions-content input[type="number"]{width:100%}
+/* 特殊条件を省スペースで表示 */
+.special-conditions-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;padding:7px 9px}
+.special-conditions-content>label{display:flex;align-items:center;gap:5px;min-width:0;margin:0;font-size:.78rem;line-height:1.25}
+.special-conditions-content>label input[type="number"]{width:76px;flex:0 0 76px;padding:3px 5px;font-size:.78rem}
+.special-conditions-content>label input[type="checkbox"]{flex:0 0 auto;margin:0}
+.special-conditions-content>.condition-grid{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:2px}
+.special-conditions-content>.condition-grid label{display:grid;grid-template-columns:1fr 58px;align-items:center;gap:4px;font-size:.74rem;margin:0}
+.special-conditions-content>.condition-grid input[type="number"]{width:58px;padding:3px 4px}
+.special-conditions-content>.defender-screens{grid-column:1/-1;margin-top:2px;padding-top:4px;gap:12px}
+@media(max-width:700px){
+ .special-conditions-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
+ .special-conditions-content>label{font-size:.72rem}
+ .special-conditions-content>label input[type="number"]{width:64px;flex-basis:64px}
+ .special-conditions-content>.condition-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .special-conditions-content>.condition-grid label{grid-template-columns:1fr 48px;font-size:.68rem}
+ .special-conditions-content>.condition-grid input[type="number"]{width:48px}
+}
 .stat-table{margin-top:8px}.stat-table th,.stat-table td{padding:5px 7px}
 .detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
 .detail-box{background:#f7faf6;border:1px solid #e2eae1;border-radius:10px;padding:10px;min-width:0}
