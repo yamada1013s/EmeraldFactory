@@ -621,7 +621,7 @@ function getMoveType(m){
  return m.moveData.type;
 }
 function getCriticalChance(a,m,d){
- if(["shell_armor","battle_armor"].includes(document.getElementById("defender-ability").value))return 0;
+ if(m.id==="future-sight"||["shell_armor","battle_armor"].includes(document.getElementById("defender-ability").value))return 0;
  let stage=document.getElementById("attacker-focus-energy").checked?2:0;
  if(["karate-chop","razor-wind","razor-leaf","crabhammer","slash","cross-chop","aeroblast","sky-attack","blaze-kick","poison-tail","leaf-blade"].includes(m.id))stage++;
  const item=a.item?.itemData||{};
@@ -650,7 +650,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  const type=typeOverride||getMoveType(m),cls=getDamageClass(type);
  const attackAbility=document.getElementById("attacker-ability").value;
  const defenseAbility=document.getElementById("defender-ability").value;
- const critical=document.getElementById("battle-critical").checked&&!["shell_armor","battle_armor"].includes(defenseAbility);
+ const critical=m.id!=="future-sight"&&document.getElementById("battle-critical").checked&&!["shell_armor","battle_armor"].includes(defenseAbility);
  const defenderTypes=getBattleTypes(d,defenseAbility),attackerTypes=getBattleTypes(a,attackAbility);
  const weather=document.getElementById("battle-weather").value;
  const weatherSuppressed=attackAbility==="cloud_nine"||defenseAbility==="cloud_nine";
@@ -690,13 +690,13 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  def=applyStatStage(def,critical?Math.min(0,defenseStage):defenseStage);
  const foresight=document.getElementById("defender-foresight").checked&&(type==="TYPE_NORMAL"||type==="TYPE_FIGHTING");
  const effectiveDefenderTypes=foresight?defenderTypes.filter(t=>t!=="TYPE_GHOST"):defenderTypes;
- const effectiveness=effectiveDefenderTypes.length?getTypeEffectiveness(type,effectiveDefenderTypes):1;
- const stab=attackerTypes.includes(type);
+ const effectiveness=m.id==="future-sight"?1:(effectiveDefenderTypes.length?getTypeEffectiveness(type,effectiveDefenderTypes):1);
+ const stab=m.id!=="future-sight"&&attackerTypes.includes(type);
  if(attackStatus==="freeze"||(attackStatus==="sleep"&&m.id!=="snore"))return {damage:0,effectiveness,stab,cls};
- if((defenseAbility==="levitate"&&type==="TYPE_GROUND")||(defenseAbility==="volt_absorb"&&type==="TYPE_ELECTRIC")||(defenseAbility==="water_absorb"&&type==="TYPE_WATER")||(defenseAbility==="flash_fire"&&type==="TYPE_FIRE")||((defenseAbility==="damp"||attackAbility==="damp")&&(m.id==="explosion"||m.id==="self-destruct"))||(defenseAbility==="soundproof"&&["hyper-voice","snore","uproar"].includes(m.id)))return {damage:0,effectiveness:0,stab,cls};
- if(defenseAbility==="wonder_guard"&&effectiveness<=1)return {damage:0,effectiveness,stab,cls};
+ if(m.id!=="future-sight"&&((defenseAbility==="levitate"&&type==="TYPE_GROUND")||(defenseAbility==="volt_absorb"&&type==="TYPE_ELECTRIC")||(defenseAbility==="water_absorb"&&type==="TYPE_WATER")||(defenseAbility==="flash_fire"&&type==="TYPE_FIRE")||((defenseAbility==="damp"||attackAbility==="damp")&&(m.id==="explosion"||m.id==="self-destruct"))||(defenseAbility==="soundproof"&&["hyper-voice","snore","uproar"].includes(m.id))))return {damage:0,effectiveness:0,stab,cls};
+ if(m.id!=="future-sight"&&defenseAbility==="wonder_guard"&&effectiveness<=1)return {damage:0,effectiveness,stab,cls};
  // 固定ダメージ技・一撃必殺技。タイプ無効だけは通常どおり適用
- if(TYPE_CHART[type].immune.some(t=>defenderTypes.includes(t)&&!(foresight&&t==="TYPE_GHOST")))return {damage:0,effectiveness:0,stab,cls};
+ if(m.id!=="future-sight"&&TYPE_CHART[type].immune.some(t=>defenderTypes.includes(t)&&!(foresight&&t==="TYPE_GHOST")))return {damage:0,effectiveness:0,stab,cls};
  const level=battleLevelMode==="Lv.50"?50:100;
  const defenderPercent=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
  const defenderCurrentHp=maxHpForDefender===null?0:Math.max(1,Math.floor(maxHpForDefender*defenderPercent/100));
@@ -774,7 +774,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  if(document.getElementById("attacker-helping-hand").checked)value=Math.floor(value*15/10);
  // Cmd_typecalc：タイプ一致・相性を先に適用し、その後Cmd_adjustnormaldamageで乱数補正
  if(stab)value=Math.floor(value*15/10);
- for(const [defenderType,multiplier] of (TYPE_CHART_ORDER[type]||[])){
+ if(m.id!=="future-sight")for(const [defenderType,multiplier] of (TYPE_CHART_ORDER[type]||[])){
   if(!defenderTypes.includes(defenderType))continue;
   if(foresight&&defenderType==="TYPE_GHOST")continue;
   if(multiplier==="immune")return {damage:0,effectiveness:0,stab,cls};
@@ -782,12 +782,12 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
   else if(multiplier==="resist")value=Math.floor(value/2);
   if(value===0)value=1;
  }
- if(value>0)value=Math.max(1,Math.floor(value*randomPercent/100));
+ if(m.id!=="future-sight"&&value>0)value=Math.max(1,Math.floor(value*randomPercent/100));
  return {damage:value,effectiveness,stab,cls};
 }
 function damageRange(a,d,m,ra,rd){
  const as=calculateRentalStatsRange(a,battleLevelMode,ra),ds=calculateRentalStatsRange(d,battleLevelMode,rd),cls=getDamageClass(getMoveType(m)),ak=cls==="physical"?"attack":"spAttack",dk=cls==="physical"?"defense":"spDefense";
- const rolls=m.id==="psywave"?Array.from({length:101},(_,i)=>50+i):Array.from({length:16},(_,i)=>85+i),values=[];
+ const rolls=m.id==="future-sight"?[100]:(m.id==="psywave"?Array.from({length:101},(_,i)=>50+i):Array.from({length:16},(_,i)=>85+i)),values=[];
  for(const sequence of movePowerSequences(m))for(const roll of rolls){
   let xDamage=0,yDamage=0;
   for(const power of sequence){
@@ -805,13 +805,13 @@ function renderDamageResults(){
  const out=document.getElementById("damage-results");if(!out||!loaded)return;
  const a=dataset.find(x=>String(x.sourceIndex)===document.getElementById("attacker-set").value),d=dataset.find(x=>String(x.sourceIndex)===document.getElementById("defender-set").value),m=a?.moves?.[Number(document.getElementById("battle-move").value)];
  if(!a||!d||!m){out.textContent="攻撃側・防御側のセットと技を選択してください。";return}
- const md=m.moveData||{};const unsupported=["future-sight"];if(unsupported.includes(m.id)){out.textContent="この技は対象の重さや、数ターン後に発生するダメージなど、現在の入力項目では正確に再現できないため計算対象外です。";return}if(!md.type||!md.power||md.power<=0||md.damageClass==="status"){out.textContent="変化技・威力が0または変動する技は現在未対応です。";return}
+ const md=m.moveData||{};const unsupported=[];if(unsupported.includes(m.id)){out.textContent="この技は対象の重さや、数ターン後に発生するダメージなど、現在の入力項目では正確に再現できないため計算対象外です。";return}if(!md.type||!md.power||md.power<=0||md.damageClass==="status"){out.textContent="変化技・威力が0または変動する技は現在未対応です。";return}
  try{
  const ar=damageRankList(a),dr=damageRankList(d),rows=[];
  ar.forEach(ra=>dr.forEach(rd=>rows.push({ra,rd,v:damageRange(a,d,m,ra,rd)})));if(!rows.length){out.textContent="指定した周目に該当する候補の組み合わせがありません。周目を未指定にするか、別の周目を選んでください。";return}
  const lo=Math.min(...rows.map(x=>x.v.min)),hi=Math.max(...rows.map(x=>x.v.max)),hpMin=Math.min(...rows.map(x=>x.v.hpMin)),hpMax=Math.max(...rows.map(x=>x.v.hpMax)),pct=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
  const curMin=Math.max(1,Math.floor(hpMin*pct/100)),curMax=Math.max(1,Math.floor(hpMax*pct/100)),pctMin=lo/hpMax*100,pctMax=hi/hpMin*100,remMin=Math.max(0,curMin-hi),remMax=Math.max(0,curMax-lo),ko=getKoLabel(lo,hi,curMin,curMax),v=rows[0].v;
- out.innerHTML='<p><strong>'+esc(a.species.ja)+'「'+esc(m.ja||m.id)+'」→ '+esc(d.species.ja)+'</strong></p><div class="damage-summary"><div class="damage-metric">ダメージ<strong>'+lo+'～'+hi+'</strong></div><div class="damage-metric">防御側の最大HP範囲<strong>'+hpMin+'～'+hpMax+'</strong></div><div class="damage-metric">現在HP（'+pct+'%）<strong>'+curMin+'～'+curMax+'</strong></div><div class="damage-metric">ダメージ割合<strong class="damage-percent">'+formatDamagePercent(pctMin)+'～'+formatDamagePercent(pctMax)+'（'+ko+'）</strong></div><div class="damage-metric">被弾後の残りHP<strong>'+remMin+'～'+remMax+'</strong><span class="stat">最大HP比 '+formatDamagePercent(remMin/hpMax*100)+'～'+formatDamagePercent(remMax/hpMin*100)+'</span><div class="hp-bar"><span style="width:'+Math.max(0,Math.min(100,remMax/hpMin*100))+'%"></span></div></div></div><p>タイプ相性：'+v.effectiveness+'倍 ／ タイプ一致：'+(v.stab?"あり":"なし")+' ／ '+(v.cls==="physical"?"物理":"特殊")+' ／ 急所率：'+getCriticalChance(a,m,d).toFixed(2)+'%</p><p class="stat">対戦回数：'+(document.getElementById("battle-round").value?(document.getElementById("battle-round").value==="8"?"8周目以降":document.getElementById("battle-round").value+"周目"):"未指定")+(document.getElementById("battle-match").value?"・"+document.getElementById("battle-match").value+"回戦":"")+(document.getElementById("battle-round").value?"（該当候補で計算）":"（全候補で比較）")+' ／ '+rows.length+'組み合わせ</p><details><summary>計算パターン別の比較</summary><table><thead><tr><th>パターン</th><th>ダメージ</th><th>割合</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.v.min+'～'+x.v.max+'</td><td>'+formatDamagePercent(x.v.min/hpMax*100)+'～'+formatDamagePercent(x.v.max/hpMin*100)+'</td></tr>').join("")+'</tbody></table></details><p class="notice">※ エメラルドの処理順・タイプ相性表の順序を参考にしています。命中率・回避率は計算せず、命中した場合のダメージです。急所率を表示し、急所チェックで急所時のダメージに切り替えます。マグニチュード／プレゼントは攻撃時の最小～最大で、プレゼントの回復結果は含みません。多段技は指定した回数すべて命中した場合、トリプルキックは指定回数すべて命中した場合、ひっさつ技は命中した場合です。カウンター等は「受けたダメージ」を入力してください。みらいよちは未対応です。けたぐりは防御側のエメラルド図鑑体重に応じた威力を反映します。回復・素早さ・回避率などに関係する持ち物効果は、ダメージ数値には反映しません。確定数は表示中のダメージ範囲から算出した目安です。</p>';
+ out.innerHTML='<p><strong>'+esc(a.species.ja)+'「'+esc(m.ja||m.id)+'」→ '+esc(d.species.ja)+'</strong></p><div class="damage-summary"><div class="damage-metric">ダメージ<strong>'+lo+'～'+hi+'</strong></div><div class="damage-metric">防御側の最大HP範囲<strong>'+hpMin+'～'+hpMax+'</strong></div><div class="damage-metric">現在HP（'+pct+'%）<strong>'+curMin+'～'+curMax+'</strong></div><div class="damage-metric">ダメージ割合<strong class="damage-percent">'+formatDamagePercent(pctMin)+'～'+formatDamagePercent(pctMax)+'（'+ko+'）</strong></div><div class="damage-metric">被弾後の残りHP<strong>'+remMin+'～'+remMax+'</strong><span class="stat">最大HP比 '+formatDamagePercent(remMin/hpMax*100)+'～'+formatDamagePercent(remMax/hpMin*100)+'</span><div class="hp-bar"><span style="width:'+Math.max(0,Math.min(100,remMax/hpMin*100))+'%"></span></div></div></div><p>タイプ相性：'+v.effectiveness+'倍 ／ タイプ一致：'+(v.stab?"あり":"なし")+' ／ '+(v.cls==="physical"?"物理":"特殊")+' ／ 急所率：'+getCriticalChance(a,m,d).toFixed(2)+'%</p><p class="stat">対戦回数：'+(document.getElementById("battle-round").value?(document.getElementById("battle-round").value==="8"?"8周目以降":document.getElementById("battle-round").value+"周目"):"未指定")+(document.getElementById("battle-match").value?"・"+document.getElementById("battle-match").value+"回戦":"")+(document.getElementById("battle-round").value?"（該当候補で計算）":"（全候補で比較）")+' ／ '+rows.length+'組み合わせ</p><details><summary>計算パターン別の比較</summary><table><thead><tr><th>パターン</th><th>ダメージ</th><th>割合</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.v.min+'～'+x.v.max+'</td><td>'+formatDamagePercent(x.v.min/hpMax*100)+'～'+formatDamagePercent(x.v.max/hpMin*100)+'</td></tr>').join("")+'</tbody></table></details><p class="notice">※ エメラルドの処理順・タイプ相性表の順序を参考にしています。命中率・回避率は計算せず、命中した場合のダメージです。急所率を表示し、急所チェックで急所時のダメージに切り替えます。マグニチュード／プレゼントは攻撃時の最小～最大で、プレゼントの回復結果は含みません。多段技は指定した回数すべて命中した場合、トリプルキックは指定回数すべて命中した場合、ひっさつ技は命中した場合です。カウンター等は「受けたダメージ」を入力してください。みらいよちは発動時点の能力値・壁・天候・道具補正を使い、タイプ一致・相性・急所・乱数は適用しません。遅延中の能力変化は再現しません。けたぐりは防御側のエメラルド図鑑体重に応じた威力を反映します。回復・素早さ・回避率などに関係する持ち物効果は、ダメージ数値には反映しません。確定数は表示中のダメージ範囲から算出した目安です。</p>';
  }catch(e){out.textContent="計算エラー："+e.message}
 }
 function bindDamageInputs(){["attacker-ability","defender-ability","attacker-attack-stage","attacker-spattack-stage","attacker-defense-stage","attacker-spdefense-stage","attacker-speed-stage","attacker-status","attacker-flash-fire-boost","attacker-happiness","attacker-move-chain-count","attacker-received-damage","attacker-iv-hp","attacker-iv-attack","attacker-iv-defense","attacker-iv-speed","attacker-iv-spattack","attacker-iv-spdefense","attacker-stockpile-count","attacker-was-hit","attacker-defense-curl","attacker-charged-up","attacker-helping-hand","attacker-focus-energy","battle-mud-sport","battle-water-sport","defender-switching","defender-minimized","defender-foresight","defender-airborne","defender-underground","defender-underwater","defender-attack-stage","defender-spattack-stage","defender-defense-stage","defender-spdefense-stage","defender-speed-stage","defender-status","defender-hp-percent","attacker-hp-percent","battle-weather","battle-critical","battle-reflect","battle-light-screen"].forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener("change",renderDamageResults);if(id.endsWith("-hp-percent"))el.addEventListener("input",renderDamageResults)}})}
