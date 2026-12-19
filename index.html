@@ -33,6 +33,64 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
 
 @media(max-width:600px){header{padding:18px}main{margin:14px auto}.panel{padding:13px}}
 .battle-sides{grid-template-columns:repeat(2,minmax(0,1fr))}.battle-sides>.battle-side:first-child{grid-column:1;grid-row:1}.battle-sides>.battle-side:last-of-type{grid-column:2;grid-row:1}.battle-sides>.swap-controls{grid-column:1/-1;grid-row:2}@media(max-width:700px){.battle-sides{grid-template-columns:minmax(0,1fr)}.battle-sides>.battle-side:first-child,.battle-sides>.battle-side:last-of-type,.battle-sides>.swap-controls{grid-column:1;grid-row:auto}}
+
+/* ダメージ計算画面の省スペース表示 */
+body.damage-mode header{padding:8px 18px}
+body.damage-mode h1{font-size:1.05rem;margin:0}
+body.damage-mode header .sub{display:none}
+body.damage-mode main{margin:8px auto;padding:0 10px;max-width:1440px}
+body.damage-mode main>section.panel:first-child{display:none}
+body.damage-mode main>section.panel{padding:8px;margin-bottom:0;border-radius:10px}
+body.damage-mode .tabs{gap:5px;margin-bottom:7px}
+body.damage-mode button,body.damage-mode .filelabel{padding:5px 9px;font-size:.82rem}
+body.damage-mode #damage h2{font-size:1.05rem;margin:3px 0}
+body.damage-mode #damage>.notice{font-size:.75rem;margin:3px 0;line-height:1.3}
+body.damage-mode #battle-level-tabs{margin:5px 0!important}
+body.damage-mode .detail-grid.battle-sides{gap:6px;margin-top:5px}
+body.damage-mode .detail-box{padding:7px;border-radius:8px}
+body.damage-mode .battle-side h3{font-size:.9rem;margin:0}
+body.damage-mode .battle-pokemon{gap:7px;margin:3px 0 5px}
+body.damage-mode .battle-image-wrap{width:62px;height:62px;flex-basis:62px;border-radius:7px}
+body.damage-mode .battle-pokemon-fields label{font-size:.75rem;margin:2px 0}
+body.damage-mode input,body.damage-mode select{font-size:.78rem;padding:4px 6px;border-radius:6px}
+body.damage-mode .battle-side>label{font-size:.76rem}
+body.damage-mode .battle-side .notice{font-size:.72rem;line-height:1.25;margin:3px 0}
+body.damage-mode .side-condition{margin-top:5px;padding-top:4px}
+body.damage-mode .side-condition h4,body.damage-mode .defender-results h4{font-size:.78rem;margin:0 0 4px}
+body.damage-mode .condition-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+body.damage-mode .condition-grid label{font-size:.7rem;line-height:1.2}
+body.damage-mode .condition-grid select,body.damage-mode .condition-grid input{width:100%;margin-top:2px}
+body.damage-mode .swap-controls button{white-space:nowrap}
+body.damage-mode .move-box{display:grid;grid-template-columns:auto minmax(180px,1fr);align-items:center;gap:8px;margin-top:6px}
+body.damage-mode .move-box h3{font-size:.85rem;margin:0}
+body.damage-mode .move-box label{font-size:.75rem;display:flex;align-items:center;gap:6px}
+body.damage-mode .move-box label select{flex:1}
+body.damage-mode #battle-move-info{grid-column:2;font-size:.7rem;line-height:1.2}
+body.damage-mode #damage h3[style]{font-size:.85rem!important;margin:6px 0 3px!important}
+body.damage-mode #damage>.detail-grid:not(.battle-sides){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body.damage-mode #damage>.detail-grid:not(.battle-sides) .detail-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body.damage-mode #damage>.detail-grid:not(.battle-sides) label{font-size:.75rem;margin:2px}
+body.damage-mode #damage-status{font-size:.68rem;line-height:1.2;margin:4px 0}
+body.damage-mode .defender-results{margin-top:5px;padding-top:4px}
+body.damage-mode .damage-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0}
+body.damage-mode .damage-metric{padding:5px;font-size:.68rem;border-radius:6px}
+body.damage-mode .damage-metric strong{font-size:.88rem;margin-top:1px}
+body.damage-mode .damage-percent{font-size:.82rem}
+body.damage-mode .hp-bar{height:6px;margin:3px 0}
+body.damage-mode #damage-results>p{font-size:.72rem;margin:3px 0}
+body.damage-mode #damage-results .notice{font-size:.65rem;line-height:1.2}
+body.damage-mode #damage-results details{margin-top:3px}
+body.damage-mode #damage-results summary{font-size:.7rem}
+body.damage-mode #damage-results table{font-size:.68rem}
+body.damage-mode #damage-results td,body.damage-mode #damage-results th{padding:2px 4px}
+@media(max-width:700px){
+ body.damage-mode .battle-sides{grid-template-columns:minmax(0,1fr)}
+ body.damage-mode .battle-sides>.battle-side:first-child,body.damage-mode .battle-sides>.battle-side:last-of-type,body.damage-mode .battle-sides>.swap-controls{grid-column:1;grid-row:auto}
+ body.damage-mode .battle-sides>.swap-controls{margin:0}
+ body.damage-mode .condition-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.damage-mode .damage-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 <script src="js/stat-calculator.js"></script>
 <script src="js/damage-calculator.js"></script>
@@ -584,6 +642,7 @@ document.querySelectorAll("[data-search-level]").forEach(button=>button.addEvent
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
  ["search","damage","about"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab));
+ document.body.classList.toggle("damage-mode",b.dataset.tab==="damage");
 });
 loadBundledData();
 </script>
