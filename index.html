@@ -602,9 +602,10 @@ function getBattleTypes(pokemon,ability){
  return pokemon.speciesData?.types||[];
 }
 function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powerOverride=null,typeOverride=null,maxHpForDefender=null){
- const type=typeOverride||getMoveType(m),cls=getDamageClass(type),critical=document.getElementById("battle-critical").checked;
+ const type=typeOverride||getMoveType(m),cls=getDamageClass(type);
  const attackAbility=document.getElementById("attacker-ability").value;
  const defenseAbility=document.getElementById("defender-ability").value;
+ const critical=document.getElementById("battle-critical").checked&&!["shell_armor","battle_armor"].includes(defenseAbility);
  const attackStatus=document.getElementById("attacker-status").value;
  const defenseStatus=document.getElementById("defender-status").value;
  let attackStage=Number(document.getElementById("attacker-"+(cls==="physical"?"attack":"spattack")+"-stage").value);
