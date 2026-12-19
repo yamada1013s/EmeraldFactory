@@ -651,7 +651,7 @@ function applyPartySlot(side){
  [["attack-stage","attackStage"],["defense-stage","defenseStage"],["spattack-stage","spattackStage"],["spdefense-stage","spdefenseStage"],["speed-stage","speedStage"],["status","status"]].forEach(([field,key])=>{const el=document.getElementById(side+"-"+field);if(el)el.value=slot[key]??(field==="status"?"none":"0")});
  if(side==="defender")document.getElementById("defender-hp-percent").value=slot.hpPercent||"100";
  showBattleInfo(side);
- document.getElementById(side+"-ability").value=slot.ability||"";
+ if(slot.ability)document.getElementById(side+"-ability").value=slot.ability;
  if(side==="attacker"){fillBattleMoveOptions();const move=document.getElementById("battle-move");if([...move.options].some(o=>o.value===String(slot.move)))move.value=String(slot.move);showBattleMoveInfo()}
  renderDamageResults();
 }
