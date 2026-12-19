@@ -644,7 +644,6 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  if((defenseAbility==="levitate"&&type==="TYPE_GROUND")||(defenseAbility==="volt_absorb"&&type==="TYPE_ELECTRIC")||(defenseAbility==="water_absorb"&&type==="TYPE_WATER")||(defenseAbility==="flash_fire"&&type==="TYPE_FIRE")||(defenseAbility==="damp"&&(m.id==="explosion"||m.id==="self-destruct"))||(defenseAbility==="soundproof"&&["hyper-voice","snore","uproar"].includes(m.id)))return {damage:0,effectiveness:0,stab,cls};
  if(defenseAbility==="wonder_guard"&&effectiveness<=1)return {damage:0,effectiveness,stab,cls};
  // 固定ダメージ技・一撃必殺技。タイプ無効だけは通常どおり適用
- const defenderTypes=getBattleTypes(d,defenseAbility);
  if(TYPE_CHART[type].immune.some(t=>defenderTypes.includes(t)))return {damage:0,effectiveness:0,stab,cls};
  const level=battleLevelMode==="Lv.50"?50:100;
  const defenderPercent=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
