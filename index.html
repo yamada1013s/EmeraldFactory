@@ -203,7 +203,7 @@ body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
 <div class="condition-group"><h5>HP・交代</h5><p>相手の残りHPや、交代時に使う技の条件です。</p><label>残りHP（%）<input id="defender-hp-percent" type="number" min="1" max="100" value="100"></label><label><input type="checkbox" id="defender-switching"> 相手が交代する（おいうち）</label></div>
 <div class="condition-group"><h5>相手の位置・状態</h5><p>技が当たるか、威力が変わる状況を指定します。</p><label><input type="checkbox" id="defender-airborne"> 空中にいる（そらをとぶ等）</label><label><input type="checkbox" id="defender-underground"> 地中にいる（あなをほる）</label><label><input type="checkbox" id="defender-underwater"> 水中にいる（ダイビング）</label><label><input type="checkbox" id="defender-minimized"> 小さくなっている</label><label><input type="checkbox" id="defender-foresight"> みやぶられている</label></div>
 <div class="condition-group condition-group-wide"><h5>防御側の壁</h5><p>相手から受けるダメージを軽減する壁です。</p><div class="defender-screens"><label><input type="checkbox" id="battle-reflect"> リフレクター（物理技）</label><label><input type="checkbox" id="battle-light-screen"> ひかりのかべ（特殊技）</label></div></div></div></details></div><div class="defender-results"><h4>被ダメージ・HP</h4><div id="damage-results" class="notice">攻撃側・防御側・技を選択すると計算結果が表示されます。</div></div></section></div>
-<p class="notice" id="damage-status">個体値範囲と乱数幅を含む暫定計算です。未対応の特性・道具・技固有効果は結果に注記します。</p>
+<p class="notice" id="damage-status">レンタル個体の個体値範囲と技の乱数幅を反映します。天候・能力ランクなど手動指定が必要な条件は入力してください。ターン経過や状態異常の発生確率、回復・反動などは計算対象外です。</p>
 </div>
  <div id="about" class="hidden">
   <h2>使い方・仕様</h2>
