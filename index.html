@@ -609,6 +609,8 @@ function damageAtStats(a,d,m,atk,def){
   if(weather==="sun"&&type==="TYPE_FIRE")value=Math.floor(value*1.5);
   if(weather==="sun"&&type==="TYPE_WATER")value=Math.floor(value/2);
  }
+ // 第三世代の物理計算は、やけど・壁の処理後に最低1ダメージを保証してから+2する
+ if(cls==="physical"&&value===0)value=1;
  // 本編のCalculateBaseDamageが返す「+2」、続いてCmd_damagecalcの急所倍率
  value+=2;
  if(critical)value*=2;
