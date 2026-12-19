@@ -575,6 +575,9 @@ function damageAtStats(a,d,m,atk,def){
  if(cls==="physical"&&attackAbility==="hustle")atk=Math.floor(atk*1.5);
  if(cls==="physical"&&attackAbility==="guts"&&attackStatus!=="none")atk=Math.floor(atk*1.5);
  if(cls==="physical"&&defenseAbility==="marvel_scale"&&defenseStatus!=="none")def=Math.floor(def*1.5);
+ const effectiveness=getTypeEffectiveness(type,d.speciesData?.types||[]);
+ if((defenseAbility==="levitate"&&type==="TYPE_GROUND")||(defenseAbility==="volt_absorb"&&type==="TYPE_ELECTRIC")||(defenseAbility==="water_absorb"&&type==="TYPE_WATER")||(defenseAbility==="flash_fire"&&type==="TYPE_FIRE"))return {damage:0,effectiveness:0,stab:(a.speciesData?.types||[]).includes(type),cls};
+ if(defenseAbility==="wonder_guard"&&effectiveness<=1)return {damage:0,effectiveness,stab:(a.speciesData?.types||[]).includes(type),cls};
  let power=m.moveData.power;
  if(defenseAbility==="thick_fat"&&(type==="TYPE_FIRE"||type==="TYPE_ICE"))power=Math.max(1,Math.floor(power/2));
  let value=calculateBaseDamage({level:battleLevelMode==="Lv.50"?50:100,attack:Math.floor(atk),defense:Math.floor(def),power,damageClass:cls});
