@@ -568,49 +568,65 @@ function damageAtStats(a,d,m,atk,def){
  const defenseAbility=document.getElementById("defender-ability").value;
  const attackStatus=document.getElementById("attacker-status").value;
  const defenseStatus=document.getElementById("defender-status").value;
- const sa=Number(document.getElementById("attacker-"+(cls==="physical"?"attack":"spattack")+"-stage").value),sd=Number(document.getElementById("defender-"+(cls==="physical"?"defense":"spdefense")+"-stage").value);
- atk=applyStatStage(atk,critical?Math.max(0,sa):sa);
- def=applyStatStage(def,critical?Math.min(0,sd):sd);
+ const attackStage=Number(document.getElementById("attacker-"+(cls==="physical"?"attack":"spattack")+"-stage").value);
+ const defenseStage=Number(document.getElementById("defender-"+(cls==="physical"?"defense":"spdefense")+"-stage").value);
+ const attackerItem=a.item?.itemData||{},defenderItem=d.item?.itemData||{};
+ // 第三世代のCalculateBaseDamageと同じ順序で、まず実数値側の補正を適用
  if(cls==="physical"&&(attackAbility==="huge_power"||attackAbility==="pure_power"))atk*=2;
+ atk=applyTypeBoostStat(atk,type,attackerItem);
+ if(cls==="physical"&&attackerItem.holdEffect==="HOLD_EFFECT_CHOICE_BAND")atk=Math.floor(atk*1.5);
+ if(cls==="special"&&a.species?.id==="clamperl"&&attackerItem.holdEffect==="HOLD_EFFECT_DEEP_SEA_TOOTH")atk*=2;
+ if(cls==="special"&&a.species?.id==="pikachu"&&attackerItem.holdEffect==="HOLD_EFFECT_LIGHT_BALL")atk*=2;
+ if(cls==="physical"&&(a.species?.id==="cubone"||a.species?.id==="marowak")&&attackerItem.holdEffect==="HOLD_EFFECT_THICK_CLUB")atk*=2;
+ if(cls==="physical"&&d.species?.id==="ditto"&&defenderItem.holdEffect==="HOLD_EFFECT_METAL_POWDER")def*=2;
+ if(cls==="special"&&d.species?.id==="clamperl"&&defenderItem.holdEffect==="HOLD_EFFECT_DEEP_SEA_SCALE")def*=2;
+ if(cls==="special"&&defenseAbility==="thick_fat"&&(type==="TYPE_FIRE"||type==="TYPE_ICE"))atk=Math.floor(atk/2);
  if(cls==="physical"&&attackAbility==="hustle")atk=Math.floor(atk*1.5);
  if(cls==="physical"&&attackAbility==="guts"&&attackStatus!=="none")atk=Math.floor(atk*1.5);
  if(cls==="physical"&&defenseAbility==="marvel_scale"&&defenseStatus!=="none")def=Math.floor(def*1.5);
- const attackerItem=a.item?.itemData||{},defenderItem=d.item?.itemData||{};
- // タイプ強化アイテム（第三世代はタイプに対応した攻撃・特攻を10%上昇）
- atk=applyTypeBoostStat(atk,type,attackerItem);
- // こだわりハチマキ：攻撃1.5倍（物理技の計算に反映）
- if(cls==="physical"&&attackerItem.holdEffect==="HOLD_EFFECT_CHOICE_BAND")atk=Math.floor(atk*1.5);
- // でんきだま：第三世代ではピカチュウの特攻のみ2倍
- if(cls==="special"&&a.species?.id==="pikachu"&&attackerItem.holdEffect==="HOLD_EFFECT_LIGHT_BALL")atk*=2;
- // ふといホネ：カラカラ・ガラガラの攻撃2倍
- if(cls==="physical"&&(a.species?.id==="cubone"||a.species?.id==="marowak")&&attackerItem.holdEffect==="HOLD_EFFECT_THICK_CLUB")atk*=2;
- // メタルパウダー：メタモンの防御2倍
- if(cls==="physical"&&d.species?.id==="ditto"&&defenderItem.holdEffect==="HOLD_EFFECT_METAL_POWDER")def*=2;
- // しんかいのウロコ：パールルの特防2倍
- if(cls==="special"&&d.species?.id==="clamperl"&&defenderItem.holdEffect==="HOLD_EFFECT_DEEP_SEA_SCALE")def*=2;
+ // 急所では攻撃側のマイナス補正、防御側のプラス補正を無視
+ atk=applyStatStage(atk,critical?Math.max(0,attackStage):attackStage);
+ def=applyStatStage(def,critical?Math.min(0,defenseStage):defenseStage);
  const effectiveness=getTypeEffectiveness(type,d.speciesData?.types||[]);
- if((defenseAbility==="levitate"&&type==="TYPE_GROUND")||(defenseAbility==="volt_absorb"&&type==="TYPE_ELECTRIC")||(defenseAbility==="water_absorb"&&type==="TYPE_WATER")||(defenseAbility==="flash_fire"&&type==="TYPE_FIRE"))return {damage:0,effectiveness:0,stab:(a.speciesData?.types||[]).includes(type),cls};
- if(defenseAbility==="wonder_guard"&&effectiveness<=1)return {damage:0,effectiveness,stab:(a.speciesData?.types||[]).includes(type),cls};
- let power=m.moveData.power;
- if(defenseAbility==="thick_fat"&&(type==="TYPE_FIRE"||type==="TYPE_ICE"))power=Math.max(1,Math.floor(power/2));
- let value=calculateBaseDamage({level:battleLevelMode==="Lv.50"?50:100,attack:Math.floor(atk),defense:Math.floor(def),power,damageClass:cls});
- if(cls==="physical"&&attackStatus==="burn"&&attackAbility!=="guts")value=applyBurnModifier(value,cls,true,false);
- if(!critical)value=applyScreenModifier(value,cls,document.getElementById("battle-reflect").checked,document.getElementById("battle-light-screen").checked);
- const weather=document.getElementById("battle-weather").value;
- if(cls==="special"){
-  if((weather==="sun"&&type==="TYPE_FIRE")||(weather==="rain"&&type==="TYPE_WATER"))value=Math.floor(value*1.5);
-  if((weather==="sun"&&type==="TYPE_WATER")||(weather==="rain"&&type==="TYPE_FIRE"))value=Math.floor(value/2);
+ const stab=(a.speciesData?.types||[]).includes(type);
+ if((defenseAbility==="levitate"&&type==="TYPE_GROUND")||(defenseAbility==="volt_absorb"&&type==="TYPE_ELECTRIC")||(defenseAbility==="water_absorb"&&type==="TYPE_WATER")||(defenseAbility==="flash_fire"&&type==="TYPE_FIRE"))return {damage:0,effectiveness:0,stab,cls};
+ if(defenseAbility==="wonder_guard"&&effectiveness<=1)return {damage:0,effectiveness,stab,cls};
+ // 基本式の割り算・切り捨て
+ const level=battleLevelMode==="Lv.50"?50:100;
+ const power=m.moveData.power;
+ const levelFactor=Math.floor(2*level/5)+2;
+ let value=Math.floor(Math.floor(atk*power*levelFactor/def)/50);
+ // やけど・壁・天候は「+2」より前。これはエメラルド本編の処理順
+ if(cls==="physical"){
+  if(attackStatus==="burn"&&attackAbility!=="guts")value=Math.floor(value/2);
+  if(!critical&&document.getElementById("battle-reflect").checked)value=Math.floor(value/2);
+ }else{
+  if(!critical&&document.getElementById("battle-light-screen").checked)value=Math.floor(value/2);
+  const weather=document.getElementById("battle-weather").value;
+  if(weather==="rain"&&type==="TYPE_FIRE")value=Math.floor(value/2);
+  if(weather==="rain"&&type==="TYPE_WATER")value=Math.floor(value*1.5);
   if((weather==="rain"||weather==="sand"||weather==="hail")&&m.id==="solar-beam")value=Math.floor(value/2);
+  if(weather==="sun"&&type==="TYPE_FIRE")value=Math.floor(value*1.5);
+  if(weather==="sun"&&type==="TYPE_WATER")value=Math.floor(value/2);
  }
- const mod=applyTypeModifiers(value,type,a.speciesData?.types||[],d.speciesData?.types||[]);
- value=mod.damage;
+ // 本編のCalculateBaseDamageが返す「+2」、続いてCmd_damagecalcの急所倍率
+ value+=2;
  if(critical)value*=2;
- return {damage:value,effectiveness:mod.effectiveness,stab:mod.hasSTAB,cls};
+ // Cmd_typecalc：タイプ一致を先に適用し、その後タイプごとに個別に切り捨て
+ if(stab)value=Math.floor(value*15/10);
+ const chart=TYPE_CHART[type];
+ for(const defenderType of new Set(d.speciesData?.types||[])){
+  if(chart.immune.includes(defenderType))return {damage:0,effectiveness:0,stab,cls};
+  if(chart.weak.includes(defenderType))value=Math.floor(value*2);
+  else if(chart.resist.includes(defenderType))value=Math.floor(value/2);
+  if(value===0)value=1;
+ }
+ return {damage:value,effectiveness,stab,cls};
 }
 function damageRange(a,d,m,ra,rd){
  const as=calculateRentalStatsRange(a,battleLevelMode,ra),ds=calculateRentalStatsRange(d,battleLevelMode,rd),cls=getDamageClass(m.moveData.type),ak=cls==="physical"?"attack":"spAttack",dk=cls==="physical"?"defense":"spDefense";
  const x=damageAtStats(a,d,m,as.minStats[ak],ds.maxStats[dk]),y=damageAtStats(a,d,m,as.maxStats[ak],ds.minStats[dk]),baseMin=Math.min(x.damage,y.damage),baseMax=Math.max(x.damage,y.damage);
- const lows=Array.from({length:16},(_,i)=>Math.floor(baseMin*(85+i)/100)),highs=Array.from({length:16},(_,i)=>Math.floor(baseMax*(85+i)/100));
+ const lows=Array.from({length:16},(_,i)=>baseMin===0?0:Math.max(1,Math.floor(baseMin*(85+i)/100))),highs=Array.from({length:16},(_,i)=>baseMax===0?0:Math.max(1,Math.floor(baseMax*(85+i)/100)));
  return {min:Math.min(...lows),max:Math.max(...highs),hpMin:ds.minStats.hp,hpMax:ds.maxStats.hp,effectiveness:y.effectiveness,stab:y.stab,cls}
 }
 function formatDamagePercent(n){return (Math.round(n*10)/10).toFixed(1).replace(/\.0$/,"")+"%"}
@@ -625,7 +641,7 @@ function renderDamageResults(){
  ar.forEach(ra=>dr.forEach(rd=>rows.push({ra,rd,v:damageRange(a,d,m,ra,rd)})));if(!rows.length){out.textContent="指定した周目に該当する候補の組み合わせがありません。周目を未指定にするか、別の周目を選んでください。";return}
  const lo=Math.min(...rows.map(x=>x.v.min)),hi=Math.max(...rows.map(x=>x.v.max)),hpMin=Math.min(...rows.map(x=>x.v.hpMin)),hpMax=Math.max(...rows.map(x=>x.v.hpMax)),pct=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
  const curMin=Math.max(1,Math.floor(hpMin*pct/100)),curMax=Math.max(1,Math.floor(hpMax*pct/100)),pctMin=lo/hpMax*100,pctMax=hi/hpMin*100,remMin=Math.max(0,curMin-hi),remMax=Math.max(0,curMax-lo),ko=getKoLabel(lo,hi,curMin,curMax),v=rows[0].v;
- out.innerHTML='<p><strong>'+esc(a.species.ja)+'「'+esc(m.ja||m.id)+'」→ '+esc(d.species.ja)+'</strong></p><div class="damage-summary"><div class="damage-metric">ダメージ<strong>'+lo+'～'+hi+'</strong></div><div class="damage-metric">防御側の最大HP範囲<strong>'+hpMin+'～'+hpMax+'</strong></div><div class="damage-metric">現在HP（'+pct+'%）<strong>'+curMin+'～'+curMax+'</strong></div><div class="damage-metric">ダメージ割合<strong class="damage-percent">'+formatDamagePercent(pctMin)+'～'+formatDamagePercent(pctMax)+'（'+ko+'）</strong></div><div class="damage-metric">被弾後の残りHP<strong>'+remMin+'～'+remMax+'</strong><span class="stat">最大HP比 '+formatDamagePercent(remMin/hpMax*100)+'～'+formatDamagePercent(remMax/hpMin*100)+'</span><div class="hp-bar"><span style="width:'+Math.max(0,Math.min(100,remMax/hpMin*100))+'%"></span></div></div></div><p>タイプ相性：'+v.effectiveness+'倍 ／ タイプ一致：'+(v.stab?"あり":"なし")+' ／ '+(v.cls==="physical"?"物理":"特殊")+'</p><p class="stat">対戦回数：'+(document.getElementById("battle-round").value?(document.getElementById("battle-round").value==="8"?"8周目以降":document.getElementById("battle-round").value+"周目"):"未指定")+(document.getElementById("battle-match").value?"・"+document.getElementById("battle-match").value+"回戦":"")+(document.getElementById("battle-round").value?"（該当候補で計算）":"（全候補で比較）")+' ／ '+rows.length+'組み合わせ</p><details><summary>計算パターン別の比較</summary><table><thead><tr><th>パターン</th><th>ダメージ</th><th>割合</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.v.min+'～'+x.v.max+'</td><td>'+formatDamagePercent(x.v.min/hpMax*100)+'～'+formatDamagePercent(x.v.max/hpMin*100)+'</td></tr>').join("")+'</tbody></table></details><p class="notice">※ 乱数16段階を含む暫定計算です。タイプ強化アイテム、こだわりハチマキ、でんきだま、ふといホネ、メタルパウダー、しんかいのウロコの該当効果を反映しています。その他の道具・特性・一部の技固有効果などは未対応です。確定数は表示中のダメージ範囲から算出した目安です。</p>';
+ out.innerHTML='<p><strong>'+esc(a.species.ja)+'「'+esc(m.ja||m.id)+'」→ '+esc(d.species.ja)+'</strong></p><div class="damage-summary"><div class="damage-metric">ダメージ<strong>'+lo+'～'+hi+'</strong></div><div class="damage-metric">防御側の最大HP範囲<strong>'+hpMin+'～'+hpMax+'</strong></div><div class="damage-metric">現在HP（'+pct+'%）<strong>'+curMin+'～'+curMax+'</strong></div><div class="damage-metric">ダメージ割合<strong class="damage-percent">'+formatDamagePercent(pctMin)+'～'+formatDamagePercent(pctMax)+'（'+ko+'）</strong></div><div class="damage-metric">被弾後の残りHP<strong>'+remMin+'～'+remMax+'</strong><span class="stat">最大HP比 '+formatDamagePercent(remMin/hpMax*100)+'～'+formatDamagePercent(remMax/hpMin*100)+'</span><div class="hp-bar"><span style="width:'+Math.max(0,Math.min(100,remMax/hpMin*100))+'%"></span></div></div></div><p>タイプ相性：'+v.effectiveness+'倍 ／ タイプ一致：'+(v.stab?"あり":"なし")+' ／ '+(v.cls==="physical"?"物理":"特殊")+'</p><p class="stat">対戦回数：'+(document.getElementById("battle-round").value?(document.getElementById("battle-round").value==="8"?"8周目以降":document.getElementById("battle-round").value+"周目"):"未指定")+(document.getElementById("battle-match").value?"・"+document.getElementById("battle-match").value+"回戦":"")+(document.getElementById("battle-round").value?"（該当候補で計算）":"（全候補で比較）")+' ／ '+rows.length+'組み合わせ</p><details><summary>計算パターン別の比較</summary><table><thead><tr><th>パターン</th><th>ダメージ</th><th>割合</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.v.min+'～'+x.v.max+'</td><td>'+formatDamagePercent(x.v.min/hpMax*100)+'～'+formatDamagePercent(x.v.max/hpMin*100)+'</td></tr>').join("")+'</tbody></table></details><p class="notice">※ エメラルド本編の基本ダメージ処理順（能力補正→基本式→やけど・壁・天候→+2→急所→タイプ一致・相性→乱数）に合わせた暫定計算です。未対応の道具・特性・技固有効果があります。確定数は表示中のダメージ範囲から算出した目安です。</p>';
  }catch(e){out.textContent="計算エラー："+e.message}
 }
 function bindDamageInputs(){["attacker-ability","defender-ability","attacker-attack-stage","attacker-spattack-stage","attacker-defense-stage","attacker-spdefense-stage","attacker-speed-stage","attacker-status","defender-attack-stage","defender-spattack-stage","defender-defense-stage","defender-spdefense-stage","defender-speed-stage","defender-status","defender-hp-percent","battle-weather","battle-critical","battle-reflect","battle-light-screen"].forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener("change",renderDamageResults);if(id.endsWith("-hp-percent"))el.addEventListener("input",renderDamageResults)}})}
