@@ -28,7 +28,7 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
 .detail-box h4{margin:0 0 8px;font-size:.95rem;color:#244c37}
 .move-table{font-size:.84rem}.move-table th,.move-table td{padding:6px 4px;vertical-align:top}
 .pill{display:inline-block;border-radius:6px;background:#edf4ed;padding:2px 6px;font-size:.78rem}
-.detail-box label{display:block;margin:9px 0;line-height:1.7}.detail-box input[type="checkbox"]{width:auto;min-width:0;vertical-align:middle}.detail-box select{margin-top:4px}.move-choice{font-weight:600;color:#244c37}
+.detail-box label{display:block;margin:9px 0;line-height:1.7}.detail-box input[type="checkbox"]{width:auto;min-width:0;vertical-align:middle}.detail-box select{margin-top:4px}.move-choice{font-weight:600;color:#244c37}.battle-sides{align-items:start}.battle-side{min-width:0}.battle-pokemon{display:flex;gap:12px;align-items:center;margin:8px 0 12px}.battle-image-wrap{width:116px;height:116px;flex:0 0 116px;border:1px solid #e2eae1;border-radius:12px;background:#f7faf6;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#829083;font-size:.75rem}.battle-image-wrap img{width:100%;height:100%;object-fit:contain}.battle-pokemon-fields{min-width:0;flex:1}.side-condition{margin-top:14px;padding-top:10px;border-top:1px solid #e2eae1}.side-condition h4{margin:0 0 8px;color:#244c37}.condition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.condition-grid label{margin:0}.condition-grid input,.condition-grid select{margin-top:4px}.damage-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:12px 0}.damage-metric{background:#f7faf6;border:1px solid #e2eae1;border-radius:10px;padding:10px}.damage-metric strong{display:block;font-size:1.2rem;color:#244c37;margin-top:3px}.hp-bar{height:12px;background:#e8eee7;border-radius:20px;overflow:hidden;margin:6px 0}.hp-bar span{display:block;height:100%;background:#4b9565}.damage-percent{font-weight:700;font-size:1.08rem}@media(max-width:600px){.battle-image-wrap{width:88px;height:88px;flex-basis:88px}.condition-grid{grid-template-columns:1fr 1fr}}
 
 
 @media(max-width:600px){header{padding:18px}main{margin:14px auto}.panel{padding:13px}}
@@ -66,60 +66,21 @@ details{margin-top:10px}summary{cursor:pointer;color:#244c37;font-weight:600}
   <div id="results" class="empty">データを読み込んでいます。</div>
  </div>
  <div id="damage" class="hidden">
-  <h2>ダメージ計算</h2>
-  <p class="notice">攻撃側・防御側のポケモンを入力検索し、必要に応じてランクまたはレンタルセットを指定します。ダメージ値は計算仕様の検証が完了してから表示します。</p>
-  <div class="tabs" id="battle-level-tabs" style="margin:12px 0">
-   <button class="active" data-battle-level="Lv.50">Lv.50</button>
-   <button data-battle-level="オープンレベル">オープンレベル</button>
-  </div>
-  <div class="detail-grid">
-   <section class="detail-box">
-    <h3>攻撃側</h3>
-    <label>ポケモン名で検索（部分一致）<br><input id="attacker-species" list="attacker-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="attacker-species-list"></datalist></label>
-    <label>ランク（任意）<select id="attacker-rank" style="width:100%"><option value="all">指定しない</option><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select></label>
-    <label>レンタルセット<br><select id="attacker-set" style="width:100%"></select></label>
-    <div id="attacker-info" class="notice">ポケモンを選択してください。</div>
-   </section>
-   <section class="detail-box">
-    <h3>防御側</h3>
-    <label>ポケモン名で検索（部分一致）<br><input id="defender-species" list="defender-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="defender-species-list"></datalist></label>
-    <label>ランク（任意）<select id="defender-rank" style="width:100%"><option value="all">指定しない</option><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select></label>
-    <label>レンタルセット<br><select id="defender-set" style="width:100%"></select></label>
-    <div id="defender-info" class="notice">ポケモンを選択してください。</div>
-   </section>
-  </div>
-  <section class="detail-box" style="margin-top:14px">
-   <h3>攻撃技</h3>
-   <label>使用する技<br><select id="battle-move" style="width:100%"><option value="">先に攻撃側のレンタルセットを選択してください</option></select></label>
-   <div id="battle-move-info" class="notice">攻撃側セットに含まれる技から選択します。</div>
-  </section>
-  <h3 style="margin-top:18px">戦闘条件</h3>
-  <div class="detail-grid">
-   <section class="detail-box">
-    <h4>能力ランク</h4>
-    <label>攻撃側の攻撃／特攻ランク<br><select id="attacker-stage" style="width:100%"><option value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></label>
-    <label>防御側の防御／特防ランク<br><select id="defender-stage" style="width:100%"><option value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></label>
-   </section>
-   <section class="detail-box">
-    <h4>状態・HP</h4>
-    <label>攻撃側の状態異常<br><select id="attacker-status" style="width:100%"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label>
-    <label>攻撃側の残りHP<br><select id="attacker-hp" style="width:100%"><option value="100">100%</option><option value="75">75%</option><option value="50">50%</option><option value="33">約1/3</option><option value="25">25%</option><option value="1">瀕死寸前</option></select></label>
-   </section>
-   <section class="detail-box">
-    <h4>天候・急所</h4>
-    <label>天候<br><select id="battle-weather" style="width:100%"><option value="none">なし</option><option value="sun">ひざしがつよい</option><option value="rain">あめ</option><option value="sand">すなあらし</option><option value="hail">あられ</option></select></label>
-    <label><input type="checkbox" id="battle-critical"> 急所に当たった場合として計算</label>
-   </section>
-   <section class="detail-box">
-    <h4>防御側の補助</h4>
-    <label><input type="checkbox" id="battle-reflect"> リフレクター</label><br>
-    <label><input type="checkbox" id="battle-light-screen"> ひかりのかべ</label><br>
-    <label><input type="checkbox" id="defender-statused"> 防御側は状態異常</label>
-   </section>
-  </div>
-  <p class="notice" id="damage-status">通常攻撃技の基本計算を行います。未対応の特性・道具・特殊効果があるため、結果には制限事項を併記します。</p>
-  <section class="detail-box" style="margin-top:14px"><h3>計算結果</h3><div id="damage-results" class="notice">攻撃側・防御側・技を選択すると計算結果が表示されます。</div></section>
- </div>
+<h2>ダメージ計算</h2><p class="notice">攻撃側・防御側それぞれのレンタルセットと条件を指定します。実数値はレベル区分・ランクに連動します。</p>
+<div class="tabs" id="battle-level-tabs" style="margin:12px 0"><button class="active" data-battle-level="Lv.50">Lv.50</button><button data-battle-level="オープンレベル">オープンレベル</button></div>
+<div class="detail-grid battle-sides">
+<section class="detail-box battle-side"><h3>⚔ 攻撃側</h3><div class="battle-pokemon"><div class="battle-image-wrap"><img id="attacker-image" alt="攻撃側ポケモン" hidden><span id="attacker-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<br><input id="attacker-species" list="attacker-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="attacker-species-list"></datalist></label><label>ランク<select id="attacker-rank" style="width:100%"><option value="all">指定しない</option><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select></label></div></div>
+<label>レンタルセット<select id="attacker-set" style="width:100%"></select></label><div id="attacker-info" class="notice">ポケモンを選択してください。</div><div class="side-condition"><h4>攻撃側の条件</h4><div class="condition-grid">
+<label>こうげきランク<select id="attacker-attack-stage" style="width:100%"></select></label><label>とくこうランク<select id="attacker-spattack-stage" style="width:100%"></select></label>
+<label>状態異常<select id="attacker-status" style="width:100%"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label><label>残りHP（%）<input id="attacker-hp-percent" type="number" min="1" max="100" value="100" style="width:100%"></label></div></div></section>
+<section class="detail-box battle-side"><h3>🛡 防御側</h3><div class="battle-pokemon"><div class="battle-image-wrap"><img id="defender-image" alt="防御側ポケモン" hidden><span id="defender-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<br><input id="defender-species" list="defender-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="defender-species-list"></datalist></label><label>ランク<select id="defender-rank" style="width:100%"><option value="all">指定しない</option><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select></label></div></div>
+<label>レンタルセット<select id="defender-set" style="width:100%"></select></label><div id="defender-info" class="notice">ポケモンを選択してください。</div><div class="side-condition"><h4>防御側の条件</h4><div class="condition-grid">
+<label>ぼうぎょランク<select id="defender-defense-stage" style="width:100%"></select></label><label>とくぼうランク<select id="defender-spdefense-stage" style="width:100%"></select></label>
+<label>状態異常<select id="defender-status" style="width:100%"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label><label>残りHP（%）<input id="defender-hp-percent" type="number" min="1" max="100" value="100" style="width:100%"></label></div></div></section></div>
+<section class="detail-box" style="margin-top:14px"><h3>使用する技</h3><label>攻撃側の技<select id="battle-move" style="width:100%"><option value="">先に攻撃側のレンタルセットを選択してください</option></select></label><div id="battle-move-info" class="notice">攻撃側セットに含まれる技から選択します。</div></section>
+<h3 style="margin-top:18px">場の条件</h3><div class="detail-grid"><section class="detail-box"><label>天候<select id="battle-weather" style="width:100%"><option value="none">なし</option><option value="sun">ひざしがつよい</option><option value="rain">あめ</option><option value="sand">すなあらし</option><option value="hail">あられ</option></select></label><label><input type="checkbox" id="battle-critical"> 急所に当たった場合</label></section><section class="detail-box"><label><input type="checkbox" id="battle-reflect"> リフレクター</label><br><label><input type="checkbox" id="battle-light-screen"> ひかりのかべ</label></section></div>
+<p class="notice" id="damage-status">個体値範囲と乱数幅を含む暫定計算です。未対応の特性・道具・技固有効果は結果に注記します。</p><section class="detail-box" style="margin-top:14px"><h3>計算結果</h3><div id="damage-results" class="notice">攻撃側・防御側・技を選択すると計算結果が表示されます。</div></section>
+</div>
  <div id="about" class="hidden">
   <h2>使い方・仕様</h2>
   <ul>
@@ -421,6 +382,7 @@ function showBattleInfo(side){
    statsText='<p>実数値（最低～最高）：HP '+stats.statRanges.hp.min+'～'+stats.statRanges.hp.max+' ／ 攻撃 '+stats.statRanges.attack.min+'～'+stats.statRanges.attack.max+' ／ 防御 '+stats.statRanges.defense.min+'～'+stats.statRanges.defense.max+' ／ 特攻 '+stats.statRanges.spAttack.min+'～'+stats.statRanges.spAttack.max+' ／ 特防 '+stats.statRanges.spDefense.min+'～'+stats.statRanges.spDefense.max+' ／ 素早さ '+stats.statRanges.speed.min+'～'+stats.statRanges.speed.max+'</p>';
   }catch(e){statsText='<p>実数値を表示できません。</p>'}
  }
+ showBattlePokemonImage(side,rental);
  target.innerHTML='<p><strong>タイプ：</strong>'+esc(types)+'</p><p><strong>特性候補：</strong>'+esc(abilities)+'</p><p><strong>持ち物：</strong>'+esc(rental.item?.ja||"なし")+'</p><p><strong>技：</strong>'+esc(moves)+'</p>'+statsText;
 }
 function fillBattleMoveOptions(){
@@ -451,51 +413,53 @@ function showBattleMoveInfo(){
  info.innerHTML='<span class="move-choice">'+esc(move.ja||move.id)+'</span> ／ '+esc(d.typeJa||"タイプ不明")+' ／ '+cls+' ／ 威力 '+(d.power>0?d.power:"—")+' ／ 命中 '+(d.accuracy===0?"必中扱い":(d.accuracy??"不明")+"%");
 }
 
+const pokemonImageCache=new Map();
+async function showBattlePokemonImage(side,rental){
+ const img=document.getElementById(side+"-image"),placeholder=document.getElementById(side+"-image-placeholder");if(!img||!placeholder)return;
+ img.hidden=true;placeholder.hidden=false;placeholder.textContent="画像を読み込み中…";if(!rental?.species?.id){placeholder.textContent="画像なし";return}
+ const slug=rental.species.id;
+ try{let promise=pokemonImageCache.get(slug);if(!promise){promise=fetch("https://pokeapi.co/api/v2/pokemon/"+encodeURIComponent(slug)).then(r=>{if(!r.ok)throw Error("no image");return r.json()}).then(p=>p.sprites?.other?.["official-artwork"]?.front_default||p.sprites?.front_default||"");pokemonImageCache.set(slug,promise)}
+ const src=await promise,current=dataset.find(x=>String(x.sourceIndex)===String(document.getElementById(side+"-set").value));if(!current||current.species.id!==slug)return;if(!src)throw Error("no image");
+ img.onload=()=>{img.hidden=false;placeholder.hidden=true};img.onerror=()=>{img.hidden=true;placeholder.hidden=false;placeholder.textContent="画像なし"};img.src=src;
+ }catch(e){placeholder.textContent="画像を取得できません"}
+}
 function damageRankList(r){return (r.ranks||[]).filter(n=>(r.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&v.rank===n))}
-function damageAtStats(a,d,m,atk,def,ra){
+function damageAtStats(a,d,m,atk,def){
  const type=m.moveData.type,cls=getDamageClass(type),critical=document.getElementById("battle-critical").checked;
- const sa=Number(document.getElementById("attacker-stage").value),sd=Number(document.getElementById("defender-stage").value);
+ const sa=Number(document.getElementById(cls==="physical"?"attacker-attack-stage":"attacker-spattack-stage").value),sd=Number(document.getElementById(cls==="physical"?"defender-defense-stage":"defender-spdefense-stage").value);
  atk=applyStatStage(atk,critical?Math.max(0,sa):sa);def=applyStatStage(def,critical?Math.min(0,sd):sd);
  let value=calculateBaseDamage({level:battleLevelMode==="Lv.50"?50:100,attack:atk,defense:def,power:m.moveData.power,damageClass:cls});
- if(cls==="physical"&&document.getElementById("attacker-status").value==="burn"){
-  const guts=(a.speciesData?.abilities||[]).some(x=>x.id==="guts");value=applyBurnModifier(value,cls,true,guts);
- }
+ if(cls==="physical"&&document.getElementById("attacker-status").value==="burn"){const guts=(a.speciesData?.abilities||[]).some(x=>x.id==="guts");value=applyBurnModifier(value,cls,true,guts)}
  if(!critical)value=applyScreenModifier(value,cls,document.getElementById("battle-reflect").checked,document.getElementById("battle-light-screen").checked);
- const weather=document.getElementById("battle-weather").value;
- if(cls==="special"){
-  if(weather==="sun"&&type==="TYPE_FIRE"||weather==="rain"&&type==="TYPE_WATER")value=Math.floor(value*1.5);
-  if(weather==="sun"&&type==="TYPE_WATER"||weather==="rain"&&type==="TYPE_FIRE")value=Math.floor(value/2);
-  if((weather==="rain"||weather==="sand"||weather==="hail")&&m.id==="solar-beam")value=Math.floor(value/2);
- }
- const mod=applyTypeModifiers(value,type,a.speciesData?.types||[],d.speciesData?.types||[]);
- value=critical?mod.damage*2:mod.damage;
- return {damage:value,effectiveness:mod.effectiveness,stab:mod.hasSTAB,cls};
+ const weather=document.getElementById("battle-weather").value;if(cls==="special"){
+ if((weather==="sun"&&type==="TYPE_FIRE")||(weather==="rain"&&type==="TYPE_WATER"))value=Math.floor(value*1.5);
+ if((weather==="sun"&&type==="TYPE_WATER")||(weather==="rain"&&type==="TYPE_FIRE"))value=Math.floor(value/2);
+ if((weather==="rain"||weather==="sand"||weather==="hail")&&m.id==="solar-beam")value=Math.floor(value/2)}
+ const mod=applyTypeModifiers(value,type,a.speciesData?.types||[],d.speciesData?.types||[]);value=critical?mod.damage*2:mod.damage;return {damage:value,effectiveness:mod.effectiveness,stab:mod.hasSTAB,cls}
 }
 function damageRange(a,d,m,ra,rd){
- const as=calculateRentalStatsRange(a,battleLevelMode,ra),ds=calculateRentalStatsRange(d,battleLevelMode,rd);
- const cls=getDamageClass(m.moveData.type),ak=cls==="physical"?"attack":"spAttack",dk=cls==="physical"?"defense":"spDefense";
- const x=damageAtStats(a,d,m,as.minStats[ak],ds.maxStats[dk],ra),y=damageAtStats(a,d,m,as.maxStats[ak],ds.minStats[dk],ra);
- return {min:Math.min(x.damage,y.damage),max:Math.max(x.damage,y.damage),hpMin:ds.minStats.hp,hpMax:ds.maxStats.hp,effectiveness:y.effectiveness,stab:y.stab,cls};
+ const as=calculateRentalStatsRange(a,battleLevelMode,ra),ds=calculateRentalStatsRange(d,battleLevelMode,rd),cls=getDamageClass(m.moveData.type),ak=cls==="physical"?"attack":"spAttack",dk=cls==="physical"?"defense":"spDefense";
+ const x=damageAtStats(a,d,m,as.minStats[ak],ds.maxStats[dk]),y=damageAtStats(a,d,m,as.maxStats[ak],ds.minStats[dk]),baseMin=Math.min(x.damage,y.damage),baseMax=Math.max(x.damage,y.damage);
+ const lows=Array.from({length:16},(_,i)=>Math.floor(baseMin*(85+i)/100)),highs=Array.from({length:16},(_,i)=>Math.floor(baseMax*(85+i)/100));
+ return {min:Math.min(...lows),max:Math.max(...highs),hpMin:ds.minStats.hp,hpMax:ds.maxStats.hp,effectiveness:y.effectiveness,stab:y.stab,cls}
 }
+function formatDamagePercent(n){return (Math.round(n*10)/10).toFixed(1).replace(/\.0$/,"")+"%"}
+function getKoLabel(minDamage,maxDamage,minHp,maxHp){if(minDamage>=maxHp)return "確1";if(maxDamage>=minHp)return "乱1";for(let n=2;n<=10;n++){if(minDamage*n>=maxHp)return "確"+n;if(maxDamage*n>=minHp)return "乱"+n}return "11発以上"}
 function renderDamageResults(){
  const out=document.getElementById("damage-results");if(!out||!loaded)return;
- const a=dataset.find(x=>String(x.sourceIndex)===document.getElementById("attacker-set").value);
- const d=dataset.find(x=>String(x.sourceIndex)===document.getElementById("defender-set").value);
- const m=a?.moves?.[Number(document.getElementById("battle-move").value)];
+ const a=dataset.find(x=>String(x.sourceIndex)===document.getElementById("attacker-set").value),d=dataset.find(x=>String(x.sourceIndex)===document.getElementById("defender-set").value),m=a?.moves?.[Number(document.getElementById("battle-move").value)];
  if(!a||!d||!m){out.textContent="攻撃側・防御側のセットと技を選択してください。";return}
- const md=m.moveData||{};
- if(!md.type||!md.power||md.power<=0||md.damageClass==="status"){out.textContent="変化技・威力が0または変動する技は現在未対応です。";return}
+ const md=m.moveData||{};if(!md.type||!md.power||md.power<=0||md.damageClass==="status"){out.textContent="変化技・威力が0または変動する技は現在未対応です。";return}
  try{
-  const ar=damageRankList(a).filter(n=>document.getElementById("attacker-rank").value==="all"||String(n)===document.getElementById("attacker-rank").value);
-  const dr=damageRankList(d).filter(n=>document.getElementById("defender-rank").value==="all"||String(n)===document.getElementById("defender-rank").value);
-  const rows=[];ar.forEach(ra=>dr.forEach(rd=>rows.push({ra,rd,v:damageRange(a,d,m,ra,rd)})));
-  if(!rows.length){out.textContent="選択したランクの組み合わせがありません。";return}
-  const lo=Math.min(...rows.map(x=>x.v.min)),hi=Math.max(...rows.map(x=>x.v.max)),v=rows[0].v;
-  out.innerHTML='<p><strong>'+esc(a.species.ja)+'「'+esc(m.ja)+'」→ '+esc(d.species.ja)+'</strong></p><p>ダメージ：<strong>'+lo+'～'+hi+'</strong> ／ 防御側HP：'+v.hpMin+'～'+v.hpMax+'</p><p>タイプ相性：'+v.effectiveness+'倍 ／ タイプ一致：'+(v.stab?"あり":"なし")+' ／ '+(v.cls==="physical"?"物理":"特殊")+'</p><p class="stat">攻撃ランク：'+ar.join("・")+' ／ 防御ランク：'+dr.join("・")+' ／ '+rows.length+'組み合わせ</p><details><summary>ランク別比較</summary><table><thead><tr><th>攻撃ランク</th><th>防御ランク</th><th>ダメージ</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+x.ra+'</td><td>'+x.rd+'</td><td>'+x.v.min+'～'+x.v.max+'</td></tr>').join("")+'</tbody></table></details><p class="notice">暫定値です。個体値範囲の端点を使った比較で、乱数幅・全特性・全道具・一部の急所処理や技固有効果は未対応です。ゲーム内の確定ダメージとは限りません。</p>';
+ const ar=damageRankList(a).filter(n=>document.getElementById("attacker-rank").value==="all"||String(n)===document.getElementById("attacker-rank").value),dr=damageRankList(d).filter(n=>document.getElementById("defender-rank").value==="all"||String(n)===document.getElementById("defender-rank").value),rows=[];
+ ar.forEach(ra=>dr.forEach(rd=>rows.push({ra,rd,v:damageRange(a,d,m,ra,rd)})));if(!rows.length){out.textContent="選択したランクの組み合わせがありません。";return}
+ const lo=Math.min(...rows.map(x=>x.v.min)),hi=Math.max(...rows.map(x=>x.v.max)),hpMin=Math.min(...rows.map(x=>x.v.hpMin)),hpMax=Math.max(...rows.map(x=>x.v.hpMax)),pct=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
+ const curMin=Math.max(1,Math.floor(hpMin*pct/100)),curMax=Math.max(1,Math.floor(hpMax*pct/100)),pctMin=lo/hpMax*100,pctMax=hi/hpMin*100,remMin=Math.max(0,curMin-hi),remMax=Math.max(0,curMax-lo),ko=getKoLabel(lo,hi,curMin,curMax),v=rows[0].v;
+ out.innerHTML='<p><strong>'+esc(a.species.ja)+'「'+esc(m.ja||m.id)+'」→ '+esc(d.species.ja)+'</strong></p><div class="damage-summary"><div class="damage-metric">ダメージ<strong>'+lo+'～'+hi+'</strong></div><div class="damage-metric">防御側の最大HP<strong>'+hpMin+'～'+hpMax+'</strong></div><div class="damage-metric">現在HP（'+pct+'%）<strong>'+curMin+'～'+curMax+'</strong></div><div class="damage-metric">ダメージ割合<strong class="damage-percent">'+formatDamagePercent(pctMin)+'～'+formatDamagePercent(pctMax)+'（'+ko+'）</strong></div><div class="damage-metric">被弾後の残りHP<strong>'+remMin+'～'+remMax+'</strong><span class="stat">最大HP比 '+formatDamagePercent(remMin/hpMax*100)+'～'+formatDamagePercent(remMax/hpMin*100)+'</span><div class="hp-bar"><span style="width:'+Math.max(0,Math.min(100,remMax/hpMin*100))+'%"></span></div></div></div><p>タイプ相性：'+v.effectiveness+'倍 ／ タイプ一致：'+(v.stab?"あり":"なし")+' ／ '+(v.cls==="physical"?"物理":"特殊")+'</p><p class="stat">攻撃ランク：'+ar.join("・")+' ／ 防御ランク：'+dr.join("・")+' ／ '+rows.length+'組み合わせ</p><details><summary>ランク別比較</summary><table><thead><tr><th>攻撃ランク</th><th>防御ランク</th><th>ダメージ</th><th>割合</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+x.ra+'</td><td>'+x.rd+'</td><td>'+x.v.min+'～'+x.v.max+'</td><td>'+formatDamagePercent(x.v.min/hpMax*100)+'～'+formatDamagePercent(x.v.max/hpMin*100)+'</td></tr>').join("")+'</tbody></table></details><p class="notice">※ 乱数16段階を含む暫定計算です。特性・道具・一部の技固有効果、状態異常による防御側の特性補正などは未対応です。確定数は表示中のダメージ範囲から算出した目安です。</p>';
  }catch(e){out.textContent="計算エラー："+e.message}
 }
-function bindDamageInputs(){["attacker-stage","defender-stage","attacker-status","battle-weather","battle-critical","battle-reflect","battle-light-screen"].forEach(id=>document.getElementById(id).addEventListener("change",renderDamageResults))}
-
+function bindDamageInputs(){["attacker-attack-stage","attacker-spattack-stage","attacker-status","attacker-hp-percent","defender-defense-stage","defender-spdefense-stage","defender-status","defender-hp-percent","battle-weather","battle-critical","battle-reflect","battle-light-screen"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("change",renderDamageResults)})}
+function populateStageSelectors(){["attacker-attack-stage","attacker-spattack-stage","defender-defense-stage","defender-spdefense-stage"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=[0,-1,-2,-3,-4,-5,-6,1,2,3,4,5,6].map(n=>'<option value="'+n+'">'+(n>0?"+"+n:n===0?"±0":n)+'</option>').join("")})}
 function initializeBattleSelectors(){
  ["attacker","defender"].forEach(side=>{
   document.getElementById(side+"-species").addEventListener("input",()=>{fillBattleSets(side);if(side==="attacker")fillBattleMoveOptions();renderDamageResults()});
@@ -505,6 +469,7 @@ function initializeBattleSelectors(){
  });
  document.getElementById("battle-move").addEventListener("change",()=>{showBattleMoveInfo();renderDamageResults()});
  fillBattleMoveOptions();
+ populateStageSelectors();
  bindDamageInputs();
  renderDamageResults();
  document.querySelectorAll("[data-battle-level]").forEach(button=>button.addEventListener("click",()=>{
