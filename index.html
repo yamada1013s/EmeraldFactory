@@ -316,7 +316,7 @@ function render(){
    '<section class="detail-box"><h4>努力値配分</h4>'+effortValueTable(x.evSpread)+'<p class="stat">合計 '+esc(x.evSpread?.totalAssigned??"不明")+' / 510</p></section>'+
    '<section class="detail-box" style="grid-column:1/-1"><h4>技の詳細</h4>'+moveTable(x.moves)+'</section>'+
    '</div></details>';
-  return '<article class="card"><div class="set-card-heading"><img class="set-sprite" data-sprite-species="'+esc(x.species?.id||"")+'" alt="'+esc(x.species?.ja||"ポケモン")+'のエメラルドドット絵" loading="lazy"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3></div><p>'+moveTags+'</p><div>タイプ：'+esc(types)+'</div><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+' ／ 性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">出現：'+esc((x.levelModes||[]).join("・"))+' ／ ランク：'+esc((x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===lv&&v.rank===rank)).join("・"))+'</div>'+detail+'<hr>'+modes+'</article>';
+  return '<article class="card"><div class="set-card-heading"><img class="set-sprite" data-sprite-species="'+esc(x.species?.id||"")+'" alt="'+esc(x.species?.ja||"ポケモン")+'のエメラルドドット絵"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3></div><p>'+moveTags+'</p><div>タイプ：'+esc(types)+'</div><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+' ／ 性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">出現：'+esc((x.levelModes||[]).join("・"))+' ／ ランク：'+esc((x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===lv&&v.rank===rank)).join("・"))+'</div>'+detail+'<hr>'+modes+'</article>';
  }).join("");
  el.querySelectorAll("img[data-sprite-species]").forEach(img=>loadEmeraldSprite(img,img.dataset.spriteSpecies,"front"));
  if(rows.length>300)el.insertAdjacentHTML("beforeend",'<p class="stat">表示は先頭300件まで（該当'+rows.length+'件）。検索条件を追加してください。</p>');
@@ -420,7 +420,11 @@ async function getEmeraldSprites(slug){
  if(!promise){
   promise=fetch("https://pokeapi.co/api/v2/pokemon/"+encodeURIComponent(slug)).then(r=>{if(!r.ok)throw Error("sprite data unavailable");return r.json()}).then(p=>{
    const emerald=p.sprites?.versions?.["generation-iii"]?.emerald||{};
-   return {front:emerald.front_default||null,back:emerald.back_default||null};
+   const base="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/emerald/";
+   return {
+    front:emerald.front_default||base+p.id+".png",
+    back:emerald.back_default||base+"back/"+p.id+".png"
+   };
   });
   pokemonImageCache.set(slug,promise);
  }
@@ -448,7 +452,7 @@ async function showBattlePokemonImage(side,rental){
   const sprites=await getEmeraldSprites(slug);
   const current=dataset.find(x=>String(x.sourceIndex)===String(document.getElementById(side+"-set").value));
   if(!current||current.species.id!==slug||String(current.sourceIndex)!==selected)return;
-  const src=side==="defender"?(sprites.back||sprites.front):sprites.front;
+  const src=sprites.front;
   if(!src)throw Error("sprite missing");
   img.onload=()=>{img.hidden=false;placeholder.hidden=true};
   img.onerror=()=>{img.hidden=true;placeholder.hidden=false;placeholder.textContent="画像なし"};
