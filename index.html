@@ -95,6 +95,8 @@ body.damage-mode #damage-results td,body.damage-mode #damage-results th{padding:
 }
 
 
+.party-slots{display:flex;gap:5px;margin:5px 0 8px}.party-slots button{flex:1;padding:5px 7px;font-size:.78rem}.party-manager{margin:5px 0 8px;padding:7px}.party-manager>strong{font-size:.8rem}.party-manager-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:5px 0}.party-manager-controls select{min-width:160px;flex:1}.party-manager-controls button{font-size:.78rem;padding:5px 8px}.party-manager small{font-size:.68rem}@media(max-width:700px){.party-manager-controls select{min-width:100%}.party-manager-controls button{flex:1}}
+body.damage-mode .party-slots{margin:3px 0 5px}body.damage-mode .party-slots button{padding:3px 5px;font-size:.72rem}body.damage-mode .party-manager{padding:5px;margin:3px 0 5px}body.damage-mode .party-manager-controls{margin:3px 0;gap:4px}body.damage-mode .party-manager-controls button{padding:4px 6px;font-size:.7rem}body.damage-mode .party-manager-controls select{padding:3px 5px;font-size:.72rem}
 /* 条件パーツの配置 */
 .battle-top-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin:5px 0 8px}
 .battle-top-controls .swap-controls{flex:0 0 auto}
@@ -154,13 +156,14 @@ body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
 <h2>ダメージ計算</h2><p class="notice">攻撃側・防御側それぞれのレンタルセットと条件を指定します。対戦回数を入力すると、該当する周目の候補に絞り込みます。</p>
 <div class="tabs" id="battle-level-tabs" style="margin:12px 0"><button class="active" data-battle-level="Lv.50">Lv.50</button><button data-battle-level="オープンレベル">オープンレベル</button></div>
 <div class="battle-top-controls"><div class="swap-controls"><button type="button" id="swap-battle-sides">⇄ 攻守を入れ替え</button></div><section class="detail-box weather-box"><strong>天候</strong><select id="battle-weather"><option value="none">なし</option><option value="sun">ひざしがつよい</option><option value="rain">あめ</option><option value="sand">すなあらし</option><option value="hail">あられ</option></select></section><section class="detail-box battle-count-box"><strong>対戦回数</strong><select id="battle-round"><option value="">周目 未指定</option><option value="1">1周目</option><option value="2">2周目</option><option value="3">3周目</option><option value="4">4周目</option><option value="5">5周目</option><option value="6">6周目</option><option value="7">7周目</option><option value="8">8周目以降</option></select><select id="battle-match"><option value="">回戦 未指定</option><option value="1">1回戦</option><option value="2">2回戦</option><option value="3">3回戦</option><option value="4">4回戦</option><option value="5">5回戦</option><option value="6">6回戦</option><option value="7">7回戦</option></select></section></div>
+<div class="party-manager detail-box"><strong>パーティ登録</strong><div class="party-manager-controls"><select id="saved-party-list"><option value="">保存済みパーティ</option></select><button type="button" id="save-party">現在のパーティを登録</button><button type="button" id="load-party">呼び出す</button><button type="button" id="delete-party">削除</button></div><small>登録したパーティは、このブラウザに保存されます。</small></div>
 <div class="detail-grid battle-sides">
-<section class="detail-box battle-side"><h3>⚔ 攻撃側</h3><div class="battle-pokemon"><div class="battle-image-wrap"><img id="attacker-image" alt="攻撃側ポケモン" hidden><span id="attacker-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<br><input id="attacker-species" list="attacker-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="attacker-species-list"></datalist></label></div></div>
+<section class="detail-box battle-side"><h3>⚔ 攻撃側</h3><div class="party-slots" id="attacker-party-slots"><button type="button" class="active" data-party-side="attacker" data-party-slot="0">1体目</button><button type="button" data-party-side="attacker" data-party-slot="1">2体目</button><button type="button" data-party-side="attacker" data-party-slot="2">3体目</button></div><div class="battle-pokemon"><div class="battle-image-wrap"><img id="attacker-image" alt="攻撃側ポケモン" hidden><span id="attacker-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<br><input id="attacker-species" list="attacker-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="attacker-species-list"></datalist></label></div></div>
 <label>レンタルセット<select id="attacker-set" style="width:100%"></select></label><div id="attacker-info" class="notice">ポケモンを選択してください。</div><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
 <label>こうげき<select id="attacker-attack-stage"></select></label><label>ぼうぎょ<select id="attacker-defense-stage"></select></label>
 <label>とくこう<select id="attacker-spattack-stage"></select></label><label>とくぼう<select id="attacker-spdefense-stage"></select></label>
 <label>すばやさ<select id="attacker-speed-stage"></select></label><label>状態異常<select id="attacker-status"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label></div></div><section class="detail-box move-box"><h3>使用する技</h3><label>技<select id="battle-move"><option value="">先に攻撃側のレンタルセットを選択してください</option></select></label><div id="battle-move-info" class="notice">攻撃側セットに含まれる技から選択します。</div><label class="critical-option"><input type="checkbox" id="battle-critical"> 急所に当たった場合</label></section></section>
-<section class="detail-box battle-side"><h3>🛡 防御側</h3><div class="battle-pokemon"><div class="battle-image-wrap"><img id="defender-image" alt="防御側ポケモン" hidden><span id="defender-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<br><input id="defender-species" list="defender-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="defender-species-list"></datalist></label></div></div>
+<section class="detail-box battle-side"><h3>🛡 防御側</h3><div class="party-slots" id="defender-party-slots"><button type="button" class="active" data-party-side="defender" data-party-slot="0">1体目</button><button type="button" data-party-side="defender" data-party-slot="1">2体目</button><button type="button" data-party-side="defender" data-party-slot="2">3体目</button></div><div class="battle-pokemon"><div class="battle-image-wrap"><img id="defender-image" alt="防御側ポケモン" hidden><span id="defender-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<br><input id="defender-species" list="defender-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="defender-species-list"></datalist></label></div></div>
 <label>レンタルセット<select id="defender-set" style="width:100%"></select></label><div id="defender-info" class="notice">ポケモンを選択してください。</div><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
 <label>こうげき<select id="defender-attack-stage"></select></label><label>ぼうぎょ<select id="defender-defense-stage"></select></label>
 <label>とくこう<select id="defender-spattack-stage"></select></label><label>とくぼう<select id="defender-spdefense-stage"></select></label>
@@ -587,15 +590,81 @@ function renderDamageResults(){
 function bindDamageInputs(){["attacker-attack-stage","attacker-spattack-stage","attacker-defense-stage","attacker-spdefense-stage","attacker-speed-stage","attacker-status","defender-attack-stage","defender-spattack-stage","defender-defense-stage","defender-spdefense-stage","defender-speed-stage","defender-status","defender-hp-percent","battle-weather","battle-critical","battle-reflect","battle-light-screen"].forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener("change",renderDamageResults);if(id.endsWith("-hp-percent"))el.addEventListener("input",renderDamageResults)}})}
 function populateStageSelectors(){["attacker-attack-stage","attacker-spattack-stage","attacker-defense-stage","attacker-spdefense-stage","attacker-speed-stage","defender-attack-stage","defender-spattack-stage","defender-defense-stage","defender-spdefense-stage","defender-speed-stage"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=[0,-1,-2,-3,-4,-5,-6,1,2,3,4,5,6].map(n=>'<option value="'+n+'">'+(n>0?"+"+n:n===0?"±0":n)+'</option>').join("")})}
 function swapBattleSides(){
- const fields=["species","set","attack-stage","defense-stage","spattack-stage","spdefense-stage","speed-stage","status"];
- const wantedAttackerSet=document.getElementById("defender-set").value,wantedDefenderSet=document.getElementById("attacker-set").value;
- fields.forEach(field=>{const a=document.getElementById("attacker-"+field),d=document.getElementById("defender-"+field);if(!a||!d)return;const v=a.value;a.value=d.value;d.value=v});
- ["attacker","defender"].forEach(side=>fillBattleSets(side));
- const as=document.getElementById("attacker-set"),ds=document.getElementById("defender-set");
- if([...as.options].some(o=>o.value===wantedAttackerSet))as.value=wantedAttackerSet;
- if([...ds.options].some(o=>o.value===wantedDefenderSet))ds.value=wantedDefenderSet;
- ["attacker","defender"].forEach(side=>showBattleInfo(side));
- fillBattleMoveOptions();renderDamageResults();
+ saveActivePartySlots();
+ const teams=battleTeams.attacker;battleTeams.attacker=battleTeams.defender;battleTeams.defender=teams;
+ const active=activePartySlot.attacker;activePartySlot.attacker=activePartySlot.defender;activePartySlot.defender=active;
+ updatePartySlotButtons();
+ applyPartySlot("attacker");applyPartySlot("defender");
+ saveWorkingPartyState();renderDamageResults();
+}
+let battleTeams={attacker:[null,null,null],defender:[null,null,null]};
+let activePartySlot={attacker:0,defender:0};
+const WORKING_PARTY_KEY="emeraldFactoryWorkingPartyV1";
+const SAVED_PARTIES_KEY="emeraldFactorySavedPartiesV1";
+function defaultPartySlot(){return {species:"",set:"",attackStage:"0",defenseStage:"0",spattackStage:"0",spdefenseStage:"0",speedStage:"0",status:"none",hpPercent:"100",move:"0"}}
+function ensurePartySlots(){["attacker","defender"].forEach(side=>{battleTeams[side]=Array.from({length:3},(_,i)=>battleTeams[side]?.[i]||defaultPartySlot())})}
+function capturePartySlot(side){
+ const slot={species:document.getElementById(side+"-species").value,set:document.getElementById(side+"-set").value,attackStage:document.getElementById(side+"-attack-stage").value,defenseStage:document.getElementById(side+"-defense-stage").value,spattackStage:document.getElementById(side+"-spattack-stage").value,spdefenseStage:document.getElementById(side+"-spdefense-stage").value,speedStage:document.getElementById(side+"-speed-stage").value,status:document.getElementById(side+"-status").value};
+ if(side==="defender")slot.hpPercent=document.getElementById("defender-hp-percent").value;
+ if(side==="attacker")slot.move=document.getElementById("battle-move").value;
+ battleTeams[side][activePartySlot[side]]=slot;
+}
+function saveActivePartySlots(){capturePartySlot("attacker");capturePartySlot("defender")}
+function saveWorkingPartyState(){try{localStorage.setItem(WORKING_PARTY_KEY,JSON.stringify({battleTeams,activePartySlot}))}catch(e){console.warn("パーティの自動保存に失敗しました",e)}}
+function updatePartySlotButtons(){document.querySelectorAll("[data-party-side][data-party-slot]").forEach(b=>b.classList.toggle("active",Number(b.dataset.partySlot)===activePartySlot[b.dataset.partySide]))}
+function applyPartySlot(side){
+ const slot=battleTeams[side][activePartySlot[side]]||defaultPartySlot();
+ const species=document.getElementById(side+"-species");species.value=slot.species||"";
+ fillBattleSets(side);
+ const set=document.getElementById(side+"-set");
+ if(slot.set&&[...set.options].some(o=>o.value===slot.set))set.value=slot.set;
+ ["attack-stage","defense-stage","spattack-stage","spdefense-stage","speed-stage","status"].forEach(field=>{const el=document.getElementById(side+"-"+field);if(el)el.value=slot[field.replace("-","")]??slot[field.replace("-","")]??"0"});
+ if(side==="defender")document.getElementById("defender-hp-percent").value=slot.hpPercent||"100";
+ showBattleInfo(side);
+ if(side==="attacker"){fillBattleMoveOptions();const move=document.getElementById("battle-move");if([...move.options].some(o=>o.value===String(slot.move)))move.value=String(slot.move);showBattleMoveInfo()}
+ renderDamageResults();
+}
+function selectPartySlot(side,index){
+ saveActivePartySlots();activePartySlot[side]=index;applyPartySlot(side);updatePartySlotButtons();saveWorkingPartyState();
+}
+function refreshSavedPartyList(selectedName=""){
+ const select=document.getElementById("saved-party-list");let saved={};try{saved=JSON.parse(localStorage.getItem(SAVED_PARTIES_KEY)||"{}")}catch(e){}
+ select.innerHTML='<option value="">保存済みパーティ</option>'+Object.keys(saved).sort((a,b)=>a.localeCompare(b,"ja")).map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join("");
+ if(selectedName&&saved[selectedName])select.value=selectedName;
+}
+function initializePartySystem(){
+ ensurePartySlots();
+ try{const saved=JSON.parse(localStorage.getItem(WORKING_PARTY_KEY)||"null");if(saved?.battleTeams){battleTeams=saved.battleTeams;activePartySlot=saved.activePartySlot||activePartySlot;ensurePartySlots()}}catch(e){}
+ refreshSavedPartyList();
+ ["attacker","defender"].forEach(side=>document.querySelectorAll('[data-party-side="'+side+'"][data-party-slot]').forEach(button=>button.addEventListener("click",()=>selectPartySlot(side,Number(button.dataset.partySlot)))));
+ document.getElementById("save-party").addEventListener("click",()=>{
+  saveActivePartySlots();const name=prompt("パーティ名を入力してください");if(!name||!name.trim())return;
+  let saved={};try{saved=JSON.parse(localStorage.getItem(SAVED_PARTIES_KEY)||"{}")}catch(e){}
+  saved[name.trim()]={battleTeams:JSON.parse(JSON.stringify(battleTeams)),activePartySlot:{...activePartySlot},levelMode:battleLevelMode,round:document.getElementById("battle-round").value,match:document.getElementById("battle-match").value,weather:document.getElementById("battle-weather").value};
+  localStorage.setItem(SAVED_PARTIES_KEY,JSON.stringify(saved));refreshSavedPartyList(name.trim());saveWorkingPartyState();alert("「"+name.trim()+"」を登録しました。");
+ });
+ document.getElementById("load-party").addEventListener("click",()=>{
+  const name=document.getElementById("saved-party-list").value;if(!name)return alert("呼び出すパーティを選択してください。");
+  let saved={};try{saved=JSON.parse(localStorage.getItem(SAVED_PARTIES_KEY)||"{}")}catch(e){}
+  const entry=saved[name];if(!entry)return alert("保存データが見つかりません。");
+  battleTeams=JSON.parse(JSON.stringify(entry.battleTeams));activePartySlot=entry.activePartySlot||{attacker:0,defender:0};ensurePartySlots();
+  if(entry.levelMode){battleLevelMode=entry.levelMode;document.querySelectorAll("[data-battle-level]").forEach(b=>b.classList.toggle("active",b.dataset.battleLevel===battleLevelMode))}
+  document.getElementById("battle-round").value=entry.round||"";document.getElementById("battle-match").value=entry.match||"";document.getElementById("battle-weather").value=entry.weather||"none";
+  ["attacker","defender"].forEach(side=>{fillBattleSpecies(side);applyPartySlot(side)});updatePartySlotButtons();saveWorkingPartyState();renderDamageResults();
+ });
+ document.getElementById("delete-party").addEventListener("click",()=>{
+  const name=document.getElementById("saved-party-list").value;if(!name)return alert("削除するパーティを選択してください。");
+  if(!confirm("「"+name+"」を削除しますか？"))return;
+  let saved={};try{saved=JSON.parse(localStorage.getItem(SAVED_PARTIES_KEY)||"{}")}catch(e){}
+  delete saved[name];localStorage.setItem(SAVED_PARTIES_KEY,JSON.stringify(saved));refreshSavedPartyList();alert("削除しました。");
+ });
+ ["attacker","defender"].forEach(side=>{
+  const ids=[side+"-species",side+"-set",side+"-attack-stage",side+"-defense-stage",side+"-spattack-stage",side+"-spdefense-stage",side+"-speed-stage",side+"-status"];
+  if(side==="defender")ids.push("defender-hp-percent");
+  ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("change",()=>{capturePartySlot(side);saveWorkingPartyState()});el.addEventListener("input",()=>{capturePartySlot(side);saveWorkingPartyState()})});
+ });
+ document.getElementById("battle-move").addEventListener("change",()=>{capturePartySlot("attacker");saveWorkingPartyState()});
+ updatePartySlotButtons();
 }
 function initializeBattleSelectors(){
  ["attacker","defender"].forEach(side=>{
@@ -639,7 +708,10 @@ async function loadBundledData(){
   if(!Array.isArray(parsed))throw new Error("JSONの形式が違います");
   dataset=parsed;loaded=true;message.textContent="同梱データを読み込みました。";
   render();
+  initializePartySystem();
   initializeBattleSelectors();
+  applyPartySlot("attacker");applyPartySlot("defender");
+  updatePartySlotButtons();
  }catch(err){
   loaded=false;message.textContent="自動読み込みに失敗しました："+err.message+"。ローカルサーバー経由で開いているか確認してください。";
   document.getElementById("results").textContent="データを読み込めませんでした。";
