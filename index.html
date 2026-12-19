@@ -162,7 +162,7 @@ body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
 <label>レンタルセット<select id="attacker-set" style="width:100%"></select></label><label>特性<select id="attacker-ability" style="width:100%"><option value="">特性補正なし／未指定</option></select></label><div id="attacker-info" class="notice">ポケモンを選択してください。</div><label><input type="checkbox" id="attacker-flash-fire-boost"> もらいび発動中（炎技の威力1.5倍）</label><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
 <label>こうげき<select id="attacker-attack-stage"></select></label><label>ぼうぎょ<select id="attacker-defense-stage"></select></label>
 <label>とくこう<select id="attacker-spattack-stage"></select></label><label>とくぼう<select id="attacker-spdefense-stage"></select></label>
-<label>すばやさ<select id="attacker-speed-stage"></select></label><label>状態異常<select id="attacker-status"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="toxic">もうどく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label><label>残りHP（%）<input id="attacker-hp-percent" type="number" min="1" max="100" value="100"></label><label>なつき度（おんがえし／やつあたり）<input id="attacker-happiness" type="number" min="0" max="255" value="255"></label><label>連続成功回数（連続ぎり／ころがる／アイスボール）<input id="attacker-move-chain-count" type="number" min="1" max="5" value="1"></label></div></div><section class="detail-box move-box"><h3>使用する技</h3><label>技<select id="battle-move"><option value="">先に攻撃側のレンタルセットを選択してください</option></select></label><div id="battle-move-info" class="notice">攻撃側セットに含まれる技から選択します。</div><label class="critical-option"><input type="checkbox" id="battle-critical"> 急所に当たった場合</label></section></section>
+<label>すばやさ<select id="attacker-speed-stage"></select></label><label>状態異常<select id="attacker-status"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="toxic">もうどく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label><label>残りHP（%）<input id="attacker-hp-percent" type="number" min="1" max="100" value="100"></label><label>なつき度（おんがえし／やつあたり）<input id="attacker-happiness" type="number" min="0" max="255" value="255"></label><label>連続成功回数（連続ぎり／ころがる／アイスボール／トリプルキック）<input id="attacker-move-chain-count" type="number" min="1" max="5" value="1"></label><label>受けたダメージ（カウンター等）<input id="attacker-received-damage" type="number" min="0" value="0"></label><label>HP個体値（めざめるパワー）<input id="attacker-iv-hp" type="number" min="0" max="31" value="31"></label><label>攻撃個体値<input id="attacker-iv-attack" type="number" min="0" max="31" value="31"></label><label>防御個体値<input id="attacker-iv-defense" type="number" min="0" max="31" value="31"></label><label>素早さ個体値<input id="attacker-iv-speed" type="number" min="0" max="31" value="31"></label><label>特攻個体値<input id="attacker-iv-spattack" type="number" min="0" max="31" value="31"></label><label>特防個体値<input id="attacker-iv-spdefense" type="number" min="0" max="31" value="31"></label></div></div><section class="detail-box move-box"><h3>使用する技</h3><label>技<select id="battle-move"><option value="">先に攻撃側のレンタルセットを選択してください</option></select></label><div id="battle-move-info" class="notice">攻撃側セットに含まれる技から選択します。</div><label class="critical-option"><input type="checkbox" id="battle-critical"> 急所に当たった場合</label></section></section>
 <section class="detail-box battle-side"><h3>🛡 防御側</h3><div class="party-slots" id="defender-party-slots"><button type="button" class="active" data-party-side="defender" data-party-slot="0">1体目</button><button type="button" data-party-side="defender" data-party-slot="1">2体目</button><button type="button" data-party-side="defender" data-party-slot="2">3体目</button></div><button type="button" class="party-reset-button" id="reset-defender-party">敵のパーティをリセット</button><div class="battle-pokemon"><div class="battle-image-wrap"><img id="defender-image" alt="防御側ポケモン" hidden><span id="defender-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<br><input id="defender-species" list="defender-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="defender-species-list"></datalist></label></div></div>
 <label>レンタルセット<select id="defender-set" style="width:100%"></select></label><label>特性<select id="defender-ability" style="width:100%"><option value="">特性補正なし／未指定</option></select></label><div id="defender-info" class="notice">ポケモンを選択してください。</div><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
 <label>こうげき<select id="defender-attack-stage"></select></label><label>ぼうぎょ<select id="defender-defense-stage"></select></label>
@@ -562,17 +562,32 @@ async function showBattlePokemonImage(side,rental){
 }
 function selectedBattleRank(){const value=document.getElementById("battle-round")?.value;return value?Math.min(Number(value),8):null}
 function damageRankList(r){const rank=selectedBattleRank();return (r.ranks||[]).filter(n=>(!rank||n===rank)&&(r.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&v.rank===n))}
-function movePowerCandidates(m){
- if(m.id==="magnitude")return [10,30,50,70,90,110,150];
- if(m.id==="present")return [40,80,120];
- return [null];
+function movePowerSequences(m){
+ if(m.id==="magnitude")return [[10],[30],[50],[70],[90],[110],[150]];
+ if(m.id==="present")return [[40],[80],[120]];
+ if(m.id==="triple-kick"){const n=Math.max(1,Math.min(3,Number(document.getElementById("attacker-move-chain-count").value)||1));return [[10,20,30].slice(0,n)];}
+ return [[null]];
+}
+function hiddenPowerData(){
+ const ids=["hp","attack","defense","speed","spAttack","spDefense"];
+ const ivs=ids.map(k=>Math.max(0,Math.min(31,Number(document.getElementById("attacker-iv-"+({hp:"hp",attack:"attack",defense:"defense",speed:"speed",spAttack:"spattack",spDefense:"spdefense"})[k]).value)||0)));
+ const bits=ivs.map(v=>v&1),powerBits=ivs.map(v=>(v>>1)&1);
+ const typeValue=bits.reduce((n,b,i)=>n+b*(1<<i),0),powerValue=powerBits.reduce((n,b,i)=>n+b*(1<<i),0);
+ const types=["TYPE_FIGHTING","TYPE_FLYING","TYPE_POISON","TYPE_GROUND","TYPE_ROCK","TYPE_BUG","TYPE_GHOST","TYPE_STEEL","TYPE_FIRE","TYPE_WATER","TYPE_GRASS","TYPE_ELECTRIC","TYPE_PSYCHIC","TYPE_ICE","TYPE_DRAGON","TYPE_DARK"];
+ return {type:types[Math.floor(typeValue*15/63)],power:Math.floor(powerValue*40/63)+30};
+}
+function getMoveType(m){
+ if(m.id==="hidden-power")return hiddenPowerData().type;
+ const weather=document.getElementById("battle-weather").value;
+ if(m.id==="weather-ball"&&weather!=="none")return ({sun:"TYPE_FIRE",rain:"TYPE_WATER",sand:"TYPE_ROCK",hail:"TYPE_ICE"})[weather]||m.moveData.type;
+ return m.moveData.type;
 }
 function getMoveType(m){
  const weather=document.getElementById("battle-weather").value;
  if(m.id==="weather-ball"&&weather!=="none")return ({sun:"TYPE_FIRE",rain:"TYPE_WATER",sand:"TYPE_ROCK",hail:"TYPE_ICE"})[weather]||m.moveData.type;
  return m.moveData.type;
 }
-function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powerOverride=null,typeOverride=null){
+function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powerOverride=null,typeOverride=null,maxHpForDefender=null){
  const type=typeOverride||getMoveType(m),cls=getDamageClass(type),critical=document.getElementById("battle-critical").checked;
  const attackAbility=document.getElementById("attacker-ability").value;
  const defenseAbility=document.getElementById("defender-ability").value;
@@ -613,9 +628,22 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  const stab=(a.speciesData?.types||[]).includes(type);
  if((defenseAbility==="levitate"&&type==="TYPE_GROUND")||(defenseAbility==="volt_absorb"&&type==="TYPE_ELECTRIC")||(defenseAbility==="water_absorb"&&type==="TYPE_WATER")||(defenseAbility==="flash_fire"&&type==="TYPE_FIRE"))return {damage:0,effectiveness:0,stab,cls};
  if(defenseAbility==="wonder_guard"&&effectiveness<=1)return {damage:0,effectiveness,stab,cls};
- // 基本式の割り算・切り捨て
+ // 固定ダメージ技・一撃必殺技。タイプ無効だけは通常どおり適用
+ const defenderTypes=d.speciesData?.types||[];
+ if(TYPE_CHART[type].immune.some(t=>defenderTypes.includes(t)))return {damage:0,effectiveness:0,stab,cls};
  const level=battleLevelMode==="Lv.50"?50:100;
- let power=powerOverride??m.moveData.power;
+ const defenderPercent=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
+ const defenderCurrentHp=maxHpForDefender===null?0:Math.max(1,Math.floor(maxHpForDefender*defenderPercent/100));
+ if(["seismic-toss","night-shade"].includes(m.id))return {damage:level,effectiveness,stab:false,cls};
+ if(m.id==="sonic-boom")return {damage:20,effectiveness,stab:false,cls};
+ if(m.id==="dragon-rage")return {damage:40,effectiveness,stab:false,cls};
+ if(m.id==="super-fang")return {damage:Math.max(1,Math.floor(defenderCurrentHp/2)),effectiveness,stab:false,cls};
+ if(m.id==="endeavor"){const userHp=maxHpForAbility===null?0:Math.max(1,Math.floor(maxHpForAbility*attackerHpPercent/100));return {damage:Math.max(0,defenderCurrentHp-userHp),effectiveness,stab:false,cls};}
+ if(["guillotine","horn-drill","fissure","sheer-cold"].includes(m.id))return {damage:defenderCurrentHp,effectiveness,stab:false,cls};
+ if(["counter","mirror-coat","bide"].includes(m.id)){const received=Math.max(0,Number(document.getElementById("attacker-received-damage").value)||0);return {damage:received*(m.id==="bide"?2:2),effectiveness,stab:false,cls};}
+ if(m.id==="psywave")return {damage:Math.max(1,Math.floor(level*randomPercent/100)),effectiveness,stab:false,cls};
+ // 基本式の割り算・切り捨て
+ let power=powerOverride??(m.id==="hidden-power"?hiddenPowerData().power:m.moveData.power);
  const attackerHpPercent=Math.max(1,Math.min(100,Number(document.getElementById("attacker-hp-percent").value)||100));
  const currentHp=maxHpForAbility===null?0:Math.max(1,Math.floor(maxHpForAbility*attackerHpPercent/100));
  const currentStatus=attackStatus!=="none";
@@ -673,13 +701,16 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
 }
 function damageRange(a,d,m,ra,rd){
  const as=calculateRentalStatsRange(a,battleLevelMode,ra),ds=calculateRentalStatsRange(d,battleLevelMode,rd),cls=getDamageClass(getMoveType(m)),ak=cls==="physical"?"attack":"spAttack",dk=cls==="physical"?"defense":"spDefense";
- const rolls=Array.from({length:16},(_,i)=>85+i),values=[];
- for(const power of movePowerCandidates(m))for(const roll of rolls){
-  const x=damageAtStats(a,d,m,as.minStats[ak],ds.maxStats[dk],roll,as.minStats.hp,power);
-  const y=damageAtStats(a,d,m,as.maxStats[ak],ds.minStats[dk],roll,as.maxStats.hp,power);
-  values.push(x.damage,y.damage);
+ const rolls=m.id==="psywave"?Array.from({length:101},(_,i)=>50+i):Array.from({length:16},(_,i)=>85+i),values=[];
+ for(const sequence of movePowerSequences(m))for(const roll of rolls){
+  let xDamage=0,yDamage=0;
+  for(const power of sequence){
+   xDamage+=damageAtStats(a,d,m,as.minStats[ak],ds.maxStats[dk],roll,as.minStats.hp,power,null,ds.maxStats.hp).damage;
+   yDamage+=damageAtStats(a,d,m,as.maxStats[ak],ds.minStats[dk],roll,as.maxStats.hp,power,null,ds.minStats.hp).damage;
+  }
+  values.push(xDamage,yDamage);
  }
- const meta=damageAtStats(a,d,m,as.maxStats[ak],ds.minStats[dk],100,as.maxStats.hp);
+ const meta=damageAtStats(a,d,m,as.maxStats[ak],ds.minStats[dk],100,as.maxStats.hp,null,null,ds.minStats.hp);
  return {min:Math.min(...values),max:Math.max(...values),hpMin:ds.minStats.hp,hpMax:ds.maxStats.hp,effectiveness:meta.effectiveness,stab:meta.stab,cls}
 }
 function formatDamagePercent(n){return (Math.round(n*10)/10).toFixed(1).replace(/\.0$/,"")+"%"}
@@ -688,7 +719,7 @@ function renderDamageResults(){
  const out=document.getElementById("damage-results");if(!out||!loaded)return;
  const a=dataset.find(x=>String(x.sourceIndex)===document.getElementById("attacker-set").value),d=dataset.find(x=>String(x.sourceIndex)===document.getElementById("defender-set").value),m=a?.moves?.[Number(document.getElementById("battle-move").value)];
  if(!a||!d||!m){out.textContent="攻撃側・防御側のセットと技を選択してください。";return}
- const md=m.moveData||{};const unsupported=["hidden-power","psywave","endeavor","super-fang","counter","mirror-coat","bide","triple-kick"];if(unsupported.includes(m.id)){out.textContent="この技は個体値・固定ダメージ・反射ダメージ・複数ヒットなど、通常のダメージ式とは異なる処理が必要なため、現在は未対応です。誤った数値を表示しないよう計算を停止しました。";return}if(!md.type||!md.power||md.power<=0||md.damageClass==="status"){out.textContent="変化技・威力が0または変動する技は現在未対応です。";return}
+ const md=m.moveData||{};const unsupported=["low-kick"];if(unsupported.includes(m.id)){out.textContent="この技は個体値・固定ダメージ・反射ダメージ・複数ヒットなど、通常のダメージ式とは異なる処理が必要なため、現在は未対応です。誤った数値を表示しないよう計算を停止しました。";return}if(!md.type||!md.power||md.power<=0||md.damageClass==="status"){out.textContent="変化技・威力が0または変動する技は現在未対応です。";return}
  try{
  const ar=damageRankList(a),dr=damageRankList(d),rows=[];
  ar.forEach(ra=>dr.forEach(rd=>rows.push({ra,rd,v:damageRange(a,d,m,ra,rd)})));if(!rows.length){out.textContent="指定した周目に該当する候補の組み合わせがありません。周目を未指定にするか、別の周目を選んでください。";return}
@@ -697,7 +728,7 @@ function renderDamageResults(){
  out.innerHTML='<p><strong>'+esc(a.species.ja)+'「'+esc(m.ja||m.id)+'」→ '+esc(d.species.ja)+'</strong></p><div class="damage-summary"><div class="damage-metric">ダメージ<strong>'+lo+'～'+hi+'</strong></div><div class="damage-metric">防御側の最大HP範囲<strong>'+hpMin+'～'+hpMax+'</strong></div><div class="damage-metric">現在HP（'+pct+'%）<strong>'+curMin+'～'+curMax+'</strong></div><div class="damage-metric">ダメージ割合<strong class="damage-percent">'+formatDamagePercent(pctMin)+'～'+formatDamagePercent(pctMax)+'（'+ko+'）</strong></div><div class="damage-metric">被弾後の残りHP<strong>'+remMin+'～'+remMax+'</strong><span class="stat">最大HP比 '+formatDamagePercent(remMin/hpMax*100)+'～'+formatDamagePercent(remMax/hpMin*100)+'</span><div class="hp-bar"><span style="width:'+Math.max(0,Math.min(100,remMax/hpMin*100))+'%"></span></div></div></div><p>タイプ相性：'+v.effectiveness+'倍 ／ タイプ一致：'+(v.stab?"あり":"なし")+' ／ '+(v.cls==="physical"?"物理":"特殊")+'</p><p class="stat">対戦回数：'+(document.getElementById("battle-round").value?(document.getElementById("battle-round").value==="8"?"8周目以降":document.getElementById("battle-round").value+"周目"):"未指定")+(document.getElementById("battle-match").value?"・"+document.getElementById("battle-match").value+"回戦":"")+(document.getElementById("battle-round").value?"（該当候補で計算）":"（全候補で比較）")+' ／ '+rows.length+'組み合わせ</p><details><summary>計算パターン別の比較</summary><table><thead><tr><th>パターン</th><th>ダメージ</th><th>割合</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.v.min+'～'+x.v.max+'</td><td>'+formatDamagePercent(x.v.min/hpMax*100)+'～'+formatDamagePercent(x.v.max/hpMin*100)+'</td></tr>').join("")+'</tbody></table></details><p class="notice">※ エメラルド本編の基本ダメージ処理順（能力補正→基本式→やけど・壁・天候→+2→急所→乱数（最低1）→タイプ一致・相性）に合わせた暫定計算です。未対応の道具・特性・技固有効果があります。確定数は表示中のダメージ範囲から算出した目安です。</p>';
  }catch(e){out.textContent="計算エラー："+e.message}
 }
-function bindDamageInputs(){["attacker-ability","defender-ability","attacker-attack-stage","attacker-spattack-stage","attacker-defense-stage","attacker-spdefense-stage","attacker-speed-stage","attacker-status","attacker-flash-fire-boost","attacker-happiness","attacker-move-chain-count","defender-attack-stage","defender-spattack-stage","defender-defense-stage","defender-spdefense-stage","defender-speed-stage","defender-status","defender-hp-percent","attacker-hp-percent","battle-weather","battle-critical","battle-reflect","battle-light-screen"].forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener("change",renderDamageResults);if(id.endsWith("-hp-percent"))el.addEventListener("input",renderDamageResults)}})}
+function bindDamageInputs(){["attacker-ability","defender-ability","attacker-attack-stage","attacker-spattack-stage","attacker-defense-stage","attacker-spdefense-stage","attacker-speed-stage","attacker-status","attacker-flash-fire-boost","attacker-happiness","attacker-move-chain-count","attacker-received-damage","attacker-iv-hp","attacker-iv-attack","attacker-iv-defense","attacker-iv-speed","attacker-iv-spattack","attacker-iv-spdefense","defender-attack-stage","defender-spattack-stage","defender-defense-stage","defender-spdefense-stage","defender-speed-stage","defender-status","defender-hp-percent","attacker-hp-percent","battle-weather","battle-critical","battle-reflect","battle-light-screen"].forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener("change",renderDamageResults);if(id.endsWith("-hp-percent"))el.addEventListener("input",renderDamageResults)}})}
 function populateStageSelectors(){["attacker-attack-stage","attacker-spattack-stage","attacker-defense-stage","attacker-spdefense-stage","attacker-speed-stage","defender-attack-stage","defender-spattack-stage","defender-defense-stage","defender-spdefense-stage","defender-speed-stage"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=[0,-1,-2,-3,-4,-5,-6,1,2,3,4,5,6].map(n=>'<option value="'+n+'">'+(n>0?"+"+n:n===0?"±0":n)+'</option>').join("")})}
 function swapBattleSides(){
  saveActivePartySlots();
@@ -716,12 +747,12 @@ let battleTeams={attacker:[null,null,null],defender:[null,null,null]};
 let activePartySlot={attacker:0,defender:0};
 const WORKING_PARTY_KEY="emeraldFactoryWorkingPartyV1";
 const SAVED_PARTIES_KEY="emeraldFactorySavedPartiesV1";
-function defaultPartySlot(){return {species:"",set:"",ability:"",attackStage:"0",defenseStage:"0",spattackStage:"0",spdefenseStage:"0",speedStage:"0",status:"none",hpPercent:"100",attackerHpPercent:"100",happiness:"255",moveChainCount:"1",flashFireBoost:false,move:"0"}}
+function defaultPartySlot(){return {species:"",set:"",ability:"",attackStage:"0",defenseStage:"0",spattackStage:"0",spdefenseStage:"0",speedStage:"0",status:"none",hpPercent:"100",attackerHpPercent:"100",happiness:"255",moveChainCount:"1",receivedDamage:"0",ivs:{hp:31,attack:31,defense:31,speed:31,spAttack:31,spDefense:31},flashFireBoost:false,move:"0"}}
 function ensurePartySlots(){["attacker","defender"].forEach(side=>{battleTeams[side]=Array.from({length:3},(_,i)=>battleTeams[side]?.[i]||defaultPartySlot())})}
 function capturePartySlot(side){
  const slot={species:document.getElementById(side+"-species").value,set:document.getElementById(side+"-set").value,ability:document.getElementById(side+"-ability").value,attackStage:document.getElementById(side+"-attack-stage").value,defenseStage:document.getElementById(side+"-defense-stage").value,spattackStage:document.getElementById(side+"-spattack-stage").value,spdefenseStage:document.getElementById(side+"-spdefense-stage").value,speedStage:document.getElementById(side+"-speed-stage").value,status:document.getElementById(side+"-status").value};
  if(side==="defender")slot.hpPercent=document.getElementById("defender-hp-percent").value;
-  if(side==="attacker"){slot.attackerHpPercent=document.getElementById("attacker-hp-percent").value;slot.happiness=document.getElementById("attacker-happiness").value;slot.moveChainCount=document.getElementById("attacker-move-chain-count").value;slot.flashFireBoost=document.getElementById("attacker-flash-fire-boost").checked;}
+  if(side==="attacker"){slot.attackerHpPercent=document.getElementById("attacker-hp-percent").value;slot.happiness=document.getElementById("attacker-happiness").value;slot.moveChainCount=document.getElementById("attacker-move-chain-count").value;slot.receivedDamage=document.getElementById("attacker-received-damage").value;slot.ivs={hp:document.getElementById("attacker-iv-hp").value,attack:document.getElementById("attacker-iv-attack").value,defense:document.getElementById("attacker-iv-defense").value,speed:document.getElementById("attacker-iv-speed").value,spAttack:document.getElementById("attacker-iv-spattack").value,spDefense:document.getElementById("attacker-iv-spdefense").value};slot.flashFireBoost=document.getElementById("attacker-flash-fire-boost").checked;}
  if(side==="attacker")slot.move=document.getElementById("battle-move").value;
  battleTeams[side][activePartySlot[side]]=slot;
 }
@@ -736,7 +767,7 @@ function applyPartySlot(side){
  if(slot.set&&[...set.options].some(o=>o.value===slot.set))set.value=slot.set;
  [["attack-stage","attackStage"],["defense-stage","defenseStage"],["spattack-stage","spattackStage"],["spdefense-stage","spdefenseStage"],["speed-stage","speedStage"],["status","status"]].forEach(([field,key])=>{const el=document.getElementById(side+"-"+field);if(el)el.value=slot[key]??(field==="status"?"none":"0")});
  if(side==="defender")document.getElementById("defender-hp-percent").value=slot.hpPercent||"100";
-  if(side==="attacker"){document.getElementById("attacker-hp-percent").value=slot.attackerHpPercent||"100";document.getElementById("attacker-happiness").value=slot.happiness??"255";document.getElementById("attacker-move-chain-count").value=slot.moveChainCount||"1";document.getElementById("attacker-flash-fire-boost").checked=!!slot.flashFireBoost;}
+  if(side==="attacker"){document.getElementById("attacker-hp-percent").value=slot.attackerHpPercent||"100";document.getElementById("attacker-happiness").value=slot.happiness??"255";document.getElementById("attacker-move-chain-count").value=slot.moveChainCount||"1";document.getElementById("attacker-received-damage").value=slot.receivedDamage||"0";const ivs=slot.ivs||{};[["hp","attacker-iv-hp"],["attack","attacker-iv-attack"],["defense","attacker-iv-defense"],["speed","attacker-iv-speed"],["spAttack","attacker-iv-spattack"],["spDefense","attacker-iv-spdefense"]].forEach(([k,id])=>document.getElementById(id).value=ivs[k]??"31");document.getElementById("attacker-flash-fire-boost").checked=!!slot.flashFireBoost;}
  showBattleInfo(side);
  if(slot.ability)document.getElementById(side+"-ability").value=slot.ability;
  if(side==="attacker"){fillBattleMoveOptions();const move=document.getElementById("battle-move");if([...move.options].some(o=>o.value===String(slot.move)))move.value=String(slot.move);showBattleMoveInfo()}
