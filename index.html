@@ -91,6 +91,29 @@ body.damage-mode #damage-results td,body.damage-mode #damage-results th{padding:
  body.damage-mode .damage-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+
+/* 条件パーツの配置 */
+.battle-top-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin:5px 0 8px}
+.battle-top-controls .swap-controls{flex:0 0 auto}
+.weather-box{display:flex;align-items:center;gap:8px;padding:5px 9px!important}
+.weather-box strong{font-size:.78rem;white-space:nowrap}
+.weather-box select{min-width:130px}
+.battle-side .move-box{display:block;margin-top:7px;padding:6px}
+.battle-side .move-box h3{font-size:.82rem;margin:0 0 4px}
+.battle-side .move-box label{display:flex;align-items:center;gap:6px;font-size:.74rem}
+.battle-side .move-box label select{flex:1;min-width:0}
+.battle-side #battle-move-info{font-size:.7rem;line-height:1.2;margin-top:3px}
+.critical-option{margin-top:5px!important}
+.defender-screens{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;padding-top:5px;border-top:1px solid #e2eae1}
+.defender-screens label{font-size:.74rem}
+body.damage-mode .battle-top-controls{margin:3px 0 5px}
+body.damage-mode .weather-box{padding:3px 7px!important}
+body.damage-mode .weather-box select{padding:3px 5px}
+body.damage-mode .battle-side .move-box{margin-top:4px;padding:5px}
+body.damage-mode .battle-side .move-box label{font-size:.7rem}
+body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
+@media(max-width:700px){.battle-top-controls{justify-content:space-between}.weather-box{flex:1;justify-content:center}.weather-box select{min-width:0;max-width:65%}}
+
 </style>
 <script src="js/stat-calculator.js"></script>
 <script src="js/damage-calculator.js"></script>
@@ -127,23 +150,20 @@ body.damage-mode #damage-results td,body.damage-mode #damage-results th{padding:
  <div id="damage" class="hidden">
 <h2>ダメージ計算</h2><p class="notice">攻撃側・防御側それぞれのレンタルセットと条件を指定します。実数値はレベル区分・ランクに連動します。</p>
 <div class="tabs" id="battle-level-tabs" style="margin:12px 0"><button class="active" data-battle-level="Lv.50">Lv.50</button><button data-battle-level="オープンレベル">オープンレベル</button></div>
+<div class="battle-top-controls"><div class="swap-controls"><button type="button" id="swap-battle-sides">⇄ 攻守を入れ替え</button></div><section class="detail-box weather-box"><strong>天候</strong><select id="battle-weather"><option value="none">なし</option><option value="sun">ひざしがつよい</option><option value="rain">あめ</option><option value="sand">すなあらし</option><option value="hail">あられ</option></select></section></div>
 <div class="detail-grid battle-sides">
 <section class="detail-box battle-side"><h3>⚔ 攻撃側</h3><div class="battle-pokemon"><div class="battle-image-wrap"><img id="attacker-image" alt="攻撃側ポケモン" hidden><span id="attacker-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<br><input id="attacker-species" list="attacker-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="attacker-species-list"></datalist></label><label>ランク<select id="attacker-rank" style="width:100%"><option value="all">指定しない</option><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select></label></div></div>
 <label>レンタルセット<select id="attacker-set" style="width:100%"></select></label><div id="attacker-info" class="notice">ポケモンを選択してください。</div><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
 <label>こうげき<select id="attacker-attack-stage"></select></label><label>ぼうぎょ<select id="attacker-defense-stage"></select></label>
 <label>とくこう<select id="attacker-spattack-stage"></select></label><label>とくぼう<select id="attacker-spdefense-stage"></select></label>
-<label>すばやさ<select id="attacker-speed-stage"></select></label><label>状態異常<select id="attacker-status"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label></div></div></section>
-<div class="swap-controls"><button type="button" id="swap-battle-sides">⇄ 攻守を入れ替え</button></div>
+<label>すばやさ<select id="attacker-speed-stage"></select></label><label>状態異常<select id="attacker-status"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label></div></div><section class="detail-box move-box"><h3>使用する技</h3><label>技<select id="battle-move"><option value="">先に攻撃側のレンタルセットを選択してください</option></select></label><div id="battle-move-info" class="notice">攻撃側セットに含まれる技から選択します。</div><label class="critical-option"><input type="checkbox" id="battle-critical"> 急所に当たった場合</label></section></section>
 <section class="detail-box battle-side"><h3>🛡 防御側</h3><div class="battle-pokemon"><div class="battle-image-wrap"><img id="defender-image" alt="防御側ポケモン" hidden><span id="defender-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<br><input id="defender-species" list="defender-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="defender-species-list"></datalist></label><label>ランク<select id="defender-rank" style="width:100%"><option value="all">指定しない</option><option value="1">ランク1</option><option value="2">ランク2</option><option value="3">ランク3</option><option value="4">ランク4</option><option value="5">ランク5</option><option value="6">ランク6</option><option value="7">ランク7</option><option value="8">ランク8</option></select></label></div></div>
 <label>レンタルセット<select id="defender-set" style="width:100%"></select></label><div id="defender-info" class="notice">ポケモンを選択してください。</div><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
 <label>こうげき<select id="defender-attack-stage"></select></label><label>ぼうぎょ<select id="defender-defense-stage"></select></label>
 <label>とくこう<select id="defender-spattack-stage"></select></label><label>とくぼう<select id="defender-spdefense-stage"></select></label>
 <label>すばやさ<select id="defender-speed-stage"></select></label><label>状態異常<select id="defender-status"><option value="none">なし</option><option value="burn">やけど</option><option value="paralysis">まひ</option><option value="poison">どく</option><option value="sleep">ねむり</option><option value="freeze">こおり</option></select></label>
 <label>残りHP（%）<input id="defender-hp-percent" type="number" min="1" max="100" value="100"></label></div>
-<div class="defender-results"><h4>被ダメージ・HP</h4><div id="damage-results" class="notice">攻撃側・防御側・技を選択すると計算結果が表示されます。</div></div></div></section></div>
-<section class="detail-box move-box"><h3>使用する技</h3><label>攻撃側の技<select id="battle-move"><option value="">先に攻撃側のレンタルセットを選択してください</option></select></label><div id="battle-move-info" class="notice">攻撃側セットに含まれる技から選択します。</div></section>
-
-<h3 style="margin-top:18px">場の条件</h3><div class="detail-grid"><section class="detail-box"><label>天候<select id="battle-weather" style="width:100%"><option value="none">なし</option><option value="sun">ひざしがつよい</option><option value="rain">あめ</option><option value="sand">すなあらし</option><option value="hail">あられ</option></select></label><label><input type="checkbox" id="battle-critical"> 急所に当たった場合</label></section><section class="detail-box"><label><input type="checkbox" id="battle-reflect"> リフレクター</label><br><label><input type="checkbox" id="battle-light-screen"> ひかりのかべ</label></section></div>
+<div class="defender-results"><h4>被ダメージ・HP</h4><div id="damage-results" class="notice">攻撃側・防御側・技を選択すると計算結果が表示されます。</div></div><div class="defender-screens"><label><input type="checkbox" id="battle-reflect"> リフレクター</label><label><input type="checkbox" id="battle-light-screen"> ひかりのかべ</label></div></div></section></div>
 <p class="notice" id="damage-status">個体値範囲と乱数幅を含む暫定計算です。未対応の特性・道具・技固有効果は結果に注記します。</p>
 </div>
  <div id="about" class="hidden">
