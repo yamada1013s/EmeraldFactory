@@ -323,7 +323,7 @@ function render(){
    '<section class="detail-box"><h4>努力値配分</h4>'+effortValueTable(x.evSpread)+'<p class="stat">合計 '+esc(x.evSpread?.totalAssigned??"不明")+' / 510</p></section>'+
    '<section class="detail-box" style="grid-column:1/-1"><h4>技の詳細</h4>'+moveTable(x.moves)+'</section>'+
    '</div></details>';
-  return '<article class="card"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3><div class="stat"><p>'+moveTags+'</p><div>タイプ：'+esc(types)+'</div><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+' ／ 性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">出現：'+esc((x.levelModes||[]).join("・"))+' ／ ランク：'+esc((x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===lv&&v.rank===rank)).join("・"))+'</div>'+detail+'<hr>'+modes+'</article>';
+  return '<article class="card"><h3>'+esc(x.species?.ja||x.species?.id||"名称未設定")+'</h3><p>'+moveTags+'</p><div>タイプ：'+esc(types)+'</div><div>持ち物：'+esc(x.item?.ja||x.item?.id||"未設定")+' ／ 性格：'+esc(x.nature?.ja||x.nature?.id||"未設定")+'</div><div class="stat">出現：'+esc((x.levelModes||[]).join("・"))+' ／ ランク：'+esc((x.ranks||[]).filter(rank=>(x.ivRangeByRank||[]).some(v=>v.levelMode===lv&&v.rank===rank)).join("・"))+'</div>'+detail+'<hr>'+modes+'</article>';
  }).join("");
  if(rows.length>300)el.insertAdjacentHTML("beforeend",'<p class="stat">表示は先頭300件まで（該当'+rows.length+'件）。検索条件を追加してください。</p>');
 }
