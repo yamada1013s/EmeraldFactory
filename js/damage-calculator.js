@@ -207,6 +207,30 @@ function getPsywaveRollPercents(){
 window.getPsywaveRollPercents = getPsywaveRollPercents;
 
 /**
+ * 第三世代のめざめるパワーのタイプ・威力を個体値から算出する。
+ * IVの順序: HP, Attack, Defense, Speed, Sp. Attack, Sp. Defense
+ */
+function calculateHiddenPowerFromIVs(ivs) {
+    if (!Array.isArray(ivs) || ivs.length !== 6 ||
+        ivs.some(value => !Number.isInteger(value) || value < 0 || value > 31)) {
+        throw new Error("めざめるパワーには0～31の個体値が6項目必要です。");
+    }
+    const typeValue = ivs.reduce((sum, value, index) => sum + (value & 1) * (1 << index), 0);
+    const powerValue = ivs.reduce((sum, value, index) => sum + ((value >> 1) & 1) * (1 << index), 0);
+    const types = [
+        "TYPE_FIGHTING", "TYPE_FLYING", "TYPE_POISON", "TYPE_GROUND",
+        "TYPE_ROCK", "TYPE_BUG", "TYPE_GHOST", "TYPE_STEEL",
+        "TYPE_FIRE", "TYPE_WATER", "TYPE_GRASS", "TYPE_ELECTRIC",
+        "TYPE_PSYCHIC", "TYPE_ICE", "TYPE_DRAGON", "TYPE_DARK"
+    ];
+    return {
+        type: types[Math.floor(typeValue * 15 / 63)],
+        power: Math.floor(powerValue * 40 / 63) + 30
+    };
+}
+window.calculateHiddenPowerFromIVs = calculateHiddenPowerFromIVs;
+
+/**
  * 技の物理・特殊分類を取得
  */
 function getDamageClass(type) {
