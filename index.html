@@ -544,6 +544,7 @@ function showBattleMoveInfo(){
  const info=document.getElementById("battle-move-info");
  if(!move){info.textContent="技を選択してください。";return}
  if(move.id==="hidden-power"&&!hasHiddenPowerIVs()){info.textContent="めざめるパワー：個体値を6項目すべて入力するとタイプ・威力が確定します。";return}
+ if(move.id==="hidden-power"&&!hiddenPowerIVsValidForRental(rental)){info.textContent="めざめるパワー：入力した個体値が選択中のレンタルランクの範囲外です。";return}
  const d=move.moveData||{};
  const type=getMoveType(move);
  const weatherActive=document.getElementById("battle-weather").value!=="none"&&!["attacker-ability","defender-ability"].some(id=>document.getElementById(id).value==="cloud_nine");
@@ -598,7 +599,7 @@ async function showBattlePokemonImage(side,rental){
  }catch(e){placeholder.textContent="画像なし"}
 }
 function selectedBattleRank(){const value=document.getElementById("battle-round")?.value;return value?Math.min(Number(value),8):null}
-function damageRankList(r){const rank=selectedBattleRank();return (r.ranks||[]).filter(n=>(!rank||n===rank)&&(r.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&v.rank===n))}
+function damageRankList(r,requiredIvs=null){const rank=selectedBattleRank();return (r.ranks||[]).filter(n=>{if(rank&&n!==rank)return false;const range=(r.ivRangeByRank||[]).find(v=>v.levelMode===battleLevelMode&&v.rank===n);return !!range&&(!requiredIvs||requiredIvs.every(iv=>iv>=range.min&&iv<=range.max))})}
 function movePowerSequences(m){
  if(m.id==="magnitude")return [[10],[30],[50],[70],[90],[110],[150]];
  if(m.id==="present")return [[40],[80],[120]];
@@ -610,11 +611,9 @@ function movePowerSequences(m){
  return [[null]];
 }
 function hasHiddenPowerIVs(){return ["attacker-iv-hp","attacker-iv-attack","attacker-iv-defense","attacker-iv-speed","attacker-iv-spattack","attacker-iv-spdefense"].every(id=>{const el=document.getElementById(id),value=Number(el.value);return el.value!==""&&Number.isInteger(value)&&value>=0&&value<=31})}
-function hiddenPowerData(){
- const ids=["hp","attack","defense","speed","spAttack","spDefense"];
- const ivs=ids.map(k=>Number(document.getElementById("attacker-iv-"+({hp:"hp",attack:"attack",defense:"defense",speed:"speed",spAttack:"spattack",spDefense:"spdefense"})[k]).value));
- return calculateHiddenPowerFromIVs(ivs);
-}
+function hiddenPowerIVValues(){return ["attacker-iv-hp","attacker-iv-attack","attacker-iv-defense","attacker-iv-speed","attacker-iv-spattack","attacker-iv-spdefense"].map(id=>Number(document.getElementById(id).value))}
+function hiddenPowerIVsValidForRental(rental){return hasHiddenPowerIVs()&&damageRankList(rental,hiddenPowerIVValues()).length>0}
+function hiddenPowerData(){return calculateHiddenPowerFromIVs(hiddenPowerIVValues())}
 const TYPE_NAMES_JA={
  TYPE_NORMAL:"ノーマル",TYPE_FIGHTING:"かくとう",TYPE_FLYING:"ひこう",TYPE_POISON:"どく",
  TYPE_GROUND:"じめん",TYPE_ROCK:"いわ",TYPE_BUG:"むし",TYPE_GHOST:"ゴースト",
@@ -813,9 +812,10 @@ function renderDamageResults(){
  const a=dataset.find(x=>String(x.sourceIndex)===document.getElementById("attacker-set").value),d=dataset.find(x=>String(x.sourceIndex)===document.getElementById("defender-set").value),m=a?.moves?.[Number(document.getElementById("battle-move").value)];
  if(!a||!d||!m){out.textContent="攻撃側・防御側のセットと技を選択してください。";return}
  if(m.id==="hidden-power"&&!hasHiddenPowerIVs()){out.textContent="めざめるパワーは個体値が6項目すべて未入力のため計算できません。攻撃側の個体値を入力してください。";return}
+ if(m.id==="hidden-power"&&!hiddenPowerIVsValidForRental(a)){out.textContent="入力した個体値が選択中のレンタルランクの範囲外です。ランク別の個体値範囲を確認してください。";return}
  const md=m.moveData||{};const unsupported=[];if(unsupported.includes(m.id)){out.textContent="この技は対象の重さや、数ターン後に発生するダメージなど、現在の入力項目では正確に再現できないため計算対象外です。";return}if(!md.type||!md.power||md.power<=0||md.damageClass==="status"){out.textContent="変化技・威力が0または変動する技は現在未対応です。";return}
  try{
- const ar=damageRankList(a),dr=damageRankList(d),rows=[];
+ const ar=damageRankList(a,m.id==="hidden-power"?hiddenPowerIVValues():null),dr=damageRankList(d),rows=[];
  ar.forEach(ra=>dr.forEach(rd=>rows.push({ra,rd,v:damageRange(a,d,m,ra,rd)})));if(!rows.length){out.textContent="指定した周目に該当する候補の組み合わせがありません。周目を未指定にするか、別の周目を選んでください。";return}
  const lo=Math.min(...rows.map(x=>x.v.min)),hi=Math.max(...rows.map(x=>x.v.max)),hpMin=Math.min(...rows.map(x=>x.v.hpMin)),hpMax=Math.max(...rows.map(x=>x.v.hpMax)),pct=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
  const curMin=Math.max(1,Math.floor(hpMin*pct/100)),curMax=Math.max(1,Math.floor(hpMax*pct/100)),pctMin=lo/hpMax*100,pctMax=hi/hpMin*100,remMin=Math.max(0,curMin-hi),remMax=Math.max(0,curMax-lo),ko=getKoLabel(lo,hi,curMin,curMax),v=rows[0].v;
