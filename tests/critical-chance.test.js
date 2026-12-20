@@ -16,7 +16,10 @@ function criticalChance({ move = "tackle", focus = false, defenderAbility = "",
       throw new Error("unexpected input: " + id);
     }
   };
-  const fn = vm.runInNewContext("(" + match[0] + ")", { document });
+  const fn = vm.runInNewContext("(" + match[0] + ")", {
+    document,
+    getEffectiveAbility: side => document.getElementById(side + "-ability").value
+  });
   const attacker = { species: { id: species }, item: item ? { itemData: item } : null };
   return fn(attacker, { id: move }, {});
 }
