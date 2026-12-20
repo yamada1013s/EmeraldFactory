@@ -79,7 +79,7 @@ function createDamageHarness(overrides = {}) {
     function hiddenPowerData() { return { type: "TYPE_FIGHTING", power: 30 }; }
   `, context);
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const helperStart = html.indexOf("function capDamageForEndure(");
+  const helperStart = html.indexOf("function getFlailReversalPower(");
   const helperEnd = html.indexOf("\nfunction damageAtStats", helperStart);
   assert.ok(helperStart >= 0 && helperEnd > helperStart, "Endure helper not found");
   vm.runInContext(html.slice(helperStart, helperEnd), context);
@@ -426,4 +426,28 @@ test("Future Sight applies the impact-time random modifier but ignores type effe
   assert.equal(high.damage, darkTarget.damage);
   assert.equal(high.effectiveness, 1);
   assert.equal(high.stab, false);
+});
+
+test("Flail and Reversal power thresholds match Emerald's scaled-HP table", () => {
+  const h = createDamageHarness();
+  const cases = [
+    [1, 48, 200], [2, 48, 150], [4, 48, 150], [5, 48, 100],
+    [9, 48, 100], [10, 48, 80], [16, 48, 80], [17, 48, 40],
+    [32, 48, 40], [33, 48, 20]
+  ];
+  for (const [hp, maxHp, expected] of cases) {
+    assert.equal(h.context.getFlailReversalPower(hp, maxHp), expected, `HP ${hp}/${maxHp}`);
+  }
+});
+
+test("Low Kick power follows Emerald's target-weight thresholds", () => {
+  const h = createDamageHarness();
+  const cases = [
+    [9.9, 20], [10, 40], [24.9, 40], [25, 60], [49.9, 60],
+    [50, 80], [99.9, 80], [100, 100], [199.9, 100], [200, 120]
+  ];
+  for (const [weight, expected] of cases) {
+    assert.equal(h.context.getLowKickPower(weight), expected, `${weight} kg`);
+  }
+  assert.throws(() => h.context.getLowKickPower(0), /体重データ/);
 });
