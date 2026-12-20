@@ -328,3 +328,14 @@ test("Color Change can be manually set for either side and affects STAB and resi
   assert.ok(attackerChanged.damage > base.damage);
   assert.ok(defenderChanged.damage < base.damage);
 });
+
+test("Trace copies the opponent's selected ability for damage calculation", () => {
+  const h = createDamageHarness();
+  const move = { id: "strength", moveData: { type: "TYPE_NORMAL", power: 80 } };
+  const base = h.calculate(move);
+  const traced = h.calculate(move, { fields: {
+    "attacker-ability": { value: "trace" },
+    "defender-ability": { value: "huge_power" }
+  } });
+  assert.ok(traced.damage > base.damage);
+});
