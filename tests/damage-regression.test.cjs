@@ -1,0 +1,47 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const path = require("node:path");
+
+function loadBrowserScript(relativePath) {
+  const context = { window: {} };
+  vm.createContext(context);
+  const source = fs.readFileSync(path.join(__dirname, "..", relativePath), "utf8");
+  vm.runInContext(source, context, { filename: relativePath });
+  return context;
+}
+
+test("Emerald Psywave has exactly eleven 10-percent steps", () => {
+  const context = loadBrowserScript("js/damage-calculator.js");
+  const rolls = Array.from(context.window.getPsywaveRollPercents());
+  assert.deepEqual(rolls, [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150]);
+});
+
+test("Emerald Psywave damage outcomes are floored at the user's level", () => {
+  const context = loadBrowserScript("js/damage-calculator.js");
+  const rolls = Array.from(context.window.getPsywaveRollPercents());
+  const atLevel50 = rolls.map(percent => Math.floor(50 * percent / 100));
+  const atLevel100 = rolls.map(percent => Math.floor(100 * percent / 100));
+  assert.deepEqual(atLevel50, [25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75]);
+  assert.deepEqual(atLevel100, [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150]);
+});
+
+test("Emerald type effectiveness regression: Ghost is immune to Normal", () => {
+  const context = loadBrowserScript("js/damage-calculator.js");
+  assert.equal(vm.runInContext('getTypeEffectiveness("TYPE_NORMAL", ["TYPE_GHOST"])', context), 0);
+});
+
+test("Emerald stat stages regression: +2 and -2", () => {
+  const context = loadBrowserScript("js/damage-calculator.js");
+  assert.equal(vm.runInContext("applyStatStage(100, 2)", context), 200);
+  assert.equal(vm.runInContext("applyStatStage(100, -2)", context), 50);
+});
+
+test("Emerald base damage regression: level 50, 100 attack, 100 defense, 100 power", () => {
+  const context = loadBrowserScript("js/damage-calculator.js");
+  const result = vm.runInContext(`calculateBaseDamage({
+    level: 50, attack: 100, defense: 100, power: 100, damageClass: "physical"
+  })`, context);
+  assert.equal(result, 46);
+});
