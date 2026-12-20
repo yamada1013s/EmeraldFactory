@@ -68,3 +68,14 @@ test("Main page inline JavaScript has no syntax errors", () => {
     assert.doesNotThrow(() => new vm.Script(match[1], { filename: `index.html inline script ${index + 1}` }));
   }
 });
+
+test("Emerald Hidden Power uses the six IV bits and third-generation power formula", () => {
+  const context = loadBrowserScript("js/damage-calculator.js");
+  const zero = context.window.calculateHiddenPowerFromIVs([0, 0, 0, 0, 0, 0]);
+  const max = context.window.calculateHiddenPowerFromIVs([31, 31, 31, 31, 31, 31]);
+  assert.equal(zero.type, "TYPE_FIGHTING");
+  assert.equal(zero.power, 30);
+  assert.equal(max.type, "TYPE_DARK");
+  assert.equal(max.power, 70);
+  assert.throws(() => context.window.calculateHiddenPowerFromIVs([31, 31]), /6項目/);
+});
