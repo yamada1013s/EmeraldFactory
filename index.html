@@ -609,6 +609,7 @@ async function showBattlePokemonImage(side,rental){
 }
 function selectedBattleRank(){const value=document.getElementById("battle-round")?.value;return value?Math.min(Number(value),8):null}
 function damageRankList(r,requiredIvs=null){const rank=selectedBattleRank();return (r.ranks||[]).filter(n=>{if(rank&&n!==rank)return false;const range=(r.ivRangeByRank||[]).find(v=>v.levelMode===battleLevelMode&&v.rank===n);return !!range&&(!requiredIvs||requiredIvs.every(iv=>iv>=range.min&&iv<=range.max))})}
+function getPsywaveRollPercents(){return Array.from({length:11},(_,i)=>50+i*10)}
 function movePowerSequences(m){
  if(m.id==="magnitude")return [[10],[30],[50],[70],[90],[110],[150]];
  if(m.id==="present")return [[40],[80],[120]];
