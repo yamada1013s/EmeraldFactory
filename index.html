@@ -624,7 +624,7 @@ function getCriticalChance(a,m,d){
  const cannotCrit=["future-sight","seismic-toss","night-shade","sonic-boom","dragon-rage","super-fang","endeavor","counter","mirror-coat","bide","psywave","guillotine","horn-drill","fissure","sheer-cold"];
  if(cannotCrit.includes(m.id)||["shell_armor","battle_armor"].includes(document.getElementById("defender-ability").value))return 0;
  let stage=document.getElementById("attacker-focus-energy").checked?2:0;
- if(["karate-chop","razor-wind","razor-leaf","crabhammer","slash","cross-chop","aeroblast","sky-attack","blaze-kick","poison-tail","leaf-blade"].includes(m.id))stage++;
+ if(["karate-chop","razor-leaf","crabhammer","slash","cross-chop","aeroblast","air-cutter","sky-attack","blaze-kick","poison-tail","leaf-blade"].includes(m.id))stage++;
  const item=a.item?.itemData||{};
  if(item.holdEffect==="HOLD_EFFECT_SCOPE_LENS")stage++;
  if(a.species?.id==="chansey"&&item.holdEffect==="HOLD_EFFECT_LUCKY_PUNCH")stage+=2;
