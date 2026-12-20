@@ -13,6 +13,9 @@ const chart = {
   TYPE_FIRE: { immune: [] },
   TYPE_WATER: { immune: [] },
   TYPE_GRASS: { immune: [] },
+  TYPE_BUG: { immune: [] },
+  TYPE_ROCK: { immune: [] },
+  TYPE_ICE: { immune: [] },
   TYPE_GHOST: { immune: ["TYPE_NORMAL"] }
 };
 const order = {
@@ -21,6 +24,9 @@ const order = {
   TYPE_FIRE: [],
   TYPE_WATER: [],
   TYPE_GRASS: [],
+  TYPE_BUG: [],
+  TYPE_ROCK: [],
+  TYPE_ICE: [],
   TYPE_GHOST: [["TYPE_NORMAL", "immune"]]
 };
 const superEffect = (type, targets) => {
@@ -74,7 +80,7 @@ function createCalculator(overrides = {}) {
     TYPE_CHART: chart,
     TYPE_CHART_ORDER: order,
     getMoveType: move => move.moveData.type,
-    getDamageClass: type => ["TYPE_NORMAL", "TYPE_FIGHTING", "TYPE_GHOST"].includes(type) ? "physical" : "special",
+    getDamageClass: type => ["TYPE_NORMAL", "TYPE_FIGHTING", "TYPE_GHOST", "TYPE_BUG", "TYPE_ROCK"].includes(type) ? "physical" : "special",
     getBattleTypes: pokemon => pokemon.speciesData.types,
     getTypeEffectiveness: superEffect,
     applyTypeBoostStat: stat => stat,
@@ -129,4 +135,19 @@ test("やけどは物理ダメージを+2前に半減", () => {
 
 test("あついしぼうは炎技のダメージを半減", () => {
   assert.equal(calculate({ type: "TYPE_FIRE", ability: "thick_fat" }), 24);
+});
+
+test("れんぞくぎりは成功回数に応じて威力が倍増", () => {
+  assert.equal(calculate({ type: "TYPE_BUG", power: 10, moveId: "fury-cutter",
+    overrides: { "attacker-move-chain-count": "4" } }), 37);
+});
+
+test("ころがるは連続回数に応じて威力が倍増", () => {
+  assert.equal(calculate({ type: "TYPE_ROCK", power: 30, moveId: "rollout",
+    overrides: { "attacker-move-chain-count": "4" } }), 107);
+});
+
+test("アイスボールは連続回数に応じて威力が倍増", () => {
+  assert.equal(calculate({ type: "TYPE_ICE", power: 30, moveId: "ice-ball",
+    overrides: { "attacker-move-chain-count": "3" } }), 54);
 });
