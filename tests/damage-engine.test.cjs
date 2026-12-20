@@ -59,6 +59,15 @@ function createDamageHarness(overrides = {}) {
   vm.runInContext(`
     var battleLevelMode = "Lv.50";
     function getMoveType(move) { return move.moveData.type; }
+    function getEffectiveAbility(side) {
+      const selected = document.getElementById(side + "-ability").value;
+      if (selected === "trace") {
+        const opponent = side === "attacker" ? "defender" : "attacker";
+        const copied = document.getElementById(opponent + "-ability").value;
+        if (copied && copied !== "trace") return copied;
+      }
+      return selected;
+    }
     function getBattleTypes(pokemon, ability, side) {
       const changedType = document.getElementById(side + "-color-change-type").value;
       if (ability === "color_change" && changedType) return [changedType];
