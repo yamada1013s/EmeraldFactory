@@ -215,3 +215,55 @@ test("Focus Punch fails after being hit and Revenge gains power", () => {
   assert.equal(interrupted.damage, 0);
   assert.ok(revengeBoosted.damage > revengeNormal.damage);
 });
+
+test("Huge Power and Choice Band increase physical damage", () => {
+  const h = createDamageHarness();
+  const move = { id: "strength", moveData: { type: "TYPE_NORMAL", power: 80 } };
+  const base = h.calculate(move);
+  const hugePower = h.calculate(move, { fields: { "attacker-ability": { value: "huge_power" } } });
+  h.attacker.item = { itemData: { holdEffect: "HOLD_EFFECT_CHOICE_BAND" } };
+  const choiceBand = h.calculate(move, { fields: { "attacker-ability": { value: "" } } });
+  assert.ok(hugePower.damage > base.damage);
+  assert.ok(choiceBand.damage > base.damage);
+});
+
+test("Guts boosts statused physical attacks and ignores burn's damage penalty", () => {
+  const h = createDamageHarness();
+  const move = { id: "strength", moveData: { type: "TYPE_NORMAL", power: 80 } };
+  const base = h.calculate(move);
+  const poison = h.calculate(move, { fields: {
+    "attacker-ability": { value: "guts" },
+    "attacker-status": { value: "poison" }
+  } });
+  const burn = h.calculate(move, { fields: { "attacker-status": { value: "burn" } } });
+  const gutsBurn = h.calculate(move, { fields: { "attacker-ability": { value: "guts" } } });
+  assert.ok(poison.damage > base.damage);
+  assert.equal(gutsBurn.damage, poison.damage);
+  assert.ok(burn.damage < base.damage);
+});
+
+test("Thick Fat reduces Fire damage and an activated Flash Fire boosts it", () => {
+  const h = createDamageHarness();
+  h.attacker.types = ["TYPE_FIRE"];
+  const move = { id: "flamethrower", moveData: { type: "TYPE_FIRE", power: 95 } };
+  const base = h.calculate(move);
+  const thickFat = h.calculate(move, { fields: { "defender-ability": { value: "thick_fat" } } });
+  const flashFire = h.calculate(move, { fields: {
+    "defender-ability": { value: "" },
+    "attacker-ability": { value: "flash_fire" },
+    "attacker-flash-fire-boost": { checked: true }
+  } });
+  assert.ok(thickFat.damage < base.damage);
+  assert.ok(flashFire.damage > base.damage);
+});
+
+test("Marvel Scale increases defense when the defender has a status condition", () => {
+  const h = createDamageHarness();
+  const move = { id: "strength", moveData: { type: "TYPE_NORMAL", power: 80 } };
+  const base = h.calculate(move);
+  const boosted = h.calculate(move, { fields: {
+    "defender-ability": { value: "marvel_scale" },
+    "defender-status": { value: "poison" }
+  } });
+  assert.ok(boosted.damage < base.damage);
+});
