@@ -652,7 +652,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  const weather=document.getElementById("battle-weather").value;
  const weatherSuppressed=attackAbility==="cloud_nine"||defenseAbility==="cloud_nine";
  const attackStatus=document.getElementById("attacker-status").value;
- const effectiveAttackStatus=m.id==="flame-wheel"&&attackStatus==="freeze"?"none":attackStatus;
+ const effectiveAttackStatus=["flame-wheel","sacred-fire"].includes(m.id)&&attackStatus==="freeze"?"none":attackStatus;
  const defenseStatus=document.getElementById("defender-status").value;
  let attackStage=Number(document.getElementById("attacker-"+(cls==="physical"?"attack":"spattack")+"-stage").value);
  const defenseStage=Number(document.getElementById("defender-"+(cls==="physical"?"defense":"spdefense")+"-stage").value);
