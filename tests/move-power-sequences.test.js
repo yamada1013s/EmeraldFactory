@@ -37,10 +37,10 @@ test("トリプルキックは各ヒットの威力を段階的に増やす", ()
   assert.deepEqual(getSequences("triple-kick", 10, 2), [[10, 20]]);
 });
 
-test("れんぞくぎり・ころがる・アイスボールは連続回数に応じて威力が倍増", () => {
-  assert.deepEqual(getSequences("fury-cutter", 10, 4), [[10, 20, 40, 80]]);
-  assert.deepEqual(getSequences("rollout", 30, 4), [[30, 60, 120, 240]]);
-  assert.deepEqual(getSequences("ice-ball", 30, 3), [[30, 60, 120]]);
+test("れんぞくぎり・ころがる・アイスボールはdamageAtStats側で威力を算出する", () => {
+  assert.deepEqual(getSequences("fury-cutter", 10, 4), [[null]]);
+  assert.deepEqual(getSequences("rollout", 30, 4), [[null]]);
+  assert.deepEqual(getSequences("ice-ball", 30, 3), [[null]]);
 });
 
 test("通常技は単発として扱う", () => {
