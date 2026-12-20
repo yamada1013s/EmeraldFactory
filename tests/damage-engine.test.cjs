@@ -235,7 +235,7 @@ test("Guts boosts statused physical attacks and ignores burn's damage penalty", 
     "attacker-ability": { value: "guts" },
     "attacker-status": { value: "poison" }
   } });
-  const burn = h.calculate(move, { fields: { "attacker-status": { value: "burn" } } });
+  const burn = h.calculate(move, { fields: { "attacker-ability": { value: "" }, "attacker-status": { value: "burn" } } });
   const gutsBurn = h.calculate(move, { fields: { "attacker-ability": { value: "guts" } } });
   assert.ok(poison.damage > base.damage);
   assert.equal(gutsBurn.damage, poison.damage);
