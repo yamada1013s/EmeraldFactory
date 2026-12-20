@@ -746,7 +746,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  if((m.id==="flail"||m.id==="reversal")&&maxHpForAbility!==null){
   // 第三世代：floor(現在HP × 48 / 最大HP) の値で威力を決定
   const hpBand=Math.floor(currentHp*48/maxHpForAbility);
-  power=hpBand<2?200:hpBand<5?150:hpBand<10?100:hpBand<17?80:hpBand<33?40:20;
+  power=hpBand<=1?200:hpBand<=4?150:hpBand<=9?100:hpBand<=16?80:hpBand<=32?40:20;
  }
  if(m.id==="return")power=Math.floor(Math.max(0,Math.min(255,Number(document.getElementById("attacker-happiness").value)||0))*10/25);
  if(m.id==="frustration")power=Math.floor((255-Math.max(0,Math.min(255,Number(document.getElementById("attacker-happiness").value)||0)))*10/25);
