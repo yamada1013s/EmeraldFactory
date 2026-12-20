@@ -62,7 +62,7 @@ test("Rental data references only registered move and item records", () => {
 
 test("Main page inline JavaScript has no syntax errors", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-  const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   assert.ok(scripts.length > 0, "No inline application script found");
   for (const [index, match] of scripts.entries()) {
     assert.doesNotThrow(() => new vm.Script(match[1], { filename: `index.html inline script ${index + 1}` }));
