@@ -859,6 +859,9 @@ function renderDamageResults(){
  const statusImmunity={immunity:"poison",water_veil:"burn",insomnia:"sleep",vital_spirit:"sleep",magma_armor:"freeze",limber:"paralysis"};
  if(statusImmunity[aa]===attackStatus)warnings.push("攻撃側の特性「"+(ABILITY_NAMES_JA[aa]||aa)+"」では、この状態異常になりません。状態を確認してください。");
  if(statusImmunity[da]===defenseStatus)warnings.push("防御側の特性「"+(ABILITY_NAMES_JA[da]||da)+"」では、この状態異常になりません。状態を確認してください。");
+ if(da==="water_absorb"&&getMoveType(m)==="TYPE_WATER")warnings.push("ちょすい：みず技は無効になり、最大HPの1/4回復します。回復量は表示していません。");
+ if(da==="volt_absorb"&&getMoveType(m)==="TYPE_ELECTRIC")warnings.push("ちくでん：でんき技は無効になり、最大HPの1/4回復します。回復量は表示していません。");
+ if(da==="flash_fire"&&getMoveType(m)==="TYPE_FIRE")warnings.push("もらいびが発動します。次にこのポケモンが攻撃側になった際、炎技の強化チェックをオンにしてください。");
  const statusCureEffects={HOLD_EFFECT_CURE_FRZ:"freeze",HOLD_EFFECT_CURE_PAR:"paralysis",HOLD_EFFECT_CURE_SLP:"sleep",HOLD_EFFECT_CURE_PSN:"poison",HOLD_EFFECT_CURE_BRN:"burn"};
  if(attackStatus!=="none"&&(attackerHeldItem.holdEffect==="HOLD_EFFECT_CURE_STATUS"||statusCureEffects[attackerHeldItem.holdEffect]===attackStatus))warnings.push("攻撃側の状態異常回復道具が発動する場合、攻撃時の状態は「なし」にしてください。");
  if(defenseStatus!=="none"&&(defenderHeldItem.holdEffect==="HOLD_EFFECT_CURE_STATUS"||statusCureEffects[defenderHeldItem.holdEffect]===defenseStatus))warnings.push("防御側の状態異常回復道具が発動する場合、被弾時の状態は「なし」にしてください。");
