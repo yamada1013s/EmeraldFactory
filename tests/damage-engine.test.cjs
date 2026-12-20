@@ -368,3 +368,11 @@ test("Eruption and Spit Up use current HP and Stockpile count", () => {
   assert.equal(noStockpile.damage, 0);
   assert.ok(threeStockpiles.damage > noStockpile.damage);
 });
+
+test("Psywave uses the 11 discrete Emerald random percentages", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const match = html.match(/function getPsywaveRollPercents\(\)\{[^}]+\}/);
+  assert.ok(match, "Psywave roll helper is missing");
+  const values = vm.runInNewContext(match[0] + "; getPsywaveRollPercents()");
+  assert.deepEqual(Array.from(values), [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150]);
+});
