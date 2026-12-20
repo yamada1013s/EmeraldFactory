@@ -163,16 +163,19 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
       document.getElementById("attacker-set").value = String(rental.sourceIndex);
       showBattleInfo("attacker");
       document.getElementById("attacker-traced-ability").value = "huge_power";
+      document.getElementById("attacker-berry-boost-active").checked = true;
       selectPartySlot("attacker", 1);
       selectPartySlot("attacker", 0);
       return {
         ability: document.getElementById("attacker-ability").value,
         copied: document.getElementById("attacker-traced-ability").value,
+        berryActive: document.getElementById("attacker-berry-boost-active").checked,
         effective: getEffectiveAbility("attacker")
       };
     });
     assert.equal(traceSlot.ability, "trace");
     assert.equal(traceSlot.copied, "huge_power");
+    assert.equal(traceSlot.berryActive, true);
     assert.equal(traceSlot.effective, "huge_power");
 
     const colorChangeSlot = await page.evaluate(() => {
