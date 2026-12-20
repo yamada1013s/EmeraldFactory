@@ -652,6 +652,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  const weather=document.getElementById("battle-weather").value;
  const weatherSuppressed=attackAbility==="cloud_nine"||defenseAbility==="cloud_nine";
  const attackStatus=document.getElementById("attacker-status").value;
+ const effectiveAttackStatus=m.id==="flame-wheel"&&attackStatus==="freeze"?"none":attackStatus;
  const defenseStatus=document.getElementById("defender-status").value;
  let attackStage=Number(document.getElementById("attacker-"+(cls==="physical"?"attack":"spattack")+"-stage").value);
  const defenseStage=Number(document.getElementById("defender-"+(cls==="physical"?"defense":"spdefense")+"-stage").value);
@@ -677,7 +678,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  if(cls==="special"&&d.species?.id==="clamperl"&&defenderItem.holdEffect==="HOLD_EFFECT_DEEP_SEA_SCALE")def*=2;
  if(cls==="special"&&defenseAbility==="thick_fat"&&(type==="TYPE_FIRE"||type==="TYPE_ICE"))atk=Math.floor(atk/2);
  if(cls==="physical"&&attackAbility==="hustle")atk=Math.floor(atk*1.5);
- if(cls==="physical"&&attackAbility==="guts"&&attackStatus!=="none")atk=Math.floor(atk*1.5);
+ if(cls==="physical"&&attackAbility==="guts"&&effectiveAttackStatus!=="none")atk=Math.floor(atk*1.5);
  if(cls==="physical"&&defenseAbility==="marvel_scale"&&defenseStatus!=="none")def=Math.floor(def*1.5);
  // だいばくはつ・じばくは第三世代では物理防御を半減してから能力ランクを適用
  if(cls==="physical"&&(m.id==="explosion"||m.id==="self-destruct"))def=Math.floor(def/2);
@@ -688,7 +689,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  const effectiveDefenderTypes=foresight?defenderTypes.filter(t=>t!=="TYPE_GHOST"):defenderTypes;
  const effectiveness=m.id==="future-sight"?1:(effectiveDefenderTypes.length?getTypeEffectiveness(type,effectiveDefenderTypes):1);
  const stab=m.id!=="future-sight"&&attackerTypes.includes(type);
- if(attackStatus==="freeze"||(attackStatus==="sleep"&&m.id!=="snore"))return {damage:0,effectiveness,stab,cls};
+ if(effectiveAttackStatus==="freeze"||(effectiveAttackStatus==="sleep"&&m.id!=="snore"))return {damage:0,effectiveness,stab,cls};
  if(m.id!=="future-sight"&&((defenseAbility==="levitate"&&type==="TYPE_GROUND")||(defenseAbility==="volt_absorb"&&type==="TYPE_ELECTRIC")||(defenseAbility==="water_absorb"&&type==="TYPE_WATER")||(defenseAbility==="flash_fire"&&type==="TYPE_FIRE")||((defenseAbility==="damp"||attackAbility==="damp")&&(m.id==="explosion"||m.id==="self-destruct"))||(defenseAbility==="soundproof"&&["hyper-voice","snore","uproar"].includes(m.id))))return {damage:0,effectiveness:0,stab,cls};
  if(m.id!=="future-sight"&&defenseAbility==="wonder_guard"&&effectiveness<=1)return {damage:0,effectiveness,stab,cls};
  // 固定ダメージ技・一撃必殺技。タイプ無効だけは通常どおり適用
@@ -710,7 +711,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  const attackerHpPercent=Math.max(1,Math.min(100,Number(document.getElementById("attacker-hp-percent").value)||100));
  const currentHp=maxHpForAbility===null?0:Math.max(1,Math.floor(maxHpForAbility*attackerHpPercent/100));
  const currentStatus=attackStatus!=="none";
- if(m.id==="facade"&&["burn","poison","paralysis"].includes(attackStatus))power*=2;
+ if(m.id==="facade"&&["burn","poison","paralysis"].includes(effectiveAttackStatus))power*=2;
  if((m.id==="eruption"||m.id==="water-spout")&&maxHpForAbility!==null)power=Math.max(1,Math.floor(m.moveData.power*currentHp/maxHpForAbility));
  if((m.id==="flail"||m.id==="reversal")&&maxHpForAbility!==null){
   // 第三世代：floor(現在HP × 48 / 最大HP) の値で威力を決定
@@ -748,7 +749,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  let value=Math.floor(Math.floor(atk*power*levelFactor/def)/50);
  // やけど・壁・天候は「+2」より前。これはエメラルド本編の処理順
  if(cls==="physical"){
-  if(attackStatus==="burn"&&attackAbility!=="guts")value=Math.floor(value/2);
+  if(effectiveAttackStatus==="burn"&&attackAbility!=="guts")value=Math.floor(value/2);
   if(!critical&&m.id!=="brick-break"&&document.getElementById("battle-reflect").checked)value=Math.floor(value/2);
  }else{
   if(!critical&&document.getElementById("battle-light-screen").checked)value=Math.floor(value/2);
