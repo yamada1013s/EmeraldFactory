@@ -175,3 +175,43 @@ test("Solar Beam is weakened by rain", () => {
   const rain = h.calculate(move, { fields: { "battle-weather": { value: "rain" } } });
   assert.ok(rain.damage < sunless.damage);
 });
+
+test("Low Kick follows Emerald's weight-based power tiers", () => {
+  const h = createDamageHarness();
+  const move = { id: "low-kick", moveData: { type: "TYPE_FIGHTING", power: 1 } };
+  const light = h.calculate(move, { defender: { speciesData: { weightKg: 5 } } });
+  const heavy = h.calculate(move, { defender: { speciesData: { weightKg: 250 } } });
+  assert.ok(heavy.damage > light.damage);
+});
+
+test("Flail becomes stronger as the user's HP falls", () => {
+  const h = createDamageHarness();
+  const move = { id: "flail", moveData: { type: "TYPE_NORMAL", power: 1 } };
+  const full = h.calculate(move, { fields: { "attacker-hp-percent": { value: "100" } } });
+  const critical = h.calculate(move, { fields: { "attacker-hp-percent": { value: "1" } } });
+  assert.ok(critical.damage > full.damage);
+});
+
+test("Rollout scales with consecutive hits and Defense Curl", () => {
+  const h = createDamageHarness();
+  const move = { id: "rollout", moveData: { type: "TYPE_ROCK", power: 30 } };
+  const first = h.calculate(move, { fields: { "attacker-move-chain-count": { value: "1" } } });
+  const fifth = h.calculate(move, { fields: { "attacker-move-chain-count": { value: "5" } } });
+  const curled = h.calculate(move, { fields: {
+    "attacker-move-chain-count": { value: "5" },
+    "attacker-defense-curl": { checked: true }
+  } });
+  assert.ok(fifth.damage > first.damage);
+  assert.ok(curled.damage > fifth.damage);
+});
+
+test("Focus Punch fails after being hit and Revenge gains power", () => {
+  const h = createDamageHarness();
+  const focusPunch = { id: "focus-punch", moveData: { type: "TYPE_FIGHTING", power: 150 } };
+  const revenge = { id: "revenge", moveData: { type: "TYPE_FIGHTING", power: 60 } };
+  const interrupted = h.calculate(focusPunch, { fields: { "attacker-was-hit": { checked: true } } });
+  const revengeNormal = h.calculate(revenge);
+  const revengeBoosted = h.calculate(revenge, { fields: { "attacker-was-hit": { checked: true } } });
+  assert.equal(interrupted.damage, 0);
+  assert.ok(revengeBoosted.damage > revengeNormal.damage);
+});
