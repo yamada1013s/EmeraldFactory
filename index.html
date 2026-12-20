@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#244c37">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="apple-touch-icon" href="./icons/icon.svg">
 <title>エメラルド バトルファクトリー</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#20251f;background:#f3f6f1}
@@ -1157,5 +1164,14 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
  document.body.classList.toggle("damage-mode",b.dataset.tab==="damage");
 });
 loadBundledData();
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(error => {
+      console.warn("オフライン利用の準備に失敗しました", error);
+    });
+  });
+}
 </script>
 </body></html>
