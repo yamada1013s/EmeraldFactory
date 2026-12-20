@@ -175,6 +175,23 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
     assert.equal(traceSlot.copied, "huge_power");
     assert.equal(traceSlot.effective, "huge_power");
 
+    const colorChangeSlot = await page.evaluate(() => {
+      const rental = dataset.find(x => x.species?.id === "kecleon" && (x.levelModes || []).includes("Lv.50"));
+      document.getElementById("defender-species").value = rental.species.ja;
+      fillBattleSets("defender");
+      document.getElementById("defender-set").value = String(rental.sourceIndex);
+      showBattleInfo("defender");
+      document.getElementById("defender-color-change-type").value = "TYPE_FIRE";
+      selectPartySlot("defender", 1);
+      selectPartySlot("defender", 0);
+      return {
+        ability: document.getElementById("defender-ability").value,
+        type: document.getElementById("defender-color-change-type").value
+      };
+    });
+    assert.equal(colorChangeSlot.ability, "color_change");
+    assert.equal(colorChangeSlot.type, "TYPE_FIRE");
+
     const endureSwap = await page.evaluate(() => {
       document.getElementById("attacker-endure").checked = true;
       document.getElementById("attacker-endure").dispatchEvent(new Event("change", { bubbles: true }));
