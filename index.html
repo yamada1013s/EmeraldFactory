@@ -887,6 +887,18 @@ function renderDamageResults(){
  if(m.id==="hidden-power"&&!hiddenPowerIVsValidForRental(a)){out.textContent="入力した個体値が選択中のレンタルランクの範囲外です。ランク別の個体値範囲を確認してください。";return}
  const md=m.moveData||{};const unsupported=[];if(unsupported.includes(m.id)){out.textContent="この技は対象の重さや、数ターン後に発生するダメージなど、現在の入力項目では正確に再現できないため計算対象外です。";return}if(!md.type||!md.power||md.power<=0||md.damageClass==="status"){out.textContent="変化技・威力が0または変動する技は現在未対応です。";return}
  try{
+ const ohkoMoves=["guillotine","horn-drill","fissure","sheer-cold"];
+ if(ohkoMoves.includes(m.id)){
+  const moveType=getMoveType(m),defenderTypes=getBattleTypes(d,getEffectiveAbility("defender"),"defender");
+  const blockedByType=(m.id==="guillotine"||m.id==="horn-drill")&&defenderTypes.includes("TYPE_GHOST")||
+   m.id==="fissure"&&(defenderTypes.includes("TYPE_FLYING")||getEffectiveAbility("defender")==="levitate");
+  const blockedBySturdy=getEffectiveAbility("defender")==="sturdy";
+  const blockNotes=[];
+  if(blockedBySturdy)blockNotes.push("防御側の特性「がんじょう」により一撃必殺技は無効です。");
+  if(blockedByType)blockNotes.push("防御側のタイプまたは特性により技が無効です。");
+  out.innerHTML='<p><strong>'+esc(a.species.ja)+'「'+esc(m.ja||m.id)+'」→ '+esc(d.species.ja)+'</strong></p><div class="damage-summary"><div class="damage-metric">ダメージ割合<strong>100%</strong></div><div class="damage-metric">命中率<strong>30%</strong></div></div>'+(blockNotes.length?'<p class="notice">確認事項：'+blockNotes.map(esc).join("／")+'</p>':"")+'<p class="notice">一撃必殺技のため、通常のダメージ乱数・能力値・タイプ一致などのダメージ計算は行いません。命中した場合は防御側のHPを0にします。命中率は同レベル同士の場合の基本値です。</p>';
+  return;
+ }
  const ar=damageRankList(a,m.id==="hidden-power"?hiddenPowerIVValues():null),dr=damageRankList(d),rows=[];
  ar.forEach(ra=>dr.forEach(rd=>rows.push({ra,rd,v:damageRange(a,d,m,ra,rd)})));if(!rows.length){out.textContent="指定した周目に該当する候補の組み合わせがありません。周目を未指定にするか、別の周目を選んでください。";return}
  const lo=Math.min(...rows.map(x=>x.v.min)),hi=Math.max(...rows.map(x=>x.v.max)),hpMin=Math.min(...rows.map(x=>x.v.hpMin)),hpMax=Math.max(...rows.map(x=>x.v.hpMax)),pct=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
