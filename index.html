@@ -749,7 +749,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  // やけど・壁・天候は「+2」より前。これはエメラルド本編の処理順
  if(cls==="physical"){
   if(attackStatus==="burn"&&attackAbility!=="guts")value=Math.floor(value/2);
-  if(!critical&&document.getElementById("battle-reflect").checked)value=Math.floor(value/2);
+  if(!critical&&m.id!=="brick-break"&&document.getElementById("battle-reflect").checked)value=Math.floor(value/2);
  }else{
   if(!critical&&document.getElementById("battle-light-screen").checked)value=Math.floor(value/2);
   if(!weatherSuppressed){
@@ -808,7 +808,9 @@ function renderDamageResults(){
  ar.forEach(ra=>dr.forEach(rd=>rows.push({ra,rd,v:damageRange(a,d,m,ra,rd)})));if(!rows.length){out.textContent="指定した周目に該当する候補の組み合わせがありません。周目を未指定にするか、別の周目を選んでください。";return}
  const lo=Math.min(...rows.map(x=>x.v.min)),hi=Math.max(...rows.map(x=>x.v.max)),hpMin=Math.min(...rows.map(x=>x.v.hpMin)),hpMax=Math.max(...rows.map(x=>x.v.hpMax)),pct=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
  const curMin=Math.max(1,Math.floor(hpMin*pct/100)),curMax=Math.max(1,Math.floor(hpMax*pct/100)),pctMin=lo/hpMax*100,pctMax=hi/hpMin*100,remMin=Math.max(0,curMin-hi),remMax=Math.max(0,curMax-lo),ko=getKoLabel(lo,hi,curMin,curMax),v=rows[0].v;
- const warnings=[],aa=document.getElementById("attacker-ability").value,da=document.getElementById("defender-ability").value,atkStage=Number(document.getElementById("attacker-attack-stage").value),defAtkStage=Number(document.getElementById("defender-attack-stage").value),weatherSuppressed=aa==="cloud_nine"||da==="cloud_nine";
+ const warnings=[],aa=document.getElementById("attacker-ability").value,da=document.getElementById("defender-ability").value,atkStage=Number(document.getElementById("attacker-attack-stage").value),defAtkStage=Number(document.getElementById("defender-attack-stage").value),weatherSuppressed=aa==="cloud_nine"||da==="cloud_nine",receivedClass=document.getElementById("attacker-received-damage-class").value;
+ if(m.id==="counter"&&receivedClass!=="physical")warnings.push("カウンターは物理技で受けたダメージを入力してください。");
+ if(m.id==="mirror-coat"&&receivedClass!=="special")warnings.push("ミラーコートは特殊技で受けたダメージを入力してください。");
  if(aa==="intimidate"&&defAtkStage>-1)warnings.push("攻撃側のいかく：防御側の攻撃ランクを-1にしてください。");
  if(da==="intimidate"&&atkStage>-1)warnings.push("防御側のいかく：攻撃側の攻撃ランクを-1にしてください。");
  if((aa==="sand_stream"||da==="sand_stream")&&!weatherSuppressed&&document.getElementById("battle-weather").value!=="sand")warnings.push("すなおこしの天候は自動設定されません。天候を「すなあらし」にしてください。");
