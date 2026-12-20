@@ -20,6 +20,7 @@ function createDamageHarness(overrides = {}) {
     "defender-spdefense-stage": { value: "0" },
     "attacker-hp-percent": { value: "100" },
     "defender-hp-percent": { value: "100" },
+    "defender-endure": { checked: false },
     "defender-foresight": { checked: false },
     "battle-reflect": { checked: false },
     "battle-light-screen": { checked: false },
@@ -376,4 +377,33 @@ test("Psywave uses the 11 discrete Emerald random percentages", () => {
   assert.ok(start >= 0 && end > start, "Psywave roll helper is missing");
   const values = vm.runInNewContext(html.slice(start, end) + "; getPsywaveRollPercents()");
   assert.deepEqual(Array.from(values), [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150]);
+});
+
+test("Endure leaves the defender at 1 HP for normal, fixed-damage, and OHKO attacks", () => {
+  const h = createDamageHarness();
+  const normal = { id: "strength", moveData: { type: "TYPE_NORMAL", power: 80 } };
+  const fixed = { id: "seismic-toss", moveData: { type: "TYPE_FIGHTING", power: 1 } };
+  const ohko = { id: "guillotine", moveData: { type: "TYPE_NORMAL", power: 1 } };
+  const normalDamage = h.calculate(normal, { fields: { "defender-hp-percent": { value: "10" } } });
+  const enduredNormal = h.calculate(normal, { fields: { "defender-endure": { checked: true } } });
+  const enduredFixed = h.calculate(fixed);
+  const enduredOhko = h.calculate(ohko);
+  assert.ok(normalDamage.damage >= 10);
+  assert.equal(enduredNormal.damage, 9);
+  assert.equal(enduredFixed.damage, 9);
+  assert.equal(enduredOhko.damage, 9);
+});
+
+test("Future Sight applies the impact-time random modifier but ignores type effectiveness and STAB", () => {
+  const h = createDamageHarness();
+  h.attacker.types = ["TYPE_PSYCHIC"];
+  const move = { id: "future-sight", moveData: { type: "TYPE_PSYCHIC", power: 80 } };
+  const low = h.calculate(move, { randomPercent: 85 });
+  const high = h.calculate(move, { randomPercent: 100 });
+  h.defender.types = ["TYPE_DARK"];
+  const darkTarget = h.calculate(move, { randomPercent: 100 });
+  assert.ok(high.damage > low.damage);
+  assert.equal(high.damage, darkTarget.damage);
+  assert.equal(high.effectiveness, 1);
+  assert.equal(high.stab, false);
 });
