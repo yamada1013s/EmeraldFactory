@@ -151,3 +151,15 @@ test("アイスボールは連続回数に応じて威力が倍増", () => {
   assert.equal(calculate({ type: "TYPE_ICE", power: 30, moveId: "ice-ball",
     overrides: { "attacker-move-chain-count": "3" } }), 54);
 });
+
+
+test("こおり状態でもフレアドライブではなく、ほのおのうずではなく、かえんぐるま・せいなるほのおは攻撃できる", () => {
+  assert.ok(calculate({ type: "TYPE_FIRE", moveId: "flame-wheel",
+    overrides: { "attacker-status": "freeze" } }) > 0);
+  assert.ok(calculate({ type: "TYPE_FIRE", moveId: "sacred-fire",
+    overrides: { "attacker-status": "freeze" } }) > 0);
+});
+
+test("こおり状態では通常の攻撃技を使えない", () => {
+  assert.equal(calculate({ overrides: { "attacker-status": "freeze" } }), 0);
+});
