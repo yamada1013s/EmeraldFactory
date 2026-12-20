@@ -62,7 +62,7 @@ function createDamageHarness(overrides = {}) {
   `, context);
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const start = html.indexOf("function damageAtStats(");
-  const end = html.indexOf("\\nfunction damageRange", start);
+  const end = html.indexOf("\nfunction damageRange", start);
   assert.ok(start >= 0 && end > start, "damageAtStats function not found");
   vm.runInContext(html.slice(start, end), context, { filename: "index.html damageAtStats" });
 
