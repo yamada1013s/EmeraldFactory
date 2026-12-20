@@ -674,6 +674,9 @@ function getBattleTypes(pokemon,ability,side){
  }
  return pokemon.speciesData?.types||[];
 }
+function capDamageForEndure(damage,currentHp){
+ return document.getElementById("defender-endure").checked&&currentHp>0&&damage>=currentHp?Math.max(0,currentHp-1):damage;
+}
 function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powerOverride=null,typeOverride=null,maxHpForDefender=null){
  const type=typeOverride||getMoveType(m),cls=getDamageClass(type);
  const attackAbility=getEffectiveAbility("attacker");
@@ -728,15 +731,14 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  const level=battleLevelMode==="Lv.50"?50:100;
  const defenderPercent=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
  const defenderCurrentHp=maxHpForDefender===null?0:Math.max(1,Math.floor(maxHpForDefender*defenderPercent/100));
- const capDamageForEndure=damage=>document.getElementById("defender-endure").checked&&defenderCurrentHp>0&&damage>=defenderCurrentHp?Math.max(0,defenderCurrentHp-1):damage;
- if(["seismic-toss","night-shade"].includes(m.id))return {damage:capDamageForEndure(level),effectiveness,stab:false,cls};
- if(m.id==="sonic-boom")return {damage:capDamageForEndure(20),effectiveness,stab:false,cls};
- if(m.id==="dragon-rage")return {damage:capDamageForEndure(40),effectiveness,stab:false,cls};
- if(m.id==="super-fang")return {damage:capDamageForEndure(Math.max(1,Math.floor(defenderCurrentHp/2))),effectiveness,stab:false,cls};
- if(m.id==="endeavor"){const userPercent=Math.max(1,Math.min(100,Number(document.getElementById("attacker-hp-percent").value)||100));const userHp=maxHpForAbility===null?0:Math.max(1,Math.floor(maxHpForAbility*userPercent/100));return {damage:capDamageForEndure(Math.max(0,defenderCurrentHp-userHp)),effectiveness,stab:false,cls};}
- if(["guillotine","horn-drill","fissure","sheer-cold"].includes(m.id)){if(defenseAbility==="sturdy")return {damage:0,effectiveness,stab:false,cls};return {damage:capDamageForEndure(defenderCurrentHp),effectiveness,stab:false,cls};}
- if(["counter","mirror-coat","bide"].includes(m.id)){const received=Math.max(0,Number(document.getElementById("attacker-received-damage").value)||0);const receivedClass=document.getElementById("attacker-received-damage-class").value;if(m.id==="counter"&&receivedClass!=="physical")return {damage:0,effectiveness,stab:false,cls};if(m.id==="mirror-coat"&&receivedClass!=="special")return {damage:0,effectiveness,stab:false,cls};return {damage:capDamageForEndure(received*2),effectiveness,stab:false,cls};}
- if(m.id==="psywave")return {damage:capDamageForEndure(Math.max(1,Math.floor(level*randomPercent/100))),effectiveness,stab:false,cls};
+ if(["seismic-toss","night-shade"].includes(m.id))return {damage:level,effectiveness,stab:false,cls};
+ if(m.id==="sonic-boom")return {damage:20,effectiveness,stab:false,cls};
+ if(m.id==="dragon-rage")return {damage:40,effectiveness,stab:false,cls};
+ if(m.id==="super-fang")return {damage:Math.max(1,Math.floor(defenderCurrentHp/2)),effectiveness,stab:false,cls};
+ if(m.id==="endeavor"){const userPercent=Math.max(1,Math.min(100,Number(document.getElementById("attacker-hp-percent").value)||100));const userHp=maxHpForAbility===null?0:Math.max(1,Math.floor(maxHpForAbility*userPercent/100));return {damage:Math.max(0,defenderCurrentHp-userHp),effectiveness,stab:false,cls};}
+ if(["guillotine","horn-drill","fissure","sheer-cold"].includes(m.id)){if(defenseAbility==="sturdy")return {damage:0,effectiveness,stab:false,cls};return {damage:defenderCurrentHp,effectiveness,stab:false,cls};}
+ if(["counter","mirror-coat","bide"].includes(m.id)){const received=Math.max(0,Number(document.getElementById("attacker-received-damage").value)||0);const receivedClass=document.getElementById("attacker-received-damage-class").value;if(m.id==="counter"&&receivedClass!=="physical")return {damage:0,effectiveness,stab:false,cls};if(m.id==="mirror-coat"&&receivedClass!=="special")return {damage:0,effectiveness,stab:false,cls};return {damage:received*2,effectiveness,stab:false,cls};}
+ if(m.id==="psywave")return {damage:Math.max(1,Math.floor(level*randomPercent/100)),effectiveness,stab:false,cls};
  // 基本式の割り算・切り捨て
  let power=powerOverride??(m.id==="hidden-power"?hiddenPowerData().power:m.moveData.power);
  if(m.id==="low-kick"){const weight=Number(d.speciesData?.weightKg);if(!Number.isFinite(weight)||weight<=0)throw new Error("防御側の体重データがありません。");power=weight<10?20:weight<25?40:weight<50?60:weight<100?80:weight<200?100:120;}
@@ -813,17 +815,21 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
   if(value===0)value=1;
  }
  if(value>0)value=Math.max(1,Math.floor(value*randomPercent/100));
- return {damage:capDamageForEndure(value),effectiveness,stab,cls};
+ return {damage:value,effectiveness,stab,cls};
 }
 function damageRange(a,d,m,ra,rd){
  const as=calculateRentalStatsRange(a,battleLevelMode,ra),ds=calculateRentalStatsRange(d,battleLevelMode,rd),cls=getDamageClass(getMoveType(m)),ak=cls==="physical"?"attack":"spAttack",dk=cls==="physical"?"defense":"spDefense";
  const rolls=m.id==="psywave"?getPsywaveRollPercents():Array.from({length:16},(_,i)=>85+i),values=[];
+ const defenderPercent=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
+ const currentHpAtMax=Math.max(1,Math.floor(ds.maxStats.hp*defenderPercent/100)),currentHpAtMin=Math.max(1,Math.floor(ds.minStats.hp*defenderPercent/100));
  for(const sequence of movePowerSequences(m))for(const roll of rolls){
   let xDamage=0,yDamage=0;
   for(const power of sequence){
    xDamage+=damageAtStats(a,d,m,as.minStats[ak],ds.maxStats[dk],roll,as.minStats.hp,power,null,ds.maxStats.hp).damage;
    yDamage+=damageAtStats(a,d,m,as.maxStats[ak],ds.minStats[dk],roll,as.maxStats.hp,power,null,ds.minStats.hp).damage;
   }
+  xDamage=capDamageForEndure(xDamage,currentHpAtMax);
+  yDamage=capDamageForEndure(yDamage,currentHpAtMin);
   values.push(xDamage,yDamage);
  }
  const meta=damageAtStats(a,d,m,as.maxStats[ak],ds.minStats[dk],100,as.maxStats.hp,null,null,ds.minStats.hp);
