@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const html = fs.readFileSync("index.html", "utf8");
-const match = html.match(/function movePowerSequences\\(m\\)\\s*\\{[\\s\\S]*?\\n\\}/);
+const match = html.match(/function movePowerSequences\(m\)\s*\{[\s\S]*?\n\}/);
 assert.ok(match, "index.html に movePowerSequences が存在する");
 
 function getSequences(moveId, power, count = 3) {
