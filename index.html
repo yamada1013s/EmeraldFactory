@@ -824,6 +824,8 @@ function renderDamageResults(){
  const lo=Math.min(...rows.map(x=>x.v.min)),hi=Math.max(...rows.map(x=>x.v.max)),hpMin=Math.min(...rows.map(x=>x.v.hpMin)),hpMax=Math.max(...rows.map(x=>x.v.hpMax)),pct=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
  const curMin=Math.max(1,Math.floor(hpMin*pct/100)),curMax=Math.max(1,Math.floor(hpMax*pct/100)),pctMin=lo/hpMax*100,pctMax=hi/hpMin*100,remMin=Math.max(0,curMin-hi),remMax=Math.max(0,curMax-lo),ko=getKoLabel(lo,hi,curMin,curMax),v=rows[0].v;
  const warnings=[],aa=document.getElementById("attacker-ability").value,da=document.getElementById("defender-ability").value,atkStage=Number(document.getElementById("attacker-attack-stage").value),defAtkStage=Number(document.getElementById("defender-attack-stage").value),weatherSuppressed=aa==="cloud_nine"||da==="cloud_nine",receivedClass=document.getElementById("attacker-received-damage-class").value;
+ if((a.speciesData?.abilities||[]).length>1&&!aa)warnings.push("攻撃側の特性が未指定です。実際の特性を選択してください。");
+ if((d.speciesData?.abilities||[]).length>1&&!da)warnings.push("防御側の特性が未指定です。実際の特性を選択してください。");
  const attackerHeldItem=a.item?.itemData||{},defenderHeldItem=d.item?.itemData||{};
  if(defenderHeldItem.holdEffect==="HOLD_EFFECT_FOCUS_BAND"&&hi>=curMin)warnings.push("防御側のきあいのハチマキ：致死ダメージ時に10%でHP1で耐える可能性があります。表示ダメージは発動前の値です。");
  if(defenderHeldItem.holdEffect==="HOLD_EFFECT_RESTORE_HP")warnings.push("防御側のオボンのみ：被弾後にHPが半分以下で生存していれば30回復します。残りHPは回復前の値です。");
