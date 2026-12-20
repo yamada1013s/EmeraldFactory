@@ -210,7 +210,7 @@ test("Focus Punch fails after being hit and Revenge gains power", () => {
   const focusPunch = { id: "focus-punch", moveData: { type: "TYPE_FIGHTING", power: 150 } };
   const revenge = { id: "revenge", moveData: { type: "TYPE_FIGHTING", power: 60 } };
   const interrupted = h.calculate(focusPunch, { fields: { "attacker-was-hit": { checked: true } } });
-  const revengeNormal = h.calculate(revenge);
+  const revengeNormal = h.calculate(revenge, { fields: { "attacker-was-hit": { checked: false } } });
   const revengeBoosted = h.calculate(revenge, { fields: { "attacker-was-hit": { checked: true } } });
   assert.equal(interrupted.damage, 0);
   assert.ok(revengeBoosted.damage > revengeNormal.damage);
