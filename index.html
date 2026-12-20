@@ -547,7 +547,7 @@ function showBattleMoveInfo(){
  if(move.id==="hidden-power"&&!hiddenPowerIVsValidForRental(rental)){info.textContent="めざめるパワー：入力した個体値が選択中のレンタルランクの範囲外です。";return}
  const d=move.moveData||{};
  const type=getMoveType(move);
- const weatherActive=document.getElementById("battle-weather").value!=="none"&&!["attacker-ability","defender-ability"].some(id=>document.getElementById(id).value==="cloud_nine");
+ const weatherActive=document.getElementById("battle-weather").value!=="none"&&getEffectiveAbility("attacker")!=="cloud_nine"&&getEffectiveAbility("defender")!=="cloud_nine";
  const power=move.id==="hidden-power"?hiddenPowerData().power:(move.id==="weather-ball"&&weatherActive?d.power*2:d.power);
  const cls=d.damageClass==="status"?"変化":(getDamageClass(type)==="physical"?"物理":"特殊");
  info.innerHTML='<span class="move-choice">'+esc(move.ja||move.id)+'</span> ／ '+esc(TYPE_NAMES_JA[type]||d.typeJa||"タイプ不明")+' ／ '+cls+' ／ 威力 '+(power>0?power:"—")+' ／ 命中 '+(d.accuracy===0?"必中扱い":(d.accuracy??"不明")+"%");
@@ -621,16 +621,25 @@ const TYPE_NAMES_JA={
  TYPE_ELECTRIC:"でんき",TYPE_PSYCHIC:"エスパー",TYPE_ICE:"こおり",
  TYPE_DRAGON:"ドラゴン",TYPE_DARK:"あく"
 };
+function getEffectiveAbility(side){
+ const selected=document.getElementById(side+"-ability").value;
+ if(selected==="trace"){
+  const opponent=side==="attacker"?"defender":"attacker";
+  const copied=document.getElementById(opponent+"-ability").value;
+  if(copied&&copied!=="trace")return copied;
+ }
+ return selected;
+}
 function getMoveType(m){
  if(m.id==="hidden-power")return hiddenPowerData().type;
  const weather=document.getElementById("battle-weather").value;
- const weatherSuppressed=["attacker-ability","defender-ability"].some(id=>document.getElementById(id).value==="cloud_nine");
+ const weatherSuppressed=getEffectiveAbility("attacker")==="cloud_nine"||getEffectiveAbility("defender")==="cloud_nine";
  if(m.id==="weather-ball"&&weather!=="none"&&!weatherSuppressed)return ({sun:"TYPE_FIRE",rain:"TYPE_WATER",sand:"TYPE_ROCK",hail:"TYPE_ICE"})[weather]||m.moveData.type;
  return m.moveData.type;
 }
 function getCriticalChance(a,m,d){
  const cannotCrit=["future-sight","seismic-toss","night-shade","sonic-boom","dragon-rage","super-fang","endeavor","counter","mirror-coat","bide","psywave","guillotine","horn-drill","fissure","sheer-cold"];
- if(cannotCrit.includes(m.id)||["shell_armor","battle_armor"].includes(document.getElementById("defender-ability").value))return 0;
+ if(cannotCrit.includes(m.id)||["shell_armor","battle_armor"].includes(getEffectiveAbility("defender")))return 0;
  let stage=document.getElementById("attacker-focus-energy").checked?2:0;
  if(["karate-chop","razor-leaf","crabhammer","slash","cross-chop","aeroblast","air-cutter","sky-attack","blaze-kick","poison-tail","leaf-blade"].includes(m.id))stage++;
  const item=a.item?.itemData||{};
@@ -645,7 +654,7 @@ function getBattleTypes(pokemon,ability,side){
   if(changedType)return [changedType];
  }
  const weather=document.getElementById("battle-weather").value;
- const weatherSuppressed=["attacker-ability","defender-ability"].some(id=>document.getElementById(id).value==="cloud_nine");
+ const weatherSuppressed=getEffectiveAbility("attacker")==="cloud_nine"||getEffectiveAbility("defender")==="cloud_nine";
  if(ability==="forecast"&&pokemon.species?.id==="castform"){
   if(weatherSuppressed)return ["TYPE_NORMAL"];
   if(weather==="sun")return ["TYPE_FIRE"];
@@ -657,8 +666,8 @@ function getBattleTypes(pokemon,ability,side){
 }
 function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powerOverride=null,typeOverride=null,maxHpForDefender=null){
  const type=typeOverride||getMoveType(m),cls=getDamageClass(type);
- const attackAbility=document.getElementById("attacker-ability").value;
- const defenseAbility=document.getElementById("defender-ability").value;
+ const attackAbility=getEffectiveAbility("attacker");
+ const defenseAbility=getEffectiveAbility("defender");
  const critical=m.id!=="future-sight"&&document.getElementById("battle-critical").checked&&!["shell_armor","battle_armor"].includes(defenseAbility);
  const defenderTypes=getBattleTypes(d,defenseAbility,"defender"),attackerTypes=getBattleTypes(a,attackAbility,"attacker");
  const weather=document.getElementById("battle-weather").value;
@@ -823,9 +832,11 @@ function renderDamageResults(){
  ar.forEach(ra=>dr.forEach(rd=>rows.push({ra,rd,v:damageRange(a,d,m,ra,rd)})));if(!rows.length){out.textContent="指定した周目に該当する候補の組み合わせがありません。周目を未指定にするか、別の周目を選んでください。";return}
  const lo=Math.min(...rows.map(x=>x.v.min)),hi=Math.max(...rows.map(x=>x.v.max)),hpMin=Math.min(...rows.map(x=>x.v.hpMin)),hpMax=Math.max(...rows.map(x=>x.v.hpMax)),pct=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
  const curMin=Math.max(1,Math.floor(hpMin*pct/100)),curMax=Math.max(1,Math.floor(hpMax*pct/100)),pctMin=lo/hpMax*100,pctMax=hi/hpMin*100,remMin=Math.max(0,curMin-hi),remMax=Math.max(0,curMax-lo),ko=getKoLabel(lo,hi,curMin,curMax),v=rows[0].v;
- const warnings=[],aa=document.getElementById("attacker-ability").value,da=document.getElementById("defender-ability").value,atkStage=Number(document.getElementById("attacker-attack-stage").value),defAtkStage=Number(document.getElementById("defender-attack-stage").value),weatherSuppressed=aa==="cloud_nine"||da==="cloud_nine",receivedClass=document.getElementById("attacker-received-damage-class").value;
- if((a.speciesData?.abilities||[]).length>1&&!aa)warnings.push("攻撃側の特性が未指定です。実際の特性を選択してください。");
- if((d.speciesData?.abilities||[]).length>1&&!da)warnings.push("防御側の特性が未指定です。実際の特性を選択してください。");
+ const warnings=[],rawAa=document.getElementById("attacker-ability").value,rawDa=document.getElementById("defender-ability").value,aa=getEffectiveAbility("attacker"),da=getEffectiveAbility("defender"),atkStage=Number(document.getElementById("attacker-attack-stage").value),defAtkStage=Number(document.getElementById("defender-attack-stage").value),weatherSuppressed=aa==="cloud_nine"||da==="cloud_nine",receivedClass=document.getElementById("attacker-received-damage-class").value;
+ if((a.speciesData?.abilities||[]).length>1&&!rawAa)warnings.push("攻撃側の特性が未指定です。実際の特性を選択してください。");
+ if((d.speciesData?.abilities||[]).length>1&&!rawDa)warnings.push("防御側の特性が未指定です。実際の特性を選択してください。");
+ if(rawAa==="trace"&&(!rawDa||rawDa==="trace"))warnings.push("攻撃側のトレース：相手の特性が未指定、またはトレースのためコピーできません。");
+ if(rawDa==="trace"&&(!rawAa||rawAa==="trace"))warnings.push("防御側のトレース：相手の特性が未指定、またはトレースのためコピーできません。");
  const attackerHeldItem=a.item?.itemData||{},defenderHeldItem=d.item?.itemData||{};
  if(defenderHeldItem.holdEffect==="HOLD_EFFECT_FOCUS_BAND"&&hi>=curMin)warnings.push("防御側のきあいのハチマキ：致死ダメージ時に10%でHP1で耐える可能性があります。表示ダメージは発動前の値です。");
  if(defenderHeldItem.holdEffect==="HOLD_EFFECT_RESTORE_HP")warnings.push("防御側のオボンのみ：被弾後にHPが半分以下で生存していれば30回復します。残りHPは回復前の値です。");
