@@ -41,7 +41,9 @@ function createDamageHarness(overrides = {}) {
     "attacker-received-damage": { value: "0" },
     "attacker-received-damage-class": { value: "physical" },
     "attacker-color-change-type": { value: "" },
-    "defender-color-change-type": { value: "" }
+    "defender-color-change-type": { value: "" },
+    "attacker-traced-ability": { value: "" },
+    "defender-traced-ability": { value: "" }
   };
   for (const [id, value] of Object.entries({ ...defaults, ...overrides })) elements.set(id, { ...value });
 
