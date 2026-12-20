@@ -267,3 +267,30 @@ test("Marvel Scale increases defense when the defender has a status condition", 
   } });
   assert.ok(boosted.damage < base.damage);
 });
+
+test("Emerald immunity abilities block their matching attacks", () => {
+  const h = createDamageHarness();
+  const earthquake = { id: "earthquake", moveData: { type: "TYPE_GROUND", power: 100 } };
+  const levitate = h.calculate(earthquake, { fields: { "defender-ability": { value: "levitate" } } });
+  const explosion = { id: "explosion", moveData: { type: "TYPE_NORMAL", power: 250 } };
+  const damp = h.calculate(explosion, { fields: { "defender-ability": { value: "damp" } } });
+  const hyperVoice = { id: "hyper-voice", moveData: { type: "TYPE_NORMAL", power: 90 } };
+  const soundproof = h.calculate(hyperVoice, { fields: { "defender-ability": { value: "soundproof" } } });
+  assert.equal(levitate.damage, 0);
+  assert.equal(damp.damage, 0);
+  assert.equal(soundproof.damage, 0);
+});
+
+test("Cloud Nine suppresses rain damage modifiers", () => {
+  const h = createDamageHarness();
+  h.attacker.types = ["TYPE_GRASS"];
+  const move = { id: "solar-beam", moveData: { type: "TYPE_GRASS", power: 120 } };
+  const clear = h.calculate(move);
+  const rain = h.calculate(move, { fields: { "battle-weather": { value: "rain" } } });
+  const suppressed = h.calculate(move, { fields: {
+    "battle-weather": { value: "rain" },
+    "defender-ability": { value: "cloud_nine" }
+  } });
+  assert.ok(rain.damage < clear.damage);
+  assert.equal(suppressed.damage, clear.damage);
+});
