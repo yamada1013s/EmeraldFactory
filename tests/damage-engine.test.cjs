@@ -79,6 +79,10 @@ function createDamageHarness(overrides = {}) {
     function hiddenPowerData() { return { type: "TYPE_FIGHTING", power: 30 }; }
   `, context);
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const helperStart = html.indexOf("function capDamageForEndure(");
+  const helperEnd = html.indexOf("\\nfunction damageAtStats", helperStart);
+  assert.ok(helperStart >= 0 && helperEnd > helperStart, "Endure helper not found");
+  vm.runInContext(html.slice(helperStart, helperEnd), context);
   const start = html.indexOf("function damageAtStats(");
   const end = html.indexOf("\nfunction damageRange", start);
   assert.ok(start >= 0 && end > start, "damageAtStats function not found");
@@ -88,6 +92,7 @@ function createDamageHarness(overrides = {}) {
   const defender = { species: { id: "test-defender" }, speciesData: { weightKg: 50 }, types: ["TYPE_NORMAL"], item: { itemData: {} } };
   return {
     elements,
+    context,
     attacker,
     defender,
     calculate(move, options = {}) {
@@ -379,19 +384,34 @@ test("Psywave uses the 11 discrete Emerald random percentages", () => {
   assert.deepEqual(Array.from(values), [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150]);
 });
 
-test("Endure leaves the defender at 1 HP for normal, fixed-damage, and OHKO attacks", () => {
+test("Endure caps a total damage result at current HP minus 1", () => {
   const h = createDamageHarness();
-  const normal = { id: "strength", moveData: { type: "TYPE_NORMAL", power: 80 } };
-  const fixed = { id: "seismic-toss", moveData: { type: "TYPE_FIGHTING", power: 1 } };
-  const ohko = { id: "guillotine", moveData: { type: "TYPE_NORMAL", power: 1 } };
-  const normalDamage = h.calculate(normal, { fields: { "defender-hp-percent": { value: "10" } } });
-  const enduredNormal = h.calculate(normal, { fields: { "defender-endure": { checked: true } } });
-  const enduredFixed = h.calculate(fixed);
-  const enduredOhko = h.calculate(ohko);
-  assert.ok(normalDamage.damage >= 10);
-  assert.equal(enduredNormal.damage, 9);
-  assert.equal(enduredFixed.damage, 9);
-  assert.equal(enduredOhko.damage, 9);
+  h.elements.get("defender-endure").checked = true;
+  assert.equal(h.context.capDamageForEndure(50, 10), 9);
+  assert.equal(h.context.capDamageForEndure(10, 10), 9);
+  assert.equal(h.context.capDamageForEndure(8, 10), 8);
+  assert.equal(h.context.capDamageForEndure(10, 1), 0);
+});
+
+ 
+test("Endure caps the sum of all hits, not each hit independently", () => {
+  const h = createDamageHarness();
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const start = html.indexOf("function damageRange(");
+  const end = html.indexOf("\\nfunction formatDamagePercent", start);
+  assert.ok(start >= 0 && end > start, "damageRange function not found");
+  h.context.calculateRentalStatsRange = () => ({
+    minStats: { hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100 },
+    maxStats: { hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100 }
+  });
+  h.context.movePowerSequences = () => [[null, null]];
+  h.context.damageAtStats = () => ({ damage: 10, effectiveness: 1, stab: false, cls: "physical" });
+  h.elements.get("defender-endure").checked = true;
+  h.elements.get("defender-hp-percent").value = "10";
+  vm.runInContext(html.slice(start, end), h.context);
+  const result = h.context.damageRange({}, {}, { id: "double-slap", moveData: { type: "TYPE_NORMAL", power: 15 } }, 1, 1);
+  assert.equal(result.min, 9);
+  assert.equal(result.max, 9);
 });
 
 test("Future Sight applies the impact-time random modifier but ignores type effectiveness and STAB", () => {
