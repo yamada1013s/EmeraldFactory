@@ -65,7 +65,7 @@ function createDamageHarness(overrides = {}) {
       const selected = document.getElementById(side + "-ability").value;
       if (selected === "trace") {
         const opponent = side === "attacker" ? "defender" : "attacker";
-        const copied = document.getElementById(opponent + "-ability").value;
+        const copied = document.getElementById(side + "-traced-ability").value;
         if (copied && copied !== "trace") return copied;
       }
       return selected;
