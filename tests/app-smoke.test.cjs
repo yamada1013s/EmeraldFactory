@@ -132,6 +132,26 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
     assert.equal(loadedParty.weather, "rain");
     assert.equal(loadedParty.reflect, true);
     assert.equal(loadedParty.attackStage, "2");
+
+    const abilityChecks = await page.evaluate(() => {
+      const attackerAbility = document.getElementById("attacker-ability");
+      const defenderAbility = document.getElementById("defender-ability");
+      attackerAbility.add(new Option("トレース", "trace"));
+      defenderAbility.add(new Option("ちからもち", "huge_power"));
+      attackerAbility.value = "trace";
+      defenderAbility.value = "huge_power";
+      document.getElementById("defender-color-change-type").value = "TYPE_FIRE";
+      return {
+        traced: getEffectiveAbility("attacker"),
+        changedType: getBattleTypes(
+          { species: { id: "kecleon" }, speciesData: { types: ["TYPE_NORMAL"] } },
+          "color_change",
+          "defender"
+        )
+      };
+    });
+    assert.equal(abilityChecks.traced, "huge_power");
+    assert.deepEqual(abilityChecks.changedType, ["TYPE_FIRE"]);
     assert.deepEqual(pageErrors, []);
   } finally {
     if (browser) await browser.close();
