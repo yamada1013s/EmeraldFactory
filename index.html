@@ -760,8 +760,8 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
   // 第三世代：floor(現在HP × 48 / 最大HP) の値で威力を決定
   power=getFlailReversalPower(currentHp,maxHpForAbility);
  }
- if(m.id==="return")power=Math.floor(Math.max(0,Math.min(255,Number(document.getElementById().value)||0))*10/25);
- if(m.id==="frustration")power=Math.floor((255-Math.max(0,Math.min(255,Number(document.getElementById().value)||0)))*10/25);
+ if(m.id==="return")power=0;
+ if(m.id==="frustration")power=102;
  if(m.id==="fury-cutter"||m.id==="rollout"||m.id==="ice-ball"){
   const count=Math.max(1,Math.min(5,Number(document.getElementById("attacker-move-chain-count").value)||1));
   power=m.id==="fury-cutter"?Math.min(160,m.moveData.power*Math.pow(2,count-1)):m.moveData.power*Math.pow(2,count-1);
