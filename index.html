@@ -185,7 +185,7 @@ body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
  <div id="damage" class="hidden">
 <h2>ダメージ計算</h2><p class="notice">攻撃側・防御側それぞれのレンタルセットと条件を指定します。対戦回数を入力すると、該当する周目の候補に絞り込みます。</p>
 <div class="tabs" id="battle-level-tabs" style="margin:12px 0"><button class="active" data-battle-level="Lv.50">Lv.50</button><button data-battle-level="オープンレベル">オープンレベル</button></div>
-<div class="battle-top-controls"><div class="swap-controls"><button type="button" id="swap-battle-sides">⇄ 選択中の1匹を入れ替え</button></div><section class="detail-box weather-box"><strong>天候</strong><select id="battle-weather"><option value="none">なし</option><option value="sun">ひざしがつよい</option><option value="rain">あめ</option><option value="sand">すなあらし</option><option value="hail">あられ</option></select><label><input id="battle-mud-sport" type="checkbox"> どろあそび</label><label><input id="battle-water-sport" type="checkbox"> みずあそび</label></section><section class="detail-box battle-count-box"><strong>対戦回数</strong><select id="battle-round"><option value="">周目 未指定</option><option value="1">1周目</option><option value="2">2周目</option><option value="3">3周目</option><option value="4">4周目</option><option value="5">5周目</option><option value="6">6周目</option><option value="7">7周目</option><option value="8">8周目以降</option></select><select id="battle-match"><option value="">回戦 未指定</option><option value="1">1回戦</option><option value="2">2回戦</option><option value="3">3回戦</option><option value="4">4回戦</option><option value="5">5回戦</option><option value="6">6回戦</option><option value="7">7回戦</option></select></section></div>
+<div class="battle-top-controls"><div class="swap-controls"><button type="button" id="swap-battle-sides">⇄ 選択中の1匹を入れ替え</button></div><section class="detail-box weather-box"><strong>天候</strong><select id="battle-weather"><option value="none">なし</option><option value="sun">ひざしがつよい</option><option value="rain">あめ</option><option value="sand">すなあらし</option><option value="hail">あられ</option></select><label><input id="battle-mud-sport" type="checkbox"> どろあそび</label><label><input id="battle-water-sport" type="checkbox"> みずあそび</label></section><section class="detail-box battle-count-box"><strong>対戦回数</strong><select id="battle-round"><option value="">周目 未指定</option><option value="1">1周目</option><option value="2">2周目</option><option value="3">3周目</option><option value="4">4周目</option><option value="5">5周目</option><option value="6">6周目</option><option value="7">7周目</option><option value="8">8周目以降</option></select><label>レンタル・交換回数（初回レンタル含む）<input id="battle-rental-count" type="number" min="0" max="999" step="1" value="1" inputmode="numeric" style="width:6em"></label><select id="battle-match"><option value="">回戦 未指定</option><option value="1">1回戦</option><option value="2">2回戦</option><option value="3">3回戦</option><option value="4">4回戦</option><option value="5">5回戦</option><option value="6">6回戦</option><option value="7">7回戦</option></select></section></div>
 <div class="party-manager detail-box"><strong>パーティ登録</strong><div class="party-manager-controls"><select id="saved-party-list"><option value="">保存済みパーティ</option></select><button type="button" id="save-party">現在のパーティを登録</button><button type="button" id="load-party">呼び出す</button><button type="button" id="delete-party">削除</button></div><small>登録したパーティは、このブラウザに保存されます。</small></div>
 <div class="detail-grid battle-sides">
 <section class="detail-box battle-side"><h3>⚔ 攻撃側</h3><div class="party-slots" id="attacker-party-slots"><button type="button" class="active" data-party-side="attacker" data-party-slot="0">1体目</button><button type="button" data-party-side="attacker" data-party-slot="1">2体目</button><button type="button" data-party-side="attacker" data-party-slot="2">3体目</button></div><button type="button" class="party-reset-button" id="reset-attacker-party">自分のパーティをリセット</button><div class="battle-pokemon"><div class="battle-image-wrap"><img id="attacker-image" alt="攻撃側ポケモン" hidden><span id="attacker-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<br><input id="attacker-species" list="attacker-species-list" placeholder="例：カビゴン" autocomplete="off" style="width:100%"><datalist id="attacker-species-list"></datalist></label></div></div>
@@ -452,13 +452,13 @@ let searchLevelMode="Lv.50";
 let battleLevelMode="Lv.50";
 function rentalsForBattle(side){
  const typed=document.getElementById(side+"-species").value.trim().toLowerCase();
- const rank=selectedBattleRank();
+ const ranks=selectedBattleRanks();
  if(!typed)return [];
  return dataset.filter(x=>{
   const name=(x.species?.ja||"").toLowerCase(),id=(x.species?.id||"").toLowerCase();
   return (name.includes(typed)||id.includes(typed))&&
    (x.levelModes||[]).includes(battleLevelMode)&&
-   (!rank||(x.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&v.rank===rank));
+   (!ranks||(x.ranks||[]).some(rank=>ranks.includes(rank)));
  });
 }
 function fillBattleSpecies(side){
@@ -473,12 +473,17 @@ function fillBattleSpecies(side){
 }
 function fillBattleSets(side){
  const select=document.getElementById(side+"-set");
+ const previous=select.value;
  const matches=rentalsForBattle(side);
+ const selectedRanks=selectedBattleRanks(),baseRank=selectedBattleRank();
  select.innerHTML=matches.map(x=>{
   const moves=(x.moves||[]).map(m=>m.ja||m.id).join("・");
-  return '<option value="'+x.sourceIndex+'">'+(x.item?.ja||'道具なし')+' ／ '+(x.nature?.ja||'性格不明')+' ／ '+moves+'</option>';
+  const labels=selectedRanks?(x.ranks||[]).filter(n=>selectedRanks.includes(n)).map(n=>n===baseRank?"通常枠":"上位枠"):[];
+  const rankLabel=labels.length?" ["+[...new Set(labels)].join("・")+"]":"";
+  return '<option value="'+x.sourceIndex+'">'+rankLabel+(x.item?.ja||'道具なし')+' ／ '+(x.nature?.ja||'性格不明')+' ／ '+moves+'</option>';
  }).join("");
  if(!matches.length)select.innerHTML='<option value="">該当セットなし</option>';
+ else if(matches.some(x=>String(x.sourceIndex)===String(previous)))select.value=previous;
  showBattleInfo(side);
 }
 function updateTracedAbilitySelector(side){
@@ -509,7 +514,7 @@ function showBattleInfo(side){
    return (name.includes(typed)||id.includes(typed))&&(x.levelModes||[]).includes(battleLevelMode);
   });
   target.textContent=available
-   ?"指定した周目に該当するレンタルセットがありません。周目を変更するか、未指定にしてください。"
+   ?"指定した周目・交換回数に該当するレンタルセットがありません。条件を変更するか、周目を未指定にしてください。"
    :"このレベル区分では該当するポケモンをレンタルできません。候補一覧から選び直してください。";
   return
  }
@@ -517,14 +522,17 @@ function showBattleInfo(side){
  const moves=(rental.moves||[]).map(m=>m.ja||m.id).join("／");
  const types=[...new Set(rental.speciesData?.typeNames||[])].join("・")||"不明";
  const abilities=(rental.speciesData?.abilities||[]).map(a=>ABILITY_NAMES_JA[a.id]||a.name||a.id).join("・")||"不明";
- const rank=selectedBattleRank();
- const availableRanks=(rental.ranks||[]).filter(r=>(rental.ivRangeByRank||[]).some(v=>v.levelMode===battleLevelMode&&v.rank===r));
- let statsText='<p class="notice">対戦回数が未指定のため、実数値は複数の候補を含みます。</p>';
- if(rank&&availableRanks.includes(rank)){
-  try{
-   const stats=calculateRentalStatsRange(rental,battleLevelMode,rank);
-   statsText='<p>実数値（最低～最高）：HP '+stats.statRanges.hp.min+'～'+stats.statRanges.hp.max+' ／ 攻撃 '+stats.statRanges.attack.min+'～'+stats.statRanges.attack.max+' ／ 防御 '+stats.statRanges.defense.min+'～'+stats.statRanges.defense.max+' ／ 特攻 '+stats.statRanges.spAttack.min+'～'+stats.statRanges.spAttack.max+' ／ 特防 '+stats.statRanges.spDefense.min+'～'+stats.statRanges.spDefense.max+' ／ 素早さ '+stats.statRanges.speed.min+'～'+stats.statRanges.speed.max+'</p>';
-  }catch(e){statsText='<p>実数値を表示できません。</p>'}
+ const baseRank=selectedBattleRank(),selectedRanks=selectedBattleRanks();
+ const availableRanks=(rental.ranks||[]).filter(r=>(!selectedRanks||selectedRanks.includes(r))&&(()=>{try{getRentalIvRange(rental,battleLevelMode,r);return true}catch(e){return false}})());
+ let statsText='<p class="notice">周目が未指定のため、実数値は複数の候補を含みます。</p>';
+ if(baseRank&&availableRanks.length){
+  statsText=availableRanks.map(r=>{
+   try{
+    const stats=calculateRentalStatsRange(rental,battleLevelMode,r);
+    const label=r===baseRank?"通常枠":"上位枠";
+    return '<p><strong>'+label+'（ランク'+r+'）実数値：</strong>HP '+stats.statRanges.hp.min+'～'+stats.statRanges.hp.max+' ／ 攻撃 '+stats.statRanges.attack.min+'～'+stats.statRanges.attack.max+' ／ 防御 '+stats.statRanges.defense.min+'～'+stats.statRanges.defense.max+' ／ 特攻 '+stats.statRanges.spAttack.min+'～'+stats.statRanges.spAttack.max+' ／ 特防 '+stats.statRanges.spDefense.min+'～'+stats.statRanges.spDefense.max+' ／ 素早さ '+stats.statRanges.speed.min+'～'+stats.statRanges.speed.max+'</p>';
+   }catch(e){return '<p>ランク'+r+'の実数値を表示できません。</p>'}
+  }).join("");
  }
  showBattlePokemonImage(side,rental);
  const abilityTips=(rental.speciesData?.abilities||[]).map(a=>{const name=ABILITY_NAMES_JA[a.id]||a.name||a.id,tip=ABILITY_DESCRIPTIONS_JA[a.id]||"説明未登録";return '<span class="ability-tip" title="'+esc(tip)+'">✦ '+esc(name)+'</span>'}).join("・")||"不明";
@@ -610,7 +618,32 @@ async function showBattlePokemonImage(side,rental){
  }catch(e){placeholder.textContent="画像なし"}
 }
 function selectedBattleRank(){const value=document.getElementById("battle-round")?.value;return value?Math.min(Number(value),8):null}
-function damageRankList(r,requiredIvs=null){const rank=selectedBattleRank();return (r.ranks||[]).filter(n=>{if(rank&&n!==rank)return false;const range=(r.ivRangeByRank||[]).find(v=>v.levelMode===battleLevelMode&&v.rank===n);return !!range&&(!requiredIvs||requiredIvs.every(iv=>iv>=range.min&&iv<=range.max))})}
+function strongerRentalSlots(){
+ const value=document.getElementById("battle-rental-count")?.value;
+ const count=value===""?0:Number(value);
+ if(!Number.isFinite(count)||count<15)return 0;
+ if(count<22)return 1;
+ if(count<29)return 2;
+ if(count<36)return 3;
+ if(count<43)return 4;
+ return 5;
+}
+function selectedBattleRanks(){
+ const rank=selectedBattleRank();
+ if(!rank)return null;
+ const ranks=[rank];
+ if(rank<8&&strongerRentalSlots()>0)ranks.push(rank+1);
+ return ranks;
+}
+function damageRankList(r,requiredIvs=null){
+ const ranks=selectedBattleRanks();
+ return (r.ranks||[]).filter(n=>{
+  if(ranks&&!ranks.includes(n))return false;
+  let range;
+  try{range=getRentalIvRange(r,battleLevelMode,n)}catch(e){return false}
+  return !requiredIvs||requiredIvs.every(iv=>iv>=range.min&&iv<=range.max);
+ });
+}
 function getPsywaveRollPercents(){return Array.from({length:11},(_,i)=>50+i*10)}
 function movePowerSequences(m){
  if(m.id==="magnitude")return [[10],[30],[50],[70],[90],[110],[150]];
@@ -921,8 +954,8 @@ function capturePartySlot(side){
  battleTeams[side][activePartySlot[side]]=slot;
 }
 function saveActivePartySlots(){capturePartySlot("attacker");capturePartySlot("defender")}
-function captureBattleConditions(){return {levelMode:battleLevelMode,round:document.getElementById("battle-round").value,match:document.getElementById("battle-match").value,weather:document.getElementById("battle-weather").value,mudSport:document.getElementById("battle-mud-sport").checked,waterSport:document.getElementById("battle-water-sport").checked,reflect:document.getElementById("battle-reflect").checked,lightScreen:document.getElementById("battle-light-screen").checked,critical:document.getElementById("battle-critical").checked}}
-function restoreBattleConditions(state){if(!state)return;if(state.levelMode==="Lv.50"||state.levelMode==="オープンレベル"){battleLevelMode=state.levelMode;document.querySelectorAll("[data-battle-level]").forEach(b=>b.classList.toggle("active",b.dataset.battleLevel===battleLevelMode))}document.getElementById("battle-round").value=state.round||"";document.getElementById("battle-match").value=state.match||"";document.getElementById("battle-weather").value=state.weather||"none";document.getElementById("battle-mud-sport").checked=!!state.mudSport;document.getElementById("battle-water-sport").checked=!!state.waterSport;document.getElementById("battle-reflect").checked=!!state.reflect;document.getElementById("battle-light-screen").checked=!!state.lightScreen;document.getElementById("battle-critical").checked=!!state.critical}
+function captureBattleConditions(){return {levelMode:battleLevelMode,round:document.getElementById("battle-round").value,match:document.getElementById("battle-match").value,rentalCount:document.getElementById("battle-rental-count").value,weather:document.getElementById("battle-weather").value,mudSport:document.getElementById("battle-mud-sport").checked,waterSport:document.getElementById("battle-water-sport").checked,reflect:document.getElementById("battle-reflect").checked,lightScreen:document.getElementById("battle-light-screen").checked,critical:document.getElementById("battle-critical").checked}}
+function restoreBattleConditions(state){if(!state)return;if(state.levelMode==="Lv.50"||state.levelMode==="オープンレベル"){battleLevelMode=state.levelMode;document.querySelectorAll("[data-battle-level]").forEach(b=>b.classList.toggle("active",b.dataset.battleLevel===battleLevelMode))}document.getElementById("battle-round").value=state.round||"";document.getElementById("battle-match").value=state.match||"";document.getElementById("battle-rental-count").value=state.rentalCount??"1";document.getElementById("battle-weather").value=state.weather||"none";document.getElementById("battle-mud-sport").checked=!!state.mudSport;document.getElementById("battle-water-sport").checked=!!state.waterSport;document.getElementById("battle-reflect").checked=!!state.reflect;document.getElementById("battle-light-screen").checked=!!state.lightScreen;document.getElementById("battle-critical").checked=!!state.critical}
 function saveWorkingPartyState(){try{localStorage.setItem(WORKING_PARTY_KEY,JSON.stringify({battleTeams,activePartySlot,battleConditions:captureBattleConditions()}))}catch(e){console.warn("パーティの自動保存に失敗しました",e)}}
 function updatePartySlotButtons(){document.querySelectorAll("[data-party-side][data-party-slot]").forEach(b=>b.classList.toggle("active",Number(b.dataset.partySlot)===activePartySlot[b.dataset.partySide]))}
 function applyPartySlot(side){
@@ -1005,7 +1038,7 @@ document.getElementById(side+"-set").addEventListener("change",()=>{showBattleIn
   document.getElementById(side+"-ability").addEventListener("change",()=>{capturePartySlot(side);saveWorkingPartyState();renderDamageResults()});
   fillBattleSpecies(side);
  });
- ["battle-round","battle-match"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{["attacker","defender"].forEach(side=>fillBattleSets(side));fillBattleMoveOptions();renderDamageResults();saveWorkingPartyState()}));
+ ["battle-round","battle-match","battle-rental-count"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{["attacker","defender"].forEach(side=>fillBattleSets(side));fillBattleMoveOptions();renderDamageResults();saveWorkingPartyState()}));
  document.getElementById("battle-move").addEventListener("change",()=>{showBattleMoveInfo();renderDamageResults()});
  fillBattleMoveOptions();
  populateStageSelectors();
