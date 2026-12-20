@@ -45,3 +45,17 @@ test("Emerald base damage regression: level 50, 100 attack, 100 defense, 100 pow
   })`, context);
   assert.equal(result, 46);
 });
+
+test("Rental data references only registered move and item records", () => {
+  const root = path.join(__dirname, "..");
+  const rentals = Object.values(JSON.parse(fs.readFileSync(path.join(root, "data/factory-rentals-ja-with-items.json"), "utf8")));
+  const moves = JSON.parse(fs.readFileSync(path.join(root, "data/moves-data-ja.json"), "utf8"));
+  const items = JSON.parse(fs.readFileSync(path.join(root, "data/items-data-ja.json"), "utf8"));
+  assert.equal(rentals.length, 882);
+  for (const rental of rentals) {
+    for (const move of rental.moves || []) {
+      if (move.id !== "none") assert.ok(moves[move.id], `Missing move data: ${move.id}`);
+    }
+    if (rental.item?.id) assert.ok(items[rental.item.id], `Missing item data: ${rental.item.id}`);
+  }
+});
