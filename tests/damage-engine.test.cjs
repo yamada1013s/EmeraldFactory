@@ -1,0 +1,177 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const path = require("node:path");
+
+function createDamageHarness(overrides = {}) {
+  const root = path.join(__dirname, "..");
+  const elements = new Map();
+  const defaults = {
+    "attacker-ability": { value: "" },
+    "defender-ability": { value: "" },
+    "battle-critical": { checked: false },
+    "battle-weather": { value: "none" },
+    "attacker-status": { value: "none" },
+    "defender-status": { value: "none" },
+    "attacker-attack-stage": { value: "0" },
+    "attacker-spattack-stage": { value: "0" },
+    "defender-defense-stage": { value: "0" },
+    "defender-spdefense-stage": { value: "0" },
+    "attacker-hp-percent": { value: "100" },
+    "defender-hp-percent": { value: "100" },
+    "defender-foresight": { checked: false },
+    "battle-reflect": { checked: false },
+    "battle-light-screen": { checked: false },
+    "attacker-flash-fire-boost": { checked: false },
+    "battle-mud-sport": { checked: false },
+    "battle-water-sport": { checked: false },
+    "attacker-happiness": { value: "255" },
+    "attacker-move-chain-count": { value: "1" },
+    "attacker-stockpile-count": { value: "0" },
+    "attacker-was-hit": { checked: false },
+    "attacker-defense-curl": { checked: false },
+    "attacker-charged-up": { checked: false },
+    "attacker-helping-hand": { checked: false },
+    "defender-switching": { checked: false },
+    "defender-minimized": { checked: false },
+    "defender-airborne": { checked: false },
+    "defender-underground": { checked: false },
+    "defender-underwater": { checked: false },
+    "attacker-received-damage": { value: "0" },
+    "attacker-received-damage-class": { value: "physical" }
+  };
+  for (const [id, value] of Object.entries({ ...defaults, ...overrides })) elements.set(id, { ...value });
+
+  const context = {
+    window: {},
+    document: {
+      getElementById(id) {
+        if (!elements.has(id)) elements.set(id, { value: "", checked: false });
+        return elements.get(id);
+      }
+    }
+  };
+  vm.createContext(context);
+  vm.runInContext(fs.readFileSync(path.join(root, "js/damage-calculator.js"), "utf8"), context);
+  vm.runInContext(`
+    var battleLevelMode = "Lv.50";
+    function getMoveType(move) { return move.moveData.type; }
+    function getBattleTypes(pokemon) { return pokemon.types || []; }
+    function hiddenPowerData() { return { type: "TYPE_FIGHTING", power: 30 }; }
+  `, context);
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const start = html.indexOf("function damageAtStats(");
+  const end = html.indexOf("\\nfunction damageRange", start);
+  assert.ok(start >= 0 && end > start, "damageAtStats function not found");
+  vm.runInContext(html.slice(start, end), context, { filename: "index.html damageAtStats" });
+
+  const attacker = { species: { id: "test-attacker" }, speciesData: {}, types: ["TYPE_NORMAL"], item: { itemData: {} } };
+  const defender = { species: { id: "test-defender" }, speciesData: { weightKg: 50 }, types: ["TYPE_NORMAL"], item: { itemData: {} } };
+  return {
+    elements,
+    attacker,
+    defender,
+    calculate(move, options = {}) {
+      Object.assign(attacker, options.attacker || {});
+      Object.assign(defender, options.defender || {});
+      for (const [id, value] of Object.entries(options.fields || {})) {
+        const el = elements.get(id) || { value: "", checked: false };
+        Object.assign(el, value);
+        elements.set(id, el);
+      }
+      return context.damageAtStats(
+        attacker, defender, move,
+        options.attack ?? 100, options.defense ?? 100,
+        options.randomPercent ?? 100,
+        options.maxHpForAbility ?? 100,
+        options.powerOverride ?? null,
+        options.typeOverride ?? null,
+        options.maxHpForDefender ?? 100
+      );
+    }
+  };
+}
+
+test("Frozen attacker can still use Flame Wheel, but not an ordinary attack", () => {
+  const h = createDamageHarness();
+  h.attacker.types = ["TYPE_FIRE"];
+  h.defender.types = ["TYPE_GRASS"];
+  const flameWheel = h.calculate({ id: "flame-wheel", moveData: { type: "TYPE_FIRE", power: 60 } }, {
+    fields: { "attacker-status": { value: "freeze" } }
+  });
+  const ember = h.calculate({ id: "ember", moveData: { type: "TYPE_FIRE", power: 40 } }, {
+    fields: { "attacker-status": { value: "freeze" } }
+  });
+  assert.ok(flameWheel.damage > 0);
+  assert.equal(ember.damage, 0);
+});
+
+test("Brick Break ignores Reflect in Emerald", () => {
+  const h = createDamageHarness();
+  const move = { id: "brick-break", moveData: { type: "TYPE_FIGHTING", power: 75 } };
+  const normal = h.calculate(move);
+  const reflected = h.calculate(move, { fields: { "battle-reflect": { checked: true } } });
+  assert.equal(reflected.damage, normal.damage);
+});
+
+test("Wonder Guard blocks neutral damage but permits super-effective damage", () => {
+  const h = createDamageHarness();
+  h.attacker.types = ["TYPE_FIRE"];
+  h.defender.types = ["TYPE_NORMAL"];
+  const move = { id: "flamethrower", moveData: { type: "TYPE_FIRE", power: 95 } };
+  const neutral = h.calculate(move, { fields: { "defender-ability": { value: "wonder_guard" } } });
+  h.defender.types = ["TYPE_GRASS"];
+  const superEffective = h.calculate(move, { fields: { "defender-ability": { value: "wonder_guard" } } });
+  assert.equal(neutral.damage, 0);
+  assert.ok(superEffective.damage > 0);
+});
+
+test("Sturdy blocks OHKO moves in Emerald", () => {
+  const h = createDamageHarness();
+  const move = { id: "guillotine", moveData: { type: "TYPE_NORMAL", power: 1 } };
+  const normal = h.calculate(move);
+  const sturdy = h.calculate(move, { fields: { "defender-ability": { value: "sturdy" } } });
+  assert.equal(normal.damage, 100);
+  assert.equal(sturdy.damage, 0);
+});
+
+test("Counter requires physical damage and returns twice the entered damage", () => {
+  const h = createDamageHarness();
+  const move = { id: "counter", moveData: { type: "TYPE_FIGHTING", power: 1 } };
+  const invalid = h.calculate(move, { fields: {
+    "attacker-received-damage": { value: "35" },
+    "attacker-received-damage-class": { value: "special" }
+  } });
+  const valid = h.calculate(move, { fields: { "attacker-received-damage-class": { value: "physical" } } });
+  assert.equal(invalid.damage, 0);
+  assert.equal(valid.damage, 70);
+});
+
+test("Psywave uses Emerald's 50%-to-150% damage endpoints", () => {
+  const h = createDamageHarness();
+  const move = { id: "psywave", moveData: { type: "TYPE_PSYCHIC", power: 1 } };
+  const low = h.calculate(move, { randomPercent: 50 });
+  const high = h.calculate(move, { randomPercent: 150 });
+  assert.equal(low.damage, 25);
+  assert.equal(high.damage, 75);
+});
+
+test("Facade doubles for poison but not for sleep", () => {
+  const h = createDamageHarness();
+  const move = { id: "facade", moveData: { type: "TYPE_NORMAL", power: 70 } };
+  const normal = h.calculate(move);
+  const poison = h.calculate(move, { fields: { "attacker-status": { value: "poison" } } });
+  const sleep = h.calculate(move, { fields: { "attacker-status": { value: "sleep" } } });
+  assert.ok(poison.damage > normal.damage);
+  assert.equal(sleep.damage, 0);
+});
+
+test("Solar Beam is weakened by rain", () => {
+  const h = createDamageHarness();
+  h.attacker.types = ["TYPE_GRASS"];
+  const move = { id: "solar-beam", moveData: { type: "TYPE_GRASS", power: 120 } };
+  const sunless = h.calculate(move);
+  const rain = h.calculate(move, { fields: { "battle-weather": { value: "rain" } } });
+  assert.ok(rain.damage < sunless.damage);
+});
