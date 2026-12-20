@@ -79,6 +79,7 @@ function createCalculator(overrides = {}) {
     battleLevelMode: "Lv.50",
     TYPE_CHART: chart,
     TYPE_CHART_ORDER: order,
+    getEffectiveAbility: side => document.getElementById(side + "-ability").value,
     getMoveType: move => move.moveData.type,
     getDamageClass: type => ["TYPE_NORMAL", "TYPE_FIGHTING", "TYPE_GHOST", "TYPE_BUG", "TYPE_ROCK"].includes(type) ? "physical" : "special",
     getBattleTypes: pokemon => pokemon.speciesData.types,
