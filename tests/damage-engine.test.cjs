@@ -341,3 +341,30 @@ test("Trace copies the opponent's selected ability for damage calculation", () =
   } });
   assert.ok(traced.damage > base.damage);
 });
+
+test("Return and Frustration use the correct happiness-based power", () => {
+  const h = createDamageHarness();
+  const ret = { id: "return", moveData: { type: "TYPE_NORMAL", power: 1 } };
+  const frustration = { id: "frustration", moveData: { type: "TYPE_NORMAL", power: 1 } };
+  const happyReturn = h.calculate(ret, { fields: { "attacker-happiness": { value: "255" } } });
+  const unhappyReturn = h.calculate(ret, { fields: { "attacker-happiness": { value: "0" } } });
+  const happyFrustration = h.calculate(frustration, { fields: { "attacker-happiness": { value: "255" } } });
+  const unhappyFrustration = h.calculate(frustration, { fields: { "attacker-happiness": { value: "0" } } });
+  assert.ok(happyReturn.damage > unhappyReturn.damage);
+  assert.equal(unhappyReturn.damage, 0);
+  assert.equal(happyFrustration.damage, 0);
+  assert.ok(unhappyFrustration.damage > happyFrustration.damage);
+});
+
+test("Eruption and Spit Up use current HP and Stockpile count", () => {
+  const h = createDamageHarness();
+  const eruption = { id: "eruption", moveData: { type: "TYPE_FIRE", power: 150 } };
+  const full = h.calculate(eruption, { fields: { "attacker-hp-percent": { value: "100" } } });
+  const half = h.calculate(eruption, { fields: { "attacker-hp-percent": { value: "50" } } });
+  const spitUp = { id: "spit-up", moveData: { type: "TYPE_NORMAL", power: 1 } };
+  const noStockpile = h.calculate(spitUp, { fields: { "attacker-stockpile-count": { value: "0" } } });
+  const threeStockpiles = h.calculate(spitUp, { fields: { "attacker-stockpile-count": { value: "3" } } });
+  assert.ok(full.damage > half.damage);
+  assert.equal(noStockpile.damage, 0);
+  assert.ok(threeStockpiles.damage > noStockpile.damage);
+});
