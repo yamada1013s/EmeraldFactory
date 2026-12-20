@@ -86,10 +86,10 @@ function createCalculator(overrides = {}) {
 function calculate({ type = "TYPE_NORMAL", power = 100, attackerTypes = [],
   defenderTypes = [], overrides = {}, moveId = "test-move", roll = 100,
   ability = null } = {}) {
+  if (ability) overrides["defender-ability"] = ability;
   const fn = createCalculator(overrides);
   const a = { species: { id: "test-attacker" }, speciesData: { types: attackerTypes }, item: null };
   const d = { species: { id: "test-defender" }, speciesData: { types: defenderTypes }, item: null };
-  if (ability) overrides["defender-ability"] = ability;
   const result = fn(a, d, { id: moveId, moveData: { type, power } },
     100, 100, roll, 100, null, null, 100);
   return result.damage;
