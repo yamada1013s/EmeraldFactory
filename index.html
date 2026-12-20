@@ -601,7 +601,7 @@ function movePowerSequences(m){
  if(m.id==="triple-kick"){const n=Math.max(1,Math.min(3,Number(document.getElementById("attacker-move-chain-count").value)||1));return [[10,20,30].slice(0,n)];}
  const twoHit=["double-kick","twineedle","bonemerang"];
  if(twoHit.includes(m.id))return [Array(2).fill(m.moveData.power)];
- const variableMulti=["double-slap","comet-punch","fury-attack","fury-swipes","pin-missile","spike-cannon","bullet-seed"];
+ const variableMulti=["double-slap","comet-punch","fury-attack","fury-swipes","pin-missile","spike-cannon","bullet-seed","icicle-spear","rock-blast"];
  if(variableMulti.includes(m.id)){const n=Math.max(2,Math.min(5,Number(document.getElementById("attacker-move-chain-count").value)||2));return [Array(n).fill(m.moveData.power)];}
  return [[null]];
 }
