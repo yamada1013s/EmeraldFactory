@@ -110,10 +110,19 @@ const NATURE_EFFECTS = {
 // ランク・レベルモードから個体値範囲を取得
 function getRentalIvRange(rental, levelMode, rank) {
 
-    const range = rental.ivRangeByRank.find(item =>
+    let range = (rental.ivRangeByRank || []).find(item =>
         item.levelMode === levelMode &&
         item.rank === rank
     );
+
+    // Lv.50の一部上位レンタルセットでは、セットの出現ランクと
+    // 個体値ランクが別管理のため、同じランクのOpen Level側のIV範囲を共用する。
+    if (!range && levelMode === "Lv.50") {
+        range = (rental.ivRangeByRank || []).find(item =>
+            item.levelMode === "オープンレベル" &&
+            item.rank === rank
+        );
+    }
 
     if (!range) {
         throw new Error("指定されたランクの個体値データがありません。");
