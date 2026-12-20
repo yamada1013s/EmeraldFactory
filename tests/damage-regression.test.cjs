@@ -79,3 +79,14 @@ test("Emerald Hidden Power uses the six IV bits and third-generation power formu
   assert.equal(max.power, 70);
   assert.throws(() => context.window.calculateHiddenPowerFromIVs([31, 31]), /6項目/);
 });
+
+test("Rental move damage classes match Emerald's type-based physical/special split", () => {
+  const context = loadBrowserScript("js/damage-calculator.js");
+  const root = path.join(__dirname, "..");
+  const moves = JSON.parse(fs.readFileSync(path.join(root, "data/moves-data-ja.json"), "utf8"));
+  for (const move of Object.values(moves)) {
+    if (move.damageClass === "status") continue;
+    const expected = vm.runInContext(`getDamageClass(${JSON.stringify(move.type)})`, context);
+    assert.equal(move.damageClass, expected, `Damage class mismatch: ${move.id}`);
+  }
+});
