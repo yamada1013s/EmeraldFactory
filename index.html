@@ -930,8 +930,8 @@ function initializePartySystem(){
  document.getElementById("reset-defender-party").addEventListener("click",()=>resetParty("defender"));
  ["attacker","defender"].forEach(side=>{
   const ids=[side+"-species",side+"-set",side+"-ability",side+"-attack-stage",side+"-defense-stage",side+"-spattack-stage",side+"-spdefense-stage",side+"-speed-stage",side+"-status"];
-  if(side==="defender")ids.push("defender-hp-percent");
-   if(side==="attacker")ids.push("attacker-hp-percent","attacker-flash-fire-boost");
+  if(side==="defender")ids.push("defender-hp-percent","defender-switching","defender-airborne","defender-underground","defender-underwater","defender-minimized","defender-foresight");
+   if(side==="attacker")ids.push("attacker-hp-percent","attacker-flash-fire-boost","attacker-happiness","attacker-move-chain-count","attacker-received-damage","attacker-received-damage-class","attacker-stockpile-count","attacker-was-hit","attacker-defense-curl","attacker-charged-up","attacker-helping-hand","attacker-focus-energy","attacker-iv-hp","attacker-iv-attack","attacker-iv-defense","attacker-iv-speed","attacker-iv-spattack","attacker-iv-spdefense");
   ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("change",()=>{capturePartySlot(side);saveWorkingPartyState()});el.addEventListener("input",()=>{capturePartySlot(side);saveWorkingPartyState()})});
  });
  document.getElementById("battle-move").addEventListener("change",()=>{capturePartySlot("attacker");saveWorkingPartyState()});
