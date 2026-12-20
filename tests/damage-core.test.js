@@ -153,7 +153,7 @@ test("アイスボールは連続回数に応じて威力が倍増", () => {
 });
 
 
-test("こおり状態でもフレアドライブではなく、ほのおのうずではなく、かえんぐるま・せいなるほのおは攻撃できる", () => {
+test("こおり状態でもかえんぐるま・せいなるほのおは攻撃できる", () => {
   assert.ok(calculate({ type: "TYPE_FIRE", moveId: "flame-wheel",
     overrides: { "attacker-status": "freeze" } }) > 0);
   assert.ok(calculate({ type: "TYPE_FIRE", moveId: "sacred-fire",
