@@ -197,13 +197,23 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
       document.getElementById("attacker-endure").dispatchEvent(new Event("change", { bubbles: true }));
       swapBattleSides();
       const onDefender = document.getElementById("defender-endure").checked;
+      const tracedAfterSwap = getEffectiveAbility("defender");
+      const changedTypeAfterSwap = getBattleTypes(
+        { species: { id: "kecleon" }, speciesData: { types: ["TYPE_NORMAL"] } },
+        "color_change",
+        "attacker"
+      );
       swapBattleSides();
       return {
         onDefender,
+        tracedAfterSwap,
+        changedTypeAfterSwap,
         restored: document.getElementById("attacker-endure").checked
       };
     });
     assert.equal(endureSwap.onDefender, true);
+    assert.equal(endureSwap.tracedAfterSwap, "huge_power");
+    assert.deepEqual(endureSwap.changedTypeAfterSwap, ["TYPE_FIRE"]);
     assert.equal(endureSwap.restored, true);
     assert.deepEqual(pageErrors, []);
   } finally {
