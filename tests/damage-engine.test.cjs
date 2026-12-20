@@ -337,7 +337,7 @@ test("Trace copies the opponent's selected ability for damage calculation", () =
   const base = h.calculate(move);
   const traced = h.calculate(move, { fields: {
     "attacker-ability": { value: "trace" },
-    "defender-ability": { value: "huge_power" }
+    "attacker-traced-ability": { value: "huge_power" }
   } });
   assert.ok(traced.damage > base.damage);
 });
