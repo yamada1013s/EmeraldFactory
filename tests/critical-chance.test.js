@@ -67,3 +67,8 @@ test("急所が発生しない技は0%", () => {
     assert.equal(criticalChance({ move }), 0, move);
   }
 });
+
+test("エアカッターは急所ランクが1段階上がり、かまいたちは上がらない", () => {
+  assert.equal(criticalChance({ move: "air-cutter" }), 12.5);
+  assert.equal(criticalChance({ move: "razor-wind" }), 6.25);
+});
