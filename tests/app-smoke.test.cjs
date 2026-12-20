@@ -137,9 +137,9 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
       const attackerAbility = document.getElementById("attacker-ability");
       const defenderAbility = document.getElementById("defender-ability");
       attackerAbility.add(new Option("トレース", "trace"));
-      defenderAbility.add(new Option("ちからもち", "huge_power"));
       attackerAbility.value = "trace";
-      defenderAbility.value = "huge_power";
+      attackerAbility.dispatchEvent(new Event("change", { bubbles: true }));
+      document.getElementById("attacker-traced-ability").value = "huge_power";
       document.getElementById("defender-color-change-type").value = "TYPE_FIRE";
       return {
         traced: getEffectiveAbility("attacker"),
