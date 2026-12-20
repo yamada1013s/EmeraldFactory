@@ -62,6 +62,16 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
     await page.evaluate(() => {
       for (const id of ["attacker-iv-hp", "attacker-iv-attack", "attacker-iv-defense", "attacker-iv-speed", "attacker-iv-spattack", "attacker-iv-spdefense"]) {
         const input = document.getElementById(id);
+        input.value = "31";
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+    assert.match(await page.locator("#battle-move-info").textContent(), /範囲外/);
+    assert.match(await page.locator("#damage-results").textContent(), /範囲外/);
+
+    await page.evaluate(() => {
+      for (const id of ["attacker-iv-hp", "attacker-iv-attack", "attacker-iv-defense", "attacker-iv-speed", "attacker-iv-spattack", "attacker-iv-spdefense"]) {
+        const input = document.getElementById(id);
         input.value = "3";
         input.dispatchEvent(new Event("change", { bubbles: true }));
       }
