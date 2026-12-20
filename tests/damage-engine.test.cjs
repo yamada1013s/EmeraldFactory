@@ -39,7 +39,9 @@ function createDamageHarness(overrides = {}) {
     "defender-underground": { checked: false },
     "defender-underwater": { checked: false },
     "attacker-received-damage": { value: "0" },
-    "attacker-received-damage-class": { value: "physical" }
+    "attacker-received-damage-class": { value: "physical" },
+    "attacker-color-change-type": { value: "" },
+    "defender-color-change-type": { value: "" }
   };
   for (const [id, value] of Object.entries({ ...defaults, ...overrides })) elements.set(id, { ...value });
 
@@ -57,7 +59,11 @@ function createDamageHarness(overrides = {}) {
   vm.runInContext(`
     var battleLevelMode = "Lv.50";
     function getMoveType(move) { return move.moveData.type; }
-    function getBattleTypes(pokemon) { return pokemon.types || []; }
+    function getBattleTypes(pokemon, ability, side) {
+      const changedType = document.getElementById(side + "-color-change-type").value;
+      if (ability === "color_change" && changedType) return [changedType];
+      return pokemon.types || [];
+    }
     function hiddenPowerData() { return { type: "TYPE_FIGHTING", power: 30 }; }
   `, context);
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -293,4 +299,23 @@ test("Cloud Nine suppresses rain damage modifiers", () => {
   } });
   assert.ok(rain.damage < clear.damage);
   assert.equal(suppressed.damage, clear.damage);
+});
+
+test("Color Change can be manually set for either side and affects STAB and resistance", () => {
+  const h = createDamageHarness();
+  h.attacker.types = ["TYPE_NORMAL"];
+  h.defender.types = ["TYPE_NORMAL"];
+  const fireMove = { id: "flamethrower", moveData: { type: "TYPE_FIRE", power: 95 } };
+  const base = h.calculate(fireMove);
+  const attackerChanged = h.calculate(fireMove, { fields: {
+    "attacker-ability": { value: "color_change" },
+    "attacker-color-change-type": { value: "TYPE_FIRE" }
+  } });
+  const defenderChanged = h.calculate(fireMove, { fields: {
+    "attacker-ability": { value: "" },
+    "defender-ability": { value: "color_change" },
+    "defender-color-change-type": { value: "TYPE_FIRE" }
+  } });
+  assert.ok(attackerChanged.damage > base.damage);
+  assert.ok(defenderChanged.damage < base.damage);
 });
