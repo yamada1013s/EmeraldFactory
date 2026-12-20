@@ -155,6 +155,25 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
     });
     assert.equal(abilityChecks.traced, "huge_power");
     assert.deepEqual(abilityChecks.changedType, ["TYPE_FIRE"]);
+
+    const traceSlot = await page.evaluate(() => {
+      const rental = dataset.find(x => x.species?.id === "porygon2" && (x.levelModes || []).includes("Lv.50"));
+      document.getElementById("attacker-species").value = rental.species.ja;
+      fillBattleSets("attacker");
+      document.getElementById("attacker-set").value = String(rental.sourceIndex);
+      showBattleInfo("attacker");
+      document.getElementById("attacker-traced-ability").value = "huge_power";
+      selectPartySlot("attacker", 1);
+      selectPartySlot("attacker", 0);
+      return {
+        ability: document.getElementById("attacker-ability").value,
+        copied: document.getElementById("attacker-traced-ability").value,
+        effective: getEffectiveAbility("attacker")
+      };
+    });
+    assert.equal(traceSlot.ability, "trace");
+    assert.equal(traceSlot.copied, "huge_power");
+    assert.equal(traceSlot.effective, "huge_power");
     assert.deepEqual(pageErrors, []);
   } finally {
     if (browser) await browser.close();
