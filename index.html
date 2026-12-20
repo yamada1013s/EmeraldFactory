@@ -621,18 +621,14 @@ function getMoveType(m){
  return m.moveData.type;
 }
 function getCriticalChance(a,m,d){
- if(m.id==="future-sight"||["shell_armor","battle_armor"].includes(document.getElementById("defender-ability").value))return 0;
+ const cannotCrit=["future-sight","seismic-toss","night-shade","sonic-boom","dragon-rage","super-fang","endeavor","counter","mirror-coat","bide","psywave","guillotine","horn-drill","fissure","sheer-cold"];
+ if(cannotCrit.includes(m.id)||["shell_armor","battle_armor"].includes(document.getElementById("defender-ability").value))return 0;
  let stage=document.getElementById("attacker-focus-energy").checked?2:0;
  if(["karate-chop","razor-wind","razor-leaf","crabhammer","slash","cross-chop","aeroblast","sky-attack","blaze-kick","poison-tail","leaf-blade"].includes(m.id))stage++;
  const item=a.item?.itemData||{};
  if(item.holdEffect==="HOLD_EFFECT_SCOPE_LENS")stage++;
  if(a.species?.id==="farfetchd"&&item.holdEffect==="HOLD_EFFECT_STICK")stage+=2;
  return [6.25,12.5,25,33.333333,50][Math.min(4,stage)];
-}
-function getMoveType(m){
- const weather=document.getElementById("battle-weather").value;
- if(m.id==="weather-ball"&&weather!=="none")return ({sun:"TYPE_FIRE",rain:"TYPE_WATER",sand:"TYPE_ROCK",hail:"TYPE_ICE"})[weather]||m.moveData.type;
- return m.moveData.type;
 }
 function getBattleTypes(pokemon,ability){
  const weather=document.getElementById("battle-weather").value;
@@ -682,7 +678,6 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  if(cls==="physical"&&attackAbility==="hustle")atk=Math.floor(atk*1.5);
  if(cls==="physical"&&attackAbility==="guts"&&attackStatus!=="none")atk=Math.floor(atk*1.5);
  if(cls==="physical"&&defenseAbility==="marvel_scale"&&defenseStatus!=="none")def=Math.floor(def*1.5);
- if(cls==="special"&&weather==="sand"&&!weatherSuppressed&&defenderTypes.includes("TYPE_ROCK"))def=Math.floor(def*1.5);
  // だいばくはつ・じばくは第三世代では物理防御を半減してから能力ランクを適用
  if(cls==="physical"&&(m.id==="explosion"||m.id==="self-destruct"))def=Math.floor(def/2);
  // 急所では攻撃側のマイナス補正、防御側のプラス補正を無視
