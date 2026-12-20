@@ -174,6 +174,20 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
     assert.equal(traceSlot.ability, "trace");
     assert.equal(traceSlot.copied, "huge_power");
     assert.equal(traceSlot.effective, "huge_power");
+
+    const endureSwap = await page.evaluate(() => {
+      document.getElementById("attacker-endure").checked = true;
+      document.getElementById("attacker-endure").dispatchEvent(new Event("change", { bubbles: true }));
+      swapBattleSides();
+      const onDefender = document.getElementById("defender-endure").checked;
+      swapBattleSides();
+      return {
+        onDefender,
+        restored: document.getElementById("attacker-endure").checked
+      };
+    });
+    assert.equal(endureSwap.onDefender, true);
+    assert.equal(endureSwap.restored, true);
     assert.deepEqual(pageErrors, []);
   } finally {
     if (browser) await browser.close();
