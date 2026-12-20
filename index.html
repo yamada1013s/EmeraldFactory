@@ -864,7 +864,9 @@ function capturePartySlot(side){
  battleTeams[side][activePartySlot[side]]=slot;
 }
 function saveActivePartySlots(){capturePartySlot("attacker");capturePartySlot("defender")}
-function saveWorkingPartyState(){try{localStorage.setItem(WORKING_PARTY_KEY,JSON.stringify({battleTeams,activePartySlot}))}catch(e){console.warn("パーティの自動保存に失敗しました",e)}}
+function captureBattleConditions(){return {levelMode:battleLevelMode,round:document.getElementById("battle-round").value,match:document.getElementById("battle-match").value,weather:document.getElementById("battle-weather").value,mudSport:document.getElementById("battle-mud-sport").checked,waterSport:document.getElementById("battle-water-sport").checked,reflect:document.getElementById("battle-reflect").checked,lightScreen:document.getElementById("battle-light-screen").checked,critical:document.getElementById("battle-critical").checked}}
+function restoreBattleConditions(state){if(!state)return;if(state.levelMode==="Lv.50"||state.levelMode==="オープンレベル"){battleLevelMode=state.levelMode;document.querySelectorAll("[data-battle-level]").forEach(b=>b.classList.toggle("active",b.dataset.battleLevel===battleLevelMode))}document.getElementById("battle-round").value=state.round||"";document.getElementById("battle-match").value=state.match||"";document.getElementById("battle-weather").value=state.weather||"none";document.getElementById("battle-mud-sport").checked=!!state.mudSport;document.getElementById("battle-water-sport").checked=!!state.waterSport;document.getElementById("battle-reflect").checked=!!state.reflect;document.getElementById("battle-light-screen").checked=!!state.lightScreen;document.getElementById("battle-critical").checked=!!state.critical}
+function saveWorkingPartyState(){try{localStorage.setItem(WORKING_PARTY_KEY,JSON.stringify({battleTeams,activePartySlot,battleConditions:captureBattleConditions()}))}catch(e){console.warn("パーティの自動保存に失敗しました",e)}}
 function updatePartySlotButtons(){document.querySelectorAll("[data-party-side][data-party-slot]").forEach(b=>b.classList.toggle("active",Number(b.dataset.partySlot)===activePartySlot[b.dataset.partySide]))}
 function applyPartySlot(side){
  const slot=battleTeams[side][activePartySlot[side]]||defaultPartySlot();
@@ -900,13 +902,14 @@ function refreshSavedPartyList(selectedName=""){
 }
 function initializePartySystem(){
  ensurePartySlots();
- try{const saved=JSON.parse(localStorage.getItem(WORKING_PARTY_KEY)||"null");if(saved?.battleTeams){battleTeams=saved.battleTeams;activePartySlot=saved.activePartySlot||activePartySlot;ensurePartySlots()}}catch(e){}
+ try{const saved=JSON.parse(localStorage.getItem(WORKING_PARTY_KEY)||"null");if(saved?.battleTeams){battleTeams=saved.battleTeams;activePartySlot=saved.activePartySlot||activePartySlot;ensurePartySlots()}if(saved?.battleConditions)restoreBattleConditions(saved.battleConditions)}catch(e){}
  refreshSavedPartyList();
  ["attacker","defender"].forEach(side=>document.querySelectorAll('[data-party-side="'+side+'"][data-party-slot]').forEach(button=>button.addEventListener("click",()=>selectPartySlot(side,Number(button.dataset.partySlot)))));
+ ["battle-weather","battle-mud-sport","battle-water-sport","battle-reflect","battle-light-screen","battle-critical"].forEach(id=>document.getElementById(id).addEventListener("change",saveWorkingPartyState));
  document.getElementById("save-party").addEventListener("click",()=>{
   saveActivePartySlots();const name=prompt("パーティ名を入力してください");if(!name||!name.trim())return;
   let saved={};try{saved=JSON.parse(localStorage.getItem(SAVED_PARTIES_KEY)||"{}")}catch(e){}
-  saved[name.trim()]={battleTeams:JSON.parse(JSON.stringify(battleTeams)),activePartySlot:{...activePartySlot},levelMode:battleLevelMode,round:document.getElementById("battle-round").value,match:document.getElementById("battle-match").value,weather:document.getElementById("battle-weather").value,mudSport:document.getElementById("battle-mud-sport").checked,waterSport:document.getElementById("battle-water-sport").checked};
+  saved[name.trim()]={battleTeams:JSON.parse(JSON.stringify(battleTeams)),activePartySlot:{...activePartySlot},battleConditions:captureBattleConditions()};
   localStorage.setItem(SAVED_PARTIES_KEY,JSON.stringify(saved));refreshSavedPartyList(name.trim());saveWorkingPartyState();alert("「"+name.trim()+"」を登録しました。");
  });
  document.getElementById("load-party").addEventListener("click",()=>{
@@ -914,8 +917,7 @@ function initializePartySystem(){
   let saved={};try{saved=JSON.parse(localStorage.getItem(SAVED_PARTIES_KEY)||"{}")}catch(e){}
   const entry=saved[name];if(!entry)return alert("保存データが見つかりません。");
   battleTeams=JSON.parse(JSON.stringify(entry.battleTeams));activePartySlot=entry.activePartySlot||{attacker:0,defender:0};ensurePartySlots();
-  if(entry.levelMode){battleLevelMode=entry.levelMode;document.querySelectorAll("[data-battle-level]").forEach(b=>b.classList.toggle("active",b.dataset.battleLevel===battleLevelMode))}
-  document.getElementById("battle-round").value=entry.round||"";document.getElementById("battle-match").value=entry.match||"";document.getElementById("battle-weather").value=entry.weather||"none";document.getElementById("battle-mud-sport").checked=!!entry.mudSport;document.getElementById("battle-water-sport").checked=!!entry.waterSport;
+  restoreBattleConditions(entry.battleConditions||{levelMode:entry.levelMode,round:entry.round,match:entry.match,weather:entry.weather,mudSport:entry.mudSport,waterSport:entry.waterSport});
   ["attacker","defender"].forEach(side=>{fillBattleSpecies(side);applyPartySlot(side)});updatePartySlotButtons();saveWorkingPartyState();renderDamageResults();
  });
  document.getElementById("delete-party").addEventListener("click",()=>{
@@ -942,7 +944,7 @@ document.getElementById(side+"-set").addEventListener("change",()=>{showBattleIn
   document.getElementById(side+"-ability").addEventListener("change",()=>{capturePartySlot(side);saveWorkingPartyState();renderDamageResults()});
   fillBattleSpecies(side);
  });
- ["battle-round","battle-match"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{["attacker","defender"].forEach(side=>fillBattleSets(side));fillBattleMoveOptions();renderDamageResults()}));
+ ["battle-round","battle-match"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{["attacker","defender"].forEach(side=>fillBattleSets(side));fillBattleMoveOptions();renderDamageResults();saveWorkingPartyState()}));
  document.getElementById("battle-move").addEventListener("change",()=>{showBattleMoveInfo();renderDamageResults()});
  fillBattleMoveOptions();
  populateStageSelectors();
@@ -967,6 +969,7 @@ document.getElementById(side+"-set").addEventListener("change",()=>{showBattleIn
   ["attacker","defender"].forEach(side=>fillBattleSets(side));
   fillBattleMoveOptions();
   renderDamageResults();
+  saveWorkingPartyState();
  }));
 }
 async function loadBundledData(){
