@@ -164,6 +164,11 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
       showBattleInfo("attacker");
       document.getElementById("attacker-traced-ability").value = "huge_power";
       document.getElementById("attacker-berry-boost-active").checked = true;
+      document.getElementById("attacker-focus-energy").checked = true;
+      document.getElementById("attacker-flash-fire-boost").checked = true;
+      document.getElementById("attacker-happiness").value = "123";
+      document.getElementById("attacker-move-chain-count").value = "4";
+      document.getElementById("attacker-iv-hp").value = "3";
       selectPartySlot("attacker", 1);
       selectPartySlot("attacker", 0);
       return {
@@ -211,13 +216,25 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
         onDefender,
         tracedAfterSwap,
         changedTypeAfterSwap,
-        restored: document.getElementById("attacker-endure").checked
+        restored: document.getElementById("attacker-endure").checked,
+        focusEnergy: document.getElementById("attacker-focus-energy").checked,
+        flashFireBoost: document.getElementById("attacker-flash-fire-boost").checked,
+        happiness: document.getElementById("attacker-happiness").value,
+        moveChainCount: document.getElementById("attacker-move-chain-count").value,
+        ivHp: document.getElementById("attacker-iv-hp").value,
+        berryActive: document.getElementById("attacker-berry-boost-active").checked
       };
     });
     assert.equal(endureSwap.onDefender, true);
     assert.equal(endureSwap.tracedAfterSwap, "huge_power");
     assert.deepEqual(endureSwap.changedTypeAfterSwap, ["TYPE_FIRE"]);
     assert.equal(endureSwap.restored, true);
+    assert.equal(endureSwap.focusEnergy, true);
+    assert.equal(endureSwap.flashFireBoost, true);
+    assert.equal(endureSwap.happiness, "123");
+    assert.equal(endureSwap.moveChainCount, "4");
+    assert.equal(endureSwap.ivHp, "3");
+    assert.equal(endureSwap.berryActive, true);
     assert.deepEqual(pageErrors, []);
   } finally {
     if (browser) await browser.close();
