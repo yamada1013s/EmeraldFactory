@@ -857,6 +857,8 @@ function renderDamageResults(){
  if(defenderHeldItem.holdEffect==="HOLD_EFFECT_LEFTOVERS")warnings.push("防御側のたべのこし：ターン終了時の回復は残りHPに含めていません。");
  if(attackerHeldItem.holdEffect==="HOLD_EFFECT_SHELL_BELL")warnings.push("攻撃側のかいがらのすず：攻撃後の回復は残りHPに含めていません。");
  if(defenderHeldItem.holdEffect==="HOLD_EFFECT_SHELL_BELL")warnings.push("防御側のかいがらのすず：そのポケモンが攻撃した後の回復は計算していません。");
+ if(attackerHeldItem.holdEffect==="HOLD_EFFECT_RESTORE_STATS"&&[document.getElementById("attacker-attack-stage").value,document.getElementById("attacker-spattack-stage").value].some(v=>Number(v)<0))warnings.push("攻撃側のしろいハーブ：発動済みなら攻撃・特攻のマイナスランクを確認してください。");
+ if(defenderHeldItem.holdEffect==="HOLD_EFFECT_RESTORE_STATS"&&[document.getElementById("defender-defense-stage").value,document.getElementById("defender-spdefense-stage").value].some(v=>Number(v)<0))warnings.push("防御側のしろいハーブ：発動済みなら防御・特防のマイナスランクを確認してください。");
  if(m.id==="counter"&&receivedClass!=="physical")warnings.push("カウンターは物理技で受けたダメージを入力してください。");
  if(m.id==="mirror-coat"&&receivedClass!=="special")warnings.push("ミラーコートは特殊技で受けたダメージを入力してください。");
  if(aa==="intimidate"&&defAtkStage>-1&&!["clear_body","white_smoke","hyper_cutter"].includes(da))warnings.push("攻撃側のいかく：防御側の攻撃ランクを-1にしてください。");
