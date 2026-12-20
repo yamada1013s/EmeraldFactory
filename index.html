@@ -675,6 +675,14 @@ function getBattleTypes(pokemon,ability,side){
  }
  return pokemon.speciesData?.types||[];
 }
+function getFlailReversalPower(currentHp,maxHp){
+ const hpBand=Math.floor(currentHp*48/maxHp);
+ return hpBand<=1?200:hpBand<=4?150:hpBand<=9?100:hpBand<=16?80:hpBand<=32?40:20;
+}
+function getLowKickPower(weightKg){
+ if(!Number.isFinite(weightKg)||weightKg<=0)throw new Error("防御側の体重データがありません。");
+ return weightKg<10?20:weightKg<25?40:weightKg<50?60:weightKg<100?80:weightKg<200?100:120;
+}
 function capDamageForEndure(damage,currentHp){
  return document.getElementById("defender-endure").checked&&currentHp>0&&damage>=currentHp?Math.max(0,currentHp-1):damage;
 }
@@ -742,7 +750,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  if(m.id==="psywave")return {damage:Math.max(1,Math.floor(level*randomPercent/100)),effectiveness,stab:false,cls};
  // 基本式の割り算・切り捨て
  let power=powerOverride??(m.id==="hidden-power"?hiddenPowerData().power:m.moveData.power);
- if(m.id==="low-kick"){const weight=Number(d.speciesData?.weightKg);if(!Number.isFinite(weight)||weight<=0)throw new Error("防御側の体重データがありません。");power=weight<10?20:weight<25?40:weight<50?60:weight<100?80:weight<200?100:120;}
+ if(m.id==="low-kick")power=getLowKickPower(Number(d.speciesData?.weightKg));
  const attackerHpPercent=Math.max(1,Math.min(100,Number(document.getElementById("attacker-hp-percent").value)||100));
  const currentHp=maxHpForAbility===null?0:Math.max(1,Math.floor(maxHpForAbility*attackerHpPercent/100));
  const currentStatus=attackStatus!=="none";
@@ -750,8 +758,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  if((m.id==="eruption"||m.id==="water-spout")&&maxHpForAbility!==null)power=Math.max(1,Math.floor(m.moveData.power*currentHp/maxHpForAbility));
  if((m.id==="flail"||m.id==="reversal")&&maxHpForAbility!==null){
   // 第三世代：floor(現在HP × 48 / 最大HP) の値で威力を決定
-  const hpBand=Math.floor(currentHp*48/maxHpForAbility);
-  power=hpBand<=1?200:hpBand<=4?150:hpBand<=9?100:hpBand<=16?80:hpBand<=32?40:20;
+  power=getFlailReversalPower(currentHp,maxHpForAbility);
  }
  if(m.id==="return")power=Math.floor(Math.max(0,Math.min(255,Number(document.getElementById("attacker-happiness").value)||0))*10/25);
  if(m.id==="frustration")power=Math.floor((255-Math.max(0,Math.min(255,Number(document.getElementById("attacker-happiness").value)||0)))*10/25);
