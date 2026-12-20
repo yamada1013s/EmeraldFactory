@@ -94,6 +94,32 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
     assert.equal(restored.attackStage, "2");
     assert.match(restored.moveInfo, /あく.*威力 70/);
     assert.match(restored.damage, /ダメージ/);
+
+    const dialogHandler = async dialog => {
+      if (dialog.type() === "prompt") await dialog.accept("Smoke Party");
+      else await dialog.accept();
+    };
+    page.on("dialog", dialogHandler);
+    await page.click("#save-party");
+    page.off("dialog", dialogHandler);
+    await page.evaluate(() => {
+      document.getElementById("battle-weather").value = "sun";
+      document.getElementById("battle-weather").dispatchEvent(new Event("change", { bubbles: true }));
+      document.getElementById("battle-reflect").checked = false;
+      document.getElementById("battle-reflect").dispatchEvent(new Event("change", { bubbles: true }));
+      document.getElementById("attacker-attack-stage").value = "-1";
+      document.getElementById("attacker-attack-stage").dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await page.selectOption("#saved-party-list", "Smoke Party");
+    await page.click("#load-party");
+    const loadedParty = await page.evaluate(() => ({
+      weather: document.getElementById("battle-weather").value,
+      reflect: document.getElementById("battle-reflect").checked,
+      attackStage: document.getElementById("attacker-attack-stage").value
+    }));
+    assert.equal(loadedParty.weather, "rain");
+    assert.equal(loadedParty.reflect, true);
+    assert.equal(loadedParty.attackStage, "2");
     assert.deepEqual(pageErrors, []);
   } finally {
     if (browser) await browser.close();
