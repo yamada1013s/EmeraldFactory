@@ -80,7 +80,7 @@ function createDamageHarness(overrides = {}) {
   `, context);
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const helperStart = html.indexOf("function capDamageForEndure(");
-  const helperEnd = html.indexOf("\\nfunction damageAtStats", helperStart);
+  const helperEnd = html.indexOf("\nfunction damageAtStats", helperStart);
   assert.ok(helperStart >= 0 && helperEnd > helperStart, "Endure helper not found");
   vm.runInContext(html.slice(helperStart, helperEnd), context);
   const start = html.indexOf("function damageAtStats(");
@@ -378,7 +378,7 @@ test("Eruption and Spit Up use current HP and Stockpile count", () => {
 test("Psywave uses the 11 discrete Emerald random percentages", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const start = html.indexOf("function getPsywaveRollPercents()");
-  const end = html.indexOf("\\nfunction movePowerSequences", start);
+  const end = html.indexOf("\nfunction movePowerSequences", start);
   assert.ok(start >= 0 && end > start, "Psywave roll helper is missing");
   const values = vm.runInNewContext(html.slice(start, end) + "; getPsywaveRollPercents()");
   assert.deepEqual(Array.from(values), [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150]);
@@ -398,7 +398,7 @@ test("Endure caps the sum of all hits, not each hit independently", () => {
   const h = createDamageHarness();
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const start = html.indexOf("function damageRange(");
-  const end = html.indexOf("\\nfunction formatDamagePercent", start);
+  const end = html.indexOf("\nfunction formatDamagePercent", start);
   assert.ok(start >= 0 && end > start, "damageRange function not found");
   h.context.calculateRentalStatsRange = () => ({
     minStats: { hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100 },
