@@ -19,6 +19,7 @@ function createDamageHarness(overrides = {}) {
     "defender-defense-stage": { value: "0" },
     "defender-spdefense-stage": { value: "0" },
     "attacker-hp-percent": { value: "100" },
+    "attacker-berry-boost-active": { checked: false },
     "defender-hp-percent": { value: "100" },
     "defender-endure": { checked: false },
     "defender-foresight": { checked: false },
@@ -450,4 +451,31 @@ test("Low Kick power follows Emerald's target-weight thresholds", () => {
     assert.equal(h.context.getLowKickPower(weight), expected, `${weight} kg`);
   }
   assert.throws(() => h.context.getLowKickPower(0), /体重データ/);
+});
+
+test("Liechi and Petaya boosts remain active after HP recovery when marked as triggered", () => {
+  const physical = createDamageHarness();
+  physical.attacker.item.itemData = { holdEffect: "HOLD_EFFECT_ATTACK_UP", holdEffectParam: 4 };
+  const strength = { id: "strength", moveData: { type: "TYPE_NORMAL", power: 80 } };
+  const auto = physical.calculate(strength, { fields: { "attacker-hp-percent": { value: "25" } } });
+  const afterHeal = physical.calculate(strength, { fields: {
+    "attacker-hp-percent": { value: "50" },
+    "attacker-berry-boost-active": { checked: true }
+  } });
+  const notTriggered = physical.calculate(strength, { fields: {
+    "attacker-hp-percent": { value: "50" },
+    "attacker-berry-boost-active": { checked: false }
+  } });
+  assert.equal(auto.damage, afterHeal.damage);
+  assert.ok(auto.damage > notTriggered.damage);
+
+  const special = createDamageHarness();
+  special.attacker.item.itemData = { holdEffect: "HOLD_EFFECT_SP_ATTACK_UP", holdEffectParam: 4 };
+  const psychic = { id: "psychic", moveData: { type: "TYPE_PSYCHIC", power: 90 } };
+  const petayaAuto = special.calculate(psychic, { fields: { "attacker-hp-percent": { value: "25" } } });
+  const petayaAfterHeal = special.calculate(psychic, { fields: {
+    "attacker-hp-percent": { value: "50" },
+    "attacker-berry-boost-active": { checked: true }
+  } });
+  assert.equal(petayaAuto.damage, petayaAfterHeal.damage);
 });
