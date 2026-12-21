@@ -208,6 +208,205 @@ body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
   .damage-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 
+
+/* 操作範囲を見分けやすくする視覚整理 */
+#damage { --section-green:#245c3b; }
+#damage > h2 {
+  color:#173f2a;
+  font-weight:850;
+  padding:8px 11px;
+  margin:4px 0 7px;
+  background:#e5f0e6;
+  border-left:5px solid #34784b;
+  border-radius:7px;
+}
+#damage > .notice {
+  background:#f4f7f2;
+  border:1px solid #d8e3d6;
+  border-radius:7px;
+  padding:7px 9px;
+}
+#battle-level-tabs {
+  padding:6px;
+  background:#e9eee8;
+  border:1px solid #d2ddd1;
+  border-radius:10px;
+}
+#battle-level-tabs button { font-weight:750; }
+.battle-top-controls {
+  padding:8px;
+  background:#edf2eb;
+  border:1px solid #cbd9c9;
+  border-radius:11px;
+}
+.battle-top-controls .swap-controls button {
+  background:#244c37;
+  color:#fff;
+  border-color:#244c37;
+  font-weight:800;
+}
+.weather-box {
+  background:#e8f3fa;
+  border:1px solid #9fc4dc;
+}
+.weather-box strong { color:#174f70; font-weight:850; }
+.battle-count-box {
+  background:#fff4df;
+  border:1px solid #e5c58b;
+}
+.battle-count-box strong { color:#80500d; font-weight:850; }
+.party-manager {
+  background:#f1f5ed;
+  border:1px solid #b9cdb7;
+  border-left:5px solid #668c55;
+}
+.party-manager > strong { color:#315a35; font-size:.9rem; font-weight:850; }
+.battle-side {
+  border-width:2px;
+  padding:9px;
+  background:#fff;
+}
+.battle-side:first-child {
+  border-color:#d9ad66;
+  background:linear-gradient(180deg,#fffaf1 0,#fff 125px);
+}
+.battle-side:last-of-type {
+  border-color:#8fb8d3;
+  background:linear-gradient(180deg,#f2f8fd 0,#fff 125px);
+}
+.battle-side > h3 {
+  padding:7px 9px;
+  border-radius:7px;
+  font-weight:900;
+  letter-spacing:.02em;
+}
+.battle-side:first-child > h3 {
+  color:#75440a;
+  background:#f8e8c9;
+  border-left:5px solid #c78a2e;
+}
+.battle-side:last-of-type > h3 {
+  color:#174d70;
+  background:#dcecf7;
+  border-left:5px solid #4389b5;
+}
+.party-slots {
+  padding:3px;
+  background:#edf1ed;
+  border-radius:8px;
+}
+.party-slots button { font-weight:750; }
+.party-slots button.active {
+  background:#244c37;
+  color:#fff;
+  border-color:#244c37;
+}
+.party-reset-button {
+  width:100%;
+  border-color:#c9a6a6;
+  color:#873c3c;
+  background:#fff6f5;
+  font-weight:750;
+}
+.battle-side > label,
+.battle-pokemon-fields > label,
+.side-condition > h4,
+.move-box > h3 {
+  font-weight:800;
+  color:#303d31;
+}
+.battle-side > label {
+  display:block;
+  margin:9px 0;
+  padding:7px 8px;
+  border:1px solid #e0e7df;
+  border-radius:7px;
+  background:#fbfcfa;
+}
+.battle-side > label select { margin-top:4px; }
+.battle-pokemon {
+  padding:7px;
+  border:1px solid #dfe7de;
+  border-radius:9px;
+  background:#fff;
+}
+.side-condition {
+  padding:9px;
+  border:1px solid #d8e2d7;
+  border-radius:9px;
+  background:#f6f9f5;
+}
+.side-condition h4 {
+  padding-bottom:5px;
+  border-bottom:2px solid #cbd9c9;
+}
+.condition-grid label {
+  display:block;
+  padding:5px 6px;
+  border:1px solid #e0e7df;
+  border-radius:7px;
+  background:#fff;
+  font-weight:700;
+}
+.condition-grid label select,
+.condition-grid label input { font-weight:500; }
+.special-conditions {
+  border:2px solid #b7c8b5;
+  background:#f6f9f5;
+}
+.special-conditions > summary {
+  padding:9px 10px;
+  color:#234f32;
+  background:#e2eee1;
+  font-weight:850;
+}
+.condition-group {
+  border-color:#cbd9c9;
+  background:#fff;
+}
+.condition-group h5 {
+  padding-bottom:4px;
+  border-bottom:1px solid #d9e4d7;
+  font-weight:850;
+}
+.move-box {
+  border:2px solid #c4d5c2;
+  border-radius:9px;
+  background:#f0f6ee;
+}
+.move-box h3 { color:#245c3b; }
+.defender-results {
+  border:2px solid #8fb8d3;
+  background:#f1f7fb;
+}
+.defender-results h4 {
+  color:#174d70;
+  font-weight:900;
+  padding-bottom:5px;
+  border-bottom:2px solid #c2d9e8;
+}
+.damage-metric {
+  border-width:1px;
+  background:#fff;
+}
+.damage-metric.damage-percent-metric {
+  background:#e2f1e4;
+  border:2px solid #3f8653;
+}
+#damage-status {
+  padding:8px 10px;
+  border-left:4px solid #8aa58a;
+  border-radius:5px;
+  background:#f3f6f1;
+}
+@media(max-width:700px) {
+  .battle-top-controls { padding:6px; }
+  .battle-side { padding:7px; }
+  .battle-side > h3 { margin-bottom:7px; }
+  .side-condition { padding:7px; }
+  .condition-grid label { padding:5px 4px; }
+}
+
 </style>
 <script src="js/stat-calculator.js"></script>
 <script src="js/damage-calculator.js"></script>
