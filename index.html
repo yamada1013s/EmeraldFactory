@@ -482,6 +482,36 @@ body.damage-mode #damage>.detail-grid:not(.battle-sides) label{font-size:.86rem!
  body.damage-mode .defender-results .damage-summary,body.damage-mode .damage-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  body.damage-mode .detail-box{padding:12px!important}
 }
+
+/* 初期画面の文字量を減らす */
+body.damage-mode #damage>h2,
+body.damage-mode #damage>p.notice,
+body.damage-mode .battle-quick-summary,
+body.damage-mode .single-exchange-controls>small,
+body.damage-mode .side-condition-details .side-condition>h4 {
+  display:none!important;
+}
+body.damage-mode .single-exchange-controls {
+  justify-content:center;
+  padding:6px;
+  margin:6px 0;
+  border:0;
+  background:transparent;
+}
+body.damage-mode .single-exchange-controls button {
+  width:100%;
+  min-height:42px;
+}
+body.damage-mode .battle-side .battle-pokemon-fields>label {
+  font-size:0!important;
+}
+body.damage-mode .battle-side .battle-pokemon-fields input {
+  font-size:16px!important;
+}
+body.damage-mode .party-reset-button {
+  padding:5px 8px!important;
+  min-height:32px;
+}
 </style>
 <script src="js/stat-calculator.js"></script>
 <script src="js/damage-calculator.js"></script>
