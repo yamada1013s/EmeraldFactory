@@ -1670,7 +1670,8 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   const strong=metric.querySelector("strong");
   const text=strong?.textContent?.trim()||"";
   const match=text.match(/^(.*?)(?:（(.*?)）)?$/);
-  const damage=root.querySelector(".damage-summary .damage-metric:not(.damage-percent-metric) strong")?.textContent?.trim()||"";
+  const damageMetric=root.querySelector(".damage-summary .damage-metric:not(.damage-percent-metric)");
+  const damage=damageMetric?.textContent?.includes("ダメージ")?damageMetric.querySelector("strong")?.textContent?.trim()||"":"";
   bar.querySelector(".sticky-damage-percent").textContent=text.replace(/（.*?）/,"").trim();
   bar.querySelector(".sticky-damage-range").textContent=damage?"ダメージ "+damage:"";
   bar.querySelector(".sticky-damage-ko").textContent=match?.[2]||"";
