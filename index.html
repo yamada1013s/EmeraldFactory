@@ -578,6 +578,18 @@ body.damage-mode .party-reset-button {
 .battle-stat-grid .battle-stat-head{font-size:.6rem;font-weight:700;color:#526653;background:#eaf2e9}
 .battle-stat-grid>strong:not(.battle-stat-head){font-weight:600;color:#334638}
 @media(max-width:700px){.battle-stat-block{padding:3px;margin:4px 0}.battle-stat-grid{font-size:.64rem}.battle-stat-grid>*{padding:2px 3px}}
+
+/* スマホのダメージ割合固定表示 */
+#damage-sticky{display:none}
+@media(max-width:700px){
+ body.damage-mode{padding-bottom:92px}
+ body.damage-mode #damage-sticky{display:none;position:fixed;z-index:1000;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid #3f8653;box-shadow:0 -3px 12px #0002}
+ body.damage-mode #damage-sticky.visible{display:flex;align-items:center;justify-content:center;gap:8px}
+ #damage-sticky .sticky-damage-label{font-size:.7rem;color:#506052;white-space:nowrap}
+ #damage-sticky .sticky-damage-percent{font-size:1.25rem;font-weight:800;color:#174d2c;line-height:1.2}
+ #damage-sticky .sticky-damage-range{font-size:.76rem;color:#344638;line-height:1.2}
+ #damage-sticky .sticky-damage-ko{font-size:.8rem;font-weight:700;color:#174d2c;white-space:nowrap}
+}
 </style>
 <script src="js/stat-calculator.js"></script>
 <script src="js/damage-calculator.js"></script>
@@ -1645,5 +1657,29 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
     });
   });
 }
+</script>
+<div id="damage-sticky" aria-live="polite"><span class="sticky-damage-label">被ダメージ</span><span class="sticky-damage-percent"></span><span class="sticky-damage-range"></span><span class="sticky-damage-ko"></span></div>
+<script>
+(function(){
+ const root=document.getElementById("damage-results"),bar=document.getElementById("damage-sticky"),move=document.getElementById("battle-move");
+ if(!root||!bar||!move)return;
+ function refresh(){
+  const selected=move.value!=="";
+  const metric=root.querySelector(".damage-percent-metric");
+  if(!selected||!metric){bar.classList.remove("visible");return}
+  const strong=metric.querySelector("strong");
+  const text=strong?.textContent?.trim()||"";
+  const match=text.match(/^(.*?)(?:（(.*?)）)?$/);
+  const damage=root.querySelector(".damage-summary .damage-metric:not(.damage-percent-metric) strong")?.textContent?.trim()||"";
+  bar.querySelector(".sticky-damage-percent").textContent=text.replace(/（.*?）/,"").trim();
+  bar.querySelector(".sticky-damage-range").textContent=damage?"ダメージ "+damage:"";
+  bar.querySelector(".sticky-damage-ko").textContent=match?.[2]||"";
+  bar.classList.add("visible");
+ }
+ new MutationObserver(refresh).observe(root,{childList:true,subtree:true,characterData:true});
+ move.addEventListener("change",refresh);
+ document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener("click",()=>{if(button.dataset.tab!=="damage")bar.classList.remove("visible");else refresh()}));
+ refresh();
+})();
 </script>
 </body></html>
