@@ -483,6 +483,42 @@ body.damage-mode #damage>.detail-grid:not(.battle-sides) label{font-size:.86rem!
  body.damage-mode .detail-box{padding:12px!important}
 }
 
+
+/* 説明文・項目の折り返しと余白を整理 */
+body.damage-mode #damage p,
+body.damage-mode #damage .notice {
+  line-height:1.65!important;
+  overflow-wrap:anywhere;
+  margin:8px 0!important;
+}
+body.damage-mode #damage .condition-group p,
+body.damage-mode #damage .special-conditions-content>p {
+  padding:7px 9px;
+  border-left:3px solid #d7dfd5;
+  background:#f7f9f6;
+  border-radius:4px;
+  white-space:normal;
+}
+body.damage-mode #damage .condition-group label,
+body.damage-mode #damage .battle-side>label {
+  display:block;
+  line-height:1.55;
+  margin:8px 0;
+  overflow-wrap:anywhere;
+}
+body.damage-mode #damage .condition-group label:has(input[type=checkbox]) {
+  display:flex;
+  align-items:flex-start;
+  gap:7px;
+}
+body.damage-mode #damage .condition-group label input[type=checkbox] {
+  flex:0 0 auto;
+  margin-top:4px;
+}
+body.damage-mode #damage-status {display:none!important}
+#about h3 {margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid #dce5dc}
+#about li {line-height:1.7;margin:6px 0}
+#about p {line-height:1.7;overflow-wrap:anywhere}
 /* 初期画面の文字量を減らす */
 body.damage-mode #damage>h2,
 body.damage-mode #damage>p.notice,
@@ -570,7 +606,7 @@ body.damage-mode .party-reset-button {
 <div class="condition-group"><h5>HP・交代</h5><p>相手の残りHPや、交代時に使う技の条件です。</p><label>残りHP（%）<input id="defender-hp-percent" type="number" min="1" max="100" value="100"></label><label><input type="checkbox" id="defender-switching"> 相手が交代する（おいうち）</label></div>
 <div class="condition-group"><h5>相手の位置・状態</h5><p>技が当たるか、威力が変わる状況を指定します。</p><label><input type="checkbox" id="defender-airborne"> 空中にいる（そらをとぶ等）</label><label><input type="checkbox" id="defender-underground"> 地中にいる（あなをほる）</label><label><input type="checkbox" id="defender-underwater"> 水中にいる（ダイビング）</label><label><input type="checkbox" id="defender-minimized"> 小さくなっている</label><label><input type="checkbox" id="defender-foresight"> みやぶる／かぎわける状態</label></div>
 <div class="condition-group condition-group-wide"><h5>防御側の壁</h5><p>相手から受けるダメージを軽減する壁です。</p><div class="defender-screens"><label><input type="checkbox" id="battle-reflect"> リフレクター（物理技）</label><label><input type="checkbox" id="battle-light-screen"> ひかりのかべ（特殊技）</label></div></div></div></details></div><div class="defender-results"><h4>被ダメージ・HP</h4><div id="damage-results" class="notice">攻撃側・防御側・技を選択すると計算結果が表示されます。</div></div></section></div>
-<p class="notice" id="damage-status">レンタル個体の個体値範囲と技の乱数幅を反映します。天候・能力ランクなど手動指定が必要な条件は入力してください。ターン経過や状態異常の発生確率、回復・反動などは計算対象外です。</p>
+<p class="notice" id="damage-status">計算結果を確認してください。</p>
 </div>
  <div id="about" class="hidden">
   <h2>使い方・仕様</h2>
@@ -582,7 +618,15 @@ body.damage-mode .party-reset-button {
    <li>各セットの詳細から、個体値範囲を反映した実数値の最低値・最高値を確認できます。</li>
    <li>JSONの読み込みと書き出しは、バックアップ・差し替え用です。</li>
   </ul>
-  <p class="notice">実数値はレンタルデータの種族値・努力値・性格・ランク別個体値範囲から算出します。個体値の範囲内で各能力値の最低値と最高値を表示します。</p>
+  <h3>ダメージ計算について</h3>
+  <ul>
+   <li>レンタル個体の個体値範囲と、技のダメージ乱数幅を反映します。</li>
+   <li>実数値は種族値・努力値・性格・ランク別個体値範囲から算出し、各能力値の最低値と最高値を表示します。</li>
+   <li>天候・能力ランク・状態異常など、対戦中に変化する条件は必要に応じて手動で指定してください。</li>
+   <li>ターン経過、状態異常の発生確率、回復・反動などの処理は計算対象外です。</li>
+  </ul>
+  <h3>詳細設定</h3>
+  <p>通常の計算では、ポケモン・レンタルセット・技を選ぶだけで使えます。能力ランクや特殊条件は、該当する状況のときだけ各項目を開いて設定してください。</p>
  </div>
 </section>
 </main>
