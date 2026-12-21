@@ -156,6 +156,58 @@ body.damage-mode .battle-side .move-box label{font-size:.7rem}
 body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
 @media(max-width:700px){.battle-top-controls{justify-content:space-between;flex-wrap:wrap}.weather-box,.battle-count-box{flex:1;justify-content:center}.weather-box select{min-width:0;max-width:65%}.battle-count-box select{min-width:0;max-width:42%}}
 
+
+/* スマートフォン向けレイアウト調整 */
+@media (max-width: 700px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  header { padding:14px 14px; }
+  header h1 { font-size:1.12rem; line-height:1.35; overflow-wrap:anywhere; }
+  main { width:100%; max-width:100%; margin:10px auto; padding:0 8px; }
+  .panel { min-width:0; padding:10px; border-radius:10px; }
+  .controls { width:100%; min-width:0; align-items:stretch; }
+  .controls > * { min-width:0; max-width:100%; }
+  .controls > div { max-width:100%; }
+  .controls input { min-width:0; width:100%; }
+  .tabs { width:100%; min-width:0; gap:5px; }
+  .tabs button { flex:1 1 auto; min-width:0; white-space:normal; padding:8px 6px; font-size:.84rem; }
+  input, select, textarea { min-width:0; max-width:100%; }
+  table { display:block; max-width:100%; overflow-x:auto; }
+  .detail-grid, .grid { min-width:0; }
+  .battle-top-controls { width:100%; min-width:0; flex-direction:column; align-items:stretch; gap:6px; }
+  .battle-top-controls > *, .battle-top-controls .swap-controls { width:100%; min-width:0; }
+  .battle-top-controls .swap-controls button { width:100%; white-space:normal; }
+  .weather-box, .battle-count-box { width:100%; min-width:0; justify-content:flex-start; flex-wrap:wrap; }
+  .weather-box select, .battle-count-box select { min-width:0; max-width:100%; flex:1 1 105px; }
+  .battle-count-box > label { width:100%; display:flex; align-items:center; flex-wrap:wrap; gap:5px; }
+  .battle-count-box > label input { flex:1 1 75px; width:auto!important; min-width:0; }
+  .battle-count-box .help-button { flex:1 1 auto; }
+  .party-manager, .party-manager-controls { width:100%; min-width:0; }
+  .party-manager-controls select { min-width:0; width:100%; }
+  .party-manager-controls button { min-width:0; white-space:normal; }
+  .party-slots button { min-width:0; padding:6px 3px; }
+  .battle-pokemon { min-width:0; gap:7px; }
+  .battle-pokemon-fields { min-width:0; }
+  .species-input-row { min-width:0; }
+  .species-input-row input { min-width:0; width:100%; }
+  .battle-side, .detail-box, .defender-results { min-width:0; }
+  .condition-grid { min-width:0; }
+  .condition-grid label { min-width:0; overflow-wrap:anywhere; }
+  .condition-grid select, .condition-grid input { width:100%; min-width:0; }
+  .move-box label { min-width:0; }
+  .move-box label select { min-width:0; width:100%; }
+  .special-conditions-content { min-width:0; }
+  .special-conditions-content > label { min-width:0; overflow-wrap:anywhere; }
+  .special-conditions-content > label input[type="number"] { max-width:42%; }
+}
+@media (max-width: 390px) {
+  header h1 { font-size:1rem; }
+  .battle-image-wrap { width:70px; height:70px; flex-basis:70px; }
+  .battle-top-controls .weather-box, .battle-top-controls .battle-count-box { padding:6px!important; }
+  .battle-count-box strong, .weather-box strong { font-size:.74rem; }
+  .party-manager-controls button { flex:1 1 calc(50% - 6px); }
+  .damage-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
 </style>
 <script src="js/stat-calculator.js"></script>
 <script src="js/damage-calculator.js"></script>
