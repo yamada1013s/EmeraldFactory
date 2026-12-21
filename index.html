@@ -736,13 +736,16 @@ function battleSpeciesNames(){
  dataset.filter(x=>(x.levelModes||[]).includes(battleLevelMode)).forEach(x=>{if(x.species?.id)names.set(x.species.id,x.species.ja||x.species.id)});
  return [...names.entries()].sort((a,b)=>a[1].localeCompare(b[1],"ja"));
 }
+function normalizeSpeciesSearchText(value){
+ return String(value||"").normalize("NFKC").replace(/[ぁ-ゖ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+0x60)).toLocaleLowerCase("ja");
+}
 function renderBattleSpeciesSuggestions(side){
  const input=document.getElementById(side+"-species"),list=document.getElementById(side+"-species-list");
  if(!input||!list)return;
- const query=input.value.trim().toLocaleLowerCase("ja");
+ const query=normalizeSpeciesSearchText(input.value.trim());
  if(!query){list.hidden=true;list.innerHTML="";return}
- const matches=battleSpeciesNames().filter(([id,name])=>name.toLocaleLowerCase("ja").includes(query)||id.toLowerCase().includes(query));
- matches.sort((a,b)=>Number(!a[1].toLocaleLowerCase("ja").startsWith(query))-Number(!b[1].toLocaleLowerCase("ja").startsWith(query))||a[1].localeCompare(b[1],"ja"));
+ const matches=battleSpeciesNames().filter(([id,name])=>normalizeSpeciesSearchText(name).includes(query)||normalizeSpeciesSearchText(id).includes(query));
+ matches.sort((a,b)=>Number(!normalizeSpeciesSearchText(a[1]).startsWith(query))-Number(!normalizeSpeciesSearchText(b[1]).startsWith(query))||a[1].localeCompare(b[1],"ja"));
  const choices=matches.slice(0,40);
  list.innerHTML=choices.length?choices.map(([id,name])=>'<button type="button" class="species-suggestion" role="option" data-species-name="'+esc(name)+'">'+esc(name)+'</button>').join(""):'<div class="species-suggestion-empty">該当するポケモンがありません</div>';
  list.hidden=false;
