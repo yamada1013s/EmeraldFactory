@@ -562,6 +562,13 @@ body.damage-mode .party-reset-button {
 .damage-result-note{font-size:.75rem;margin:6px 0!important}
 @media(max-width:700px){.stat-table{font-size:.76rem}.stat-table-head,.stat-table-row{padding:4px 5px;gap:3px}.damage-pattern-table{font-size:.75rem}}
 
+/* 実数値は必要なときだけ開く */
+.battle-stat-details{margin:5px 0;max-width:280px}
+.battle-stat-details>summary{display:inline-flex;align-items:center;cursor:pointer;list-style:none;padding:5px 10px;border:1px solid #cbdcc9;border-radius:6px;background:#edf5eb;color:#28543a;font-size:.78rem;font-weight:700}
+.battle-stat-details>summary::-webkit-details-marker{display:none}
+.battle-stat-details>summary::before{content:"＋";margin-right:6px}
+.battle-stat-details[open]>summary::before{content:"－"}
+.battle-stat-content{padding-top:4px}
 /* 攻撃側・防御側の実数値表をさらにコンパクトに表示 */
 .battle-stat-block{max-width:260px;margin:4px 0;padding:4px;background:#f7faf6;border:1px solid #dce8dc;border-radius:7px;min-width:0}
 .battle-stat-title{display:block;margin-bottom:3px;color:#244c37;font-size:.68rem}
@@ -973,9 +980,9 @@ function showBattleInfo(side){
  const abilities=(rental.speciesData?.abilities||[]).map(a=>ABILITY_NAMES_JA[a.id]||a.name||a.id).join("・")||"不明";
  const baseRank=selectedBattleRank(),selectedRanks=selectedBattleRanks();
  const availableRanks=(rental.ranks||[]).filter(r=>(!selectedRanks||selectedRanks.includes(r))&&(()=>{try{getRentalIvRange(rental,battleLevelMode,r);return true}catch(e){return false}})());
- let statsText='<p class="notice">周目が未指定のため、実数値は複数の候補を含みます。</p>';
+ let statsContent='<p class="notice">周目が未指定のため、実数値は複数の候補を含みます。</p>';
  if(baseRank&&availableRanks.length){
-  statsText=availableRanks.map(r=>{
+  statsContent=availableRanks.map(r=>{
    try{
     const stats=calculateRentalStatsRange(rental,battleLevelMode,r);
     const label=r===baseRank?"通常枠":"上位枠";
@@ -984,6 +991,7 @@ function showBattleInfo(side){
    }catch(e){return '<p>ランク'+r+'の実数値を表示できません。</p>'}
   }).join("");
  }
+ let statsText='<details class="battle-stat-details"><summary>実数値を見る</summary><div class="battle-stat-content">'+statsContent+'</div></details>';
  showBattlePokemonImage(side,rental);
  const abilityTips=(rental.speciesData?.abilities||[]).map(a=>{const name=ABILITY_NAMES_JA[a.id]||a.name||a.id,tip=ABILITY_DESCRIPTIONS_JA[a.id]||"説明未登録";return '<span class="ability-tip" title="'+esc(tip)+'">✦ '+esc(name)+'</span>'}).join("・")||"不明";
  const itemName=rental.item?.ja||"なし",itemTip=itemDescription(rental.item);
