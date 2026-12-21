@@ -418,7 +418,7 @@ body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
 .battle-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.battle-quick-grid span{min-width:0;padding:7px;background:#fff;border:1px solid #e1e8df;border-radius:7px;font-size:.82rem;overflow-wrap:anywhere}
 @media(max-width:700px){.battle-quick-grid{grid-template-columns:1fr}.battle-extra-controls>summary,.party-tools>summary,.side-condition-details>summary{padding:10px;font-size:.86rem}}
 .single-exchange-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;padding:10px 12px;border:1px solid #d7e3d8;border-radius:10px;background:#f5f8f4}.single-exchange-controls button{background:#315f43;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:750;cursor:pointer}.single-exchange-controls small{color:#53665a;line-height:1.5}@media(max-width:700px){.single-exchange-controls{align-items:stretch;flex-direction:column}.single-exchange-controls button{width:100%}}
-</style>
+.species-search-wrap{position:relative;width:100%;min-width:0}.species-suggestions{position:absolute;z-index:1000;top:calc(100% + 3px);left:0;right:0;max-height:min(45vh,280px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid #9caf9d;border-radius:9px;box-shadow:0 8px 22px #17241735}.species-suggestions[hidden]{display:none!important}.species-suggestion{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1ec;border-radius:0;padding:11px 12px;background:#fff;color:#20251f;font-size:16px;touch-action:manipulation}.species-suggestion:last-child{border-bottom:0}.species-suggestion:active,.species-suggestion:focus{background:#e7f2e8;outline:0}.species-suggestion-empty{padding:12px;color:#687368;font-size:.85rem}</style>
 <script src="js/stat-calculator.js"></script>
 <script src="js/damage-calculator.js"></script>
 </head>
@@ -458,7 +458,7 @@ body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
 <dialog id="rental-count-help" class="help-dialog" aria-labelledby="rental-count-help-title"><div class="help-dialog-header"><h3 id="rental-count-help-title">レンタル・交換回数のルール</h3><button type="button" id="rental-count-help-close" aria-label="閉じる">閉じる ✕</button></div><p>レンタル・交換回数は、最初にレンタルした回数も含めて入力してください。未入力の場合は通常枠のみを表示します。</p><table><thead><tr><th>回数</th><th>上位枠の数</th></tr></thead><tbody><tr><td>0～14回</td><td>0体</td></tr><tr><td>15～21回</td><td>1体</td></tr><tr><td>22～28回</td><td>2体</td></tr><tr><td>29～35回</td><td>3体</td></tr><tr><td>36～42回</td><td>4体</td></tr><tr><td>43回以上</td><td>5体</td></tr></tbody></table><p class="notice">上位枠が1体以上になると、指定した周目の次ランクに属するレンタルセットも候補に追加されます。</p></dialog>
 <details class="party-tools"><summary>パーティ管理・登録（3体管理を使う場合）</summary><div class="party-tools-content"><div class="party-manager detail-box"><strong>パーティ登録</strong><div class="party-manager-controls"><select id="saved-party-list"><option value="">保存済みパーティ</option></select><button type="button" id="save-party">現在のパーティを登録</button><button type="button" id="load-party">呼び出す</button><button type="button" id="delete-party">削除</button></div><small>登録したパーティは、このブラウザに保存されます。</small></div>
 <div id="party-overview" class="party-overview" aria-label="現在のパーティ"></div></div></details><div id="battle-quick-summary" class="battle-quick-summary"><strong>入力内容</strong><div class="battle-quick-grid"><span>⚔ 攻撃側：未選択</span><span>技：未選択</span><span>🛡 防御側：未選択</span></div></div><div class="single-exchange-controls"><button type="button" id="exchange-selected-pokemon">⇄ 選択中の1匹を交換</button><small>攻撃側・防御側で選択しているポケモン1匹ずつを交換します。能力ランクや状態などの設定も一緒に引き継ぎます。</small></div><div class="detail-grid battle-sides">
-<section class="detail-box battle-side"><h3>⚔ 攻撃側</h3><div class="party-slots" id="attacker-party-slots"><button type="button" class="active" data-party-side="attacker" data-party-slot="0">1体目</button><button type="button" data-party-side="attacker" data-party-slot="1">2体目</button><button type="button" data-party-side="attacker" data-party-slot="2">3体目</button></div><button type="button" class="party-reset-button" id="reset-attacker-party">自分のパーティをリセット</button><div class="battle-pokemon"><div class="battle-image-wrap"><img id="attacker-image" alt="攻撃側ポケモン" hidden><span id="attacker-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<div class="species-input-row"><input id="attacker-species" list="attacker-species-list" placeholder="例：カビゴン" autocomplete="off"><button type="button" class="species-clear" id="attacker-clear-species">解除</button></div><datalist id="attacker-species-list"></datalist></label></div></div>
+<section class="detail-box battle-side"><h3>⚔ 攻撃側</h3><div class="party-slots" id="attacker-party-slots"><button type="button" class="active" data-party-side="attacker" data-party-slot="0">1体目</button><button type="button" data-party-side="attacker" data-party-slot="1">2体目</button><button type="button" data-party-side="attacker" data-party-slot="2">3体目</button></div><button type="button" class="party-reset-button" id="reset-attacker-party">自分のパーティをリセット</button><div class="battle-pokemon"><div class="battle-image-wrap"><img id="attacker-image" alt="攻撃側ポケモン" hidden><span id="attacker-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<div class="species-search-wrap"><div class="species-input-row"><input id="attacker-species" placeholder="ポケモン名を入力・選択" autocomplete="off"><button type="button" class="species-clear" id="attacker-clear-species">解除</button></div><div id="attacker-species-list" class="species-suggestions" hidden role="listbox"></div></div></label></div></div>
 <label>レンタルセット<select id="attacker-set" style="width:100%"></select></label><label>特性<select id="attacker-ability" style="width:100%"><option value="">特性補正なし／未指定</option></select></label><div id="attacker-info" class="notice">ポケモンを選択してください。</div><details class="side-condition-details"><summary>能力ランク・状態（通常は変更不要）</summary><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
 <label>こうげき<select id="attacker-attack-stage"></select></label><label>ぼうぎょ<select id="attacker-defense-stage"></select></label>
 <label>とくこう<select id="attacker-spattack-stage"></select></label><label>とくぼう<select id="attacker-spdefense-stage"></select></label>
@@ -467,7 +467,7 @@ body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
 <div class="condition-group"><h5>HP・特性</h5><p>HPが関係する特性や、もらいびの発動状態を指定します。</p><label>残りHP（%）<input id="attacker-hp-percent" type="number" min="1" max="100" value="100"></label><label><input type="checkbox" id="attacker-berry-boost-active"> チイラ／ヤタピ発動済み（HP回復後も能力ランク補正を維持）</label><p>能力ランク欄には、チイラ／ヤタピの補正を加える前のランクを入力してください。交代やくろいきり等で能力ランクがリセットされた場合はチェックを外してください。</p><label><input type="checkbox" id="attacker-flash-fire-boost"> もらいび発動中（炎技1.5倍・交代で解除）</label></div>
 <div class="condition-group"><h5>技ごとの追加条件</h5><p>該当する技を使うときだけ変更してください。</p><label>連続成功回数（連続ぎり等）<input id="attacker-move-chain-count" type="number" min="1" max="5" value="1"></label><label>反撃対象の被ダメージ／がまんの蓄積合計<input id="attacker-received-damage" type="number" min="0" value="0"></label><label>受けた技の分類<select id="attacker-received-damage-class"><option value="physical">物理</option><option value="special">特殊</option></select></label><label>たくわえた回数（はきだす）<input id="attacker-stockpile-count" type="number" min="0" max="3" value="0"></label><label><input id="attacker-was-hit" type="checkbox"> このターン攻撃を受けた</label><label><input id="attacker-defense-curl" type="checkbox"> まるくなる使用済み（ころがる）</label><label><input id="attacker-charged-up" type="checkbox"> じゅうでん済み（電気技）</label><label><input id="attacker-helping-hand" type="checkbox"> てだすけを受けている</label><label><input id="attacker-focus-energy" type="checkbox"> きあいだめ使用済み（交代で解除）</label></div>
 <div class="condition-group condition-group-wide"><h5>めざめるパワー用の個体値</h5><p>めざめるパワーを使う場合のみ、レンタル個体の個体値を6項目すべて入力してください。未入力ではタイプ・威力を確定できません。ここで入力した個体値は、通常技の実数値範囲には反映せず、ランク別の範囲を使用します。</p><div class="condition-grid"><label>HP<input id="attacker-iv-hp" type="number" min="0" max="31" placeholder="0～31"></label><label>攻撃<input id="attacker-iv-attack" type="number" min="0" max="31" placeholder="0～31"></label><label>防御<input id="attacker-iv-defense" type="number" min="0" max="31" placeholder="0～31"></label><label>素早さ<input id="attacker-iv-speed" type="number" min="0" max="31" placeholder="0～31"></label><label>特攻<input id="attacker-iv-spattack" type="number" min="0" max="31" placeholder="0～31"></label><label>特防<input id="attacker-iv-spdefense" type="number" min="0" max="31" placeholder="0～31"></label></div></div></div></details><section class="detail-box move-box"><h3>使用する技</h3><label>技<select id="battle-move"><option value="">先に攻撃側のレンタルセットを選択してください</option></select></label><div id="battle-move-info" class="notice">攻撃側セットに含まれる技から選択します。</div><label class="critical-option"><input type="checkbox" id="battle-critical"> 急所に当たった場合</label></section></section>
-<section class="detail-box battle-side"><h3>🛡 防御側</h3><div class="party-slots" id="defender-party-slots"><button type="button" class="active" data-party-side="defender" data-party-slot="0">1体目</button><button type="button" data-party-side="defender" data-party-slot="1">2体目</button><button type="button" data-party-side="defender" data-party-slot="2">3体目</button></div><button type="button" class="party-reset-button" id="reset-defender-party">敵のパーティをリセット</button><div class="battle-pokemon"><div class="battle-image-wrap"><img id="defender-image" alt="防御側ポケモン" hidden><span id="defender-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<div class="species-input-row"><input id="defender-species" list="defender-species-list" placeholder="例：カビゴン" autocomplete="off"><button type="button" class="species-clear" id="defender-clear-species">解除</button></div><datalist id="defender-species-list"></datalist></label></div></div>
+<section class="detail-box battle-side"><h3>🛡 防御側</h3><div class="party-slots" id="defender-party-slots"><button type="button" class="active" data-party-side="defender" data-party-slot="0">1体目</button><button type="button" data-party-side="defender" data-party-slot="1">2体目</button><button type="button" data-party-side="defender" data-party-slot="2">3体目</button></div><button type="button" class="party-reset-button" id="reset-defender-party">敵のパーティをリセット</button><div class="battle-pokemon"><div class="battle-image-wrap"><img id="defender-image" alt="防御側ポケモン" hidden><span id="defender-image-placeholder">画像なし</span></div><div class="battle-pokemon-fields"><label>ポケモン名で検索<div class="species-search-wrap"><div class="species-input-row"><input id="defender-species" placeholder="ポケモン名を入力・選択" autocomplete="off"><button type="button" class="species-clear" id="defender-clear-species">解除</button></div><div id="defender-species-list" class="species-suggestions" hidden role="listbox"></div></div></label></div></div>
 <label>レンタルセット<select id="defender-set" style="width:100%"></select></label><label>特性<select id="defender-ability" style="width:100%"><option value="">特性補正なし／未指定</option></select></label><div id="defender-info" class="notice">ポケモンを選択してください。</div><details class="side-condition-details"><summary>能力ランク・状態（通常は変更不要）</summary><div class="side-condition"><h4>能力ランク・状態</h4><div class="condition-grid">
 <label>こうげき<select id="defender-attack-stage"></select></label><label>ぼうぎょ<select id="defender-defense-stage"></select></label>
 <label>とくこう<select id="defender-spattack-stage"></select></label><label>とくぼう<select id="defender-spdefense-stage"></select></label>
@@ -731,14 +731,29 @@ function rentalsForBattle(side){
    (!ranks||(x.ranks||[]).some(rank=>ranks.includes(rank)));
  });
 }
-function fillBattleSpecies(side){
+function battleSpeciesNames(){
  const names=new Map();
- dataset.filter(x=>(x.levelModes||[]).includes(battleLevelMode)).forEach(x=>{
-  if(x.species?.id)names.set(x.species.id,x.species.ja||x.species.id);
- });
- document.getElementById(side+"-species-list").innerHTML=[...names.entries()]
-  .sort((a,b)=>a[1].localeCompare(b[1],"ja"))
-  .map(([id,name])=>'<option value="'+esc(name)+'"></option>').join("");
+ dataset.filter(x=>(x.levelModes||[]).includes(battleLevelMode)).forEach(x=>{if(x.species?.id)names.set(x.species.id,x.species.ja||x.species.id)});
+ return [...names.entries()].sort((a,b)=>a[1].localeCompare(b[1],"ja"));
+}
+function renderBattleSpeciesSuggestions(side){
+ const input=document.getElementById(side+"-species"),list=document.getElementById(side+"-species-list");
+ if(!input||!list)return;
+ const query=input.value.trim().toLocaleLowerCase("ja");
+ if(!query){list.hidden=true;list.innerHTML="";return}
+ const matches=battleSpeciesNames().filter(([id,name])=>name.toLocaleLowerCase("ja").includes(query)||id.toLowerCase().includes(query));
+ matches.sort((a,b)=>Number(!a[1].toLocaleLowerCase("ja").startsWith(query))-Number(!b[1].toLocaleLowerCase("ja").startsWith(query))||a[1].localeCompare(b[1],"ja"));
+ const choices=matches.slice(0,40);
+ list.innerHTML=choices.length?choices.map(([id,name])=>'<button type="button" class="species-suggestion" role="option" data-species-name="'+esc(name)+'">'+esc(name)+'</button>').join(""):'<div class="species-suggestion-empty">該当するポケモンがありません</div>';
+ list.hidden=false;
+ list.querySelectorAll("[data-species-name]").forEach(button=>button.addEventListener("click",()=>{
+  input.value=button.dataset.speciesName;list.hidden=true;list.innerHTML="";
+  fillBattleSets(side);if(side==="attacker")fillBattleMoveOptions();
+  capturePartySlot(side);saveWorkingPartyState();renderDamageResults();
+ }));
+}
+function fillBattleSpecies(side){
+ const list=document.getElementById(side+"-species-list");if(list){list.hidden=true;list.innerHTML=""}
  fillBattleSets(side);
 }
 function fillBattleSets(side){
@@ -1361,7 +1376,13 @@ function initializePartySystem(){
 }
 function initializeBattleSelectors(){
  ["attacker","defender"].forEach(side=>{
-  document.getElementById(side+"-species").addEventListener("input",()=>{fillBattleSets(side);if(side==="attacker")fillBattleMoveOptions();renderDamageResults()});
+  const input=document.getElementById(side+"-species"),list=document.getElementById(side+"-species-list");
+  input.addEventListener("focus",()=>renderBattleSpeciesSuggestions(side));
+  input.addEventListener("keydown",event=>{if(event.key==="Escape"){list.hidden=true;list.innerHTML=""}});
+  document.addEventListener("click",event=>{if(!event.target.closest(".species-search-wrap")){list.hidden=true;list.innerHTML=""}});
+ });
+ ["attacker","defender"].forEach(side=>{
+  document.getElementById(side+"-species").addEventListener("input",()=>{renderBattleSpeciesSuggestions(side);fillBattleSets(side);if(side==="attacker")fillBattleMoveOptions();renderDamageResults()});
 document.getElementById(side+"-set").addEventListener("change",()=>{showBattleInfo(side);capturePartySlot(side);saveWorkingPartyState();if(side==="attacker")fillBattleMoveOptions();renderDamageResults()});
   document.getElementById(side+"-ability").addEventListener("change",()=>{capturePartySlot(side);saveWorkingPartyState();renderDamageResults()});
   fillBattleSpecies(side);
