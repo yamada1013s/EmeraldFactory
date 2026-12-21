@@ -548,6 +548,19 @@ body.damage-mode .party-reset-button {
   padding:5px 8px!important;
   min-height:32px;
 }
+/* 実数値をスマホでも崩れにくい3列表示にする */
+.stat-table{display:block!important;width:100%;max-width:420px;margin:8px 0 4px;font-size:.9rem}
+.stat-table-head,.stat-table-row{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(58px,1fr));align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #e2eae1}
+.stat-table-head{background:#edf4ed;color:#425746;font-size:.78rem;font-weight:700}
+.stat-table-row strong{font-weight:600;color:#263b2c}
+.stat-table-row span{text-align:center;font-variant-numeric:tabular-nums}
+.stat-table-note{margin-top:5px;font-size:.78rem}
+.damage-pattern-details{margin-top:8px;padding:7px 9px;border:1px solid #dce5dc;border-radius:8px;background:#f8faf7}
+.damage-pattern-details>summary{font-size:.82rem;line-height:1.4}
+.damage-pattern-table{margin-top:6px;font-size:.82rem}
+.damage-pattern-table th,.damage-pattern-table td{padding:6px 8px;text-align:center;white-space:nowrap}
+.damage-result-note{font-size:.75rem;margin:6px 0!important}
+@media(max-width:700px){.stat-table{font-size:.86rem}.stat-table-head,.stat-table-row{padding:8px 9px;gap:6px}.damage-pattern-table{font-size:.75rem}}
 </style>
 <script src="js/stat-calculator.js"></script>
 <script src="js/damage-calculator.js"></script>
@@ -1615,18 +1628,3 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 }
 </script>
 </body></html>
-<style>
-/* 実数値をスマホでも崩れにくい3列表示にする */
-.stat-table{display:block!important;width:100%;max-width:420px;margin:8px 0 4px;font-size:.9rem}
-.stat-table-head,.stat-table-row{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(58px,1fr));align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #e2eae1}
-.stat-table-head{background:#edf4ed;color:#425746;font-size:.78rem;font-weight:700}
-.stat-table-row strong{font-weight:600;color:#263b2c}
-.stat-table-row span{text-align:center;font-variant-numeric:tabular-nums}
-.stat-table-note{margin-top:5px;font-size:.78rem}
-.damage-pattern-details{margin-top:8px;padding:7px 9px;border:1px solid #dce5dc;border-radius:8px;background:#f8faf7}
-.damage-pattern-details>summary{font-size:.82rem;line-height:1.4}
-.damage-pattern-table{margin-top:6px;font-size:.82rem}
-.damage-pattern-table th,.damage-pattern-table td{padding:6px 8px;text-align:center;white-space:nowrap}
-.damage-result-note{font-size:.75rem;margin:6px 0!important}
-@media(max-width:700px){.stat-table{font-size:.86rem}.stat-table-head,.stat-table-row{padding:8px 9px;gap:6px}.damage-pattern-table{font-size:.75rem}}
-</style>
