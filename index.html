@@ -1125,10 +1125,11 @@ function renderMissingStatsChoice(side,r,ranks){
  const missing=ranks.filter(rank=>{try{getRentalIvRange(r,battleLevelMode,rank);return false}catch(e){return true}});
  if(!missing.length)return "";
  const fallbackRanks=missing.filter(rank=>{try{getProvisionalRentalIvRange(r,battleLevelMode,rank);return true}catch(e){return false}});
+ const canEstimate=fallbackRanks.length===missing.length;
  const title=side==="attacker"?"攻撃側":"防御側";
  const names=[["hp","HP"],["attack","攻撃"],["defense","防御"],["spAttack","特攻"],["spDefense","特防"],["speed","素早さ"]];
  const manual=state.mode==="manual"?'<div class="condition-grid">'+names.map(([k,label])=>'<label>'+label+'<input type="number" min="1" step="1" data-manual-side="'+side+'" data-manual-stat="'+k+'" value="'+esc(damageManualStats[side][k]??"")+'" placeholder="実数値"></label>').join("")+'</div>':"";
- return '<div class="card" style="margin:10px 0"><strong>'+title+'の実数値が未確定です</strong><p class="notice">ランク'+missing.join("・")+'の個体値範囲が'+esc(battleLevelMode)+'用データにありません。計算方法を選んでください。</p><label>計算方法 <select data-damage-choice="'+side+'"><option value="">選択してください</option>'+(fallbackRanks.length?'<option value="estimate" '+(state.mode==="estimate"?"selected":"") +'>仮値で計算（個体値の幅を反映）</option>':"")+'<option value="manual" '+(state.mode==="manual"?"selected":"")+'>実数値を個別入力</option></select></label>'+(fallbackRanks.length?"":'<p class="notice">別レベル区分にも個体値範囲がないため、仮値計算は利用できません。</p>')+manual+'</div>';
+ return '<div class="card" style="margin:10px 0"><strong>'+title+'の実数値が未確定です</strong><p class="notice">ランク'+missing.join("・")+'の個体値範囲が'+esc(battleLevelMode)+'用データにありません。計算方法を選んでください。</p><label>計算方法 <select data-damage-choice="'+side+'"><option value="">選択してください</option>'+(canEstimate?'<option value="estimate" '+(state.mode==="estimate"?"selected":"") +'>仮値で計算（個体値の幅を反映）</option>':"")+'<option value="manual" '+(state.mode==="manual"?"selected":"")+'>実数値を個別入力</option></select></label>'+(canEstimate?"":'<p class="notice">別レベル区分にも個体値範囲がないランクがあるため、仮値計算は利用できません。</p>')+manual+'</div>';
 }
 function bindMissingStatsChoices(root){
  root.querySelectorAll("[data-damage-choice]").forEach(el=>el.addEventListener("change",()=>{damageStatChoices[el.dataset.damageChoice].mode=el.value;renderDamageResults()}));
