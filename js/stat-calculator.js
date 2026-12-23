@@ -115,11 +115,14 @@ function getRentalIvRange(rental, levelMode, rank) {
         item.rank === rank
     );
 
-    // Lv.50の一部上位レンタルセットでは、セットの出現ランクと
-    // 個体値ランクが別管理のため、同じランクのOpen Level側のIV範囲を共用する。
-    if (!range && levelMode === "Lv.50") {
+    // 一部のレンタルセットでは、同じランクの個体値範囲を
+    // Lv.50とオープンレベルで共用するため、反対側のモードも参照する。
+    if (!range) {
+        const fallbackMode = levelMode === "Lv.50"
+            ? "オープンレベル"
+            : "Lv.50";
         range = (rental.ivRangeByRank || []).find(item =>
-            item.levelMode === "オープンレベル" &&
+            item.levelMode === fallbackMode &&
             item.rank === rank
         );
     }
