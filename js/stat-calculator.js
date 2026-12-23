@@ -110,22 +110,10 @@ const NATURE_EFFECTS = {
 // ランク・レベルモードから個体値範囲を取得
 function getRentalIvRange(rental, levelMode, rank) {
 
-    let range = (rental.ivRangeByRank || []).find(item =>
+    const range = (rental.ivRangeByRank || []).find(item =>
         item.levelMode === levelMode &&
         item.rank === rank
     );
-
-    // 一部のレンタルセットでは、同じランクの個体値範囲を
-    // Lv.50とオープンレベルで共用するため、反対側のモードも参照する。
-    if (!range) {
-        const fallbackMode = levelMode === "Lv.50"
-            ? "オープンレベル"
-            : "Lv.50";
-        range = (rental.ivRangeByRank || []).find(item =>
-            item.levelMode === fallbackMode &&
-            item.rank === rank
-        );
-    }
 
     if (!range) {
         throw new Error("指定されたランクの個体値データがありません。");
@@ -142,7 +130,8 @@ function calculateRentalStats(
     rental,
     levelMode,
     rank,
-    ivs = null
+    ivs = null,
+    ivRangeOverride = null
 ) {
 
     const level = levelMode === "Lv.50" ? 50 :
@@ -152,7 +141,7 @@ function calculateRentalStats(
         throw new Error("レベルモードが不正です。");
     }
 
-    const ivRange = getRentalIvRange(
+    const ivRange = ivRangeOverride || getRentalIvRange(
         rental,
         levelMode,
         rank
@@ -224,9 +213,9 @@ function calculateRentalStats(
 /**
  * 個体値の最低値・最高値で実数値を比較する
  */
-function calculateRentalStatsRange(rental, levelMode, rank) {
+function calculateRentalStatsRange(rental, levelMode, rank, ivRangeOverride = null) {
 
-    const range = getRentalIvRange(
+    const range = ivRangeOverride || getRentalIvRange(
         rental,
         levelMode,
         rank
@@ -244,14 +233,16 @@ function calculateRentalStatsRange(rental, levelMode, rank) {
         rental,
         levelMode,
         rank,
-        minIvs
+        minIvs,
+        range
     );
 
     const maxResult = calculateRentalStats(
         rental,
         levelMode,
         rank,
-        maxIvs
+        maxIvs,
+        range
     );
 
     const statRanges = {};
@@ -278,3 +269,15 @@ window.calculateRentalStatsRange = calculateRentalStatsRange;
 window.getRentalIvRange = getRentalIvRange;
 window.STAT_NAMES = STAT_NAMES;
 window.NATURE_EFFECTS = NATURE_EFFECTS;
+
+
+// 仮計算用：現在のレベル区分に個体値範囲がない場合のみ、反対側の登録範囲を参照する。
+function getProvisionalRentalIvRange(rental, levelMode, rank) {
+    const fallbackMode = levelMode === "Lv.50" ? "オープンレベル" : "Lv.50";
+    const range = (rental.ivRangeByRank || []).find(item =>
+        item.levelMode === fallbackMode && item.rank === rank
+    );
+    if (!range) throw new Error("仮計算に使える個体値範囲も登録されていません。");
+    return { min: range.min, max: range.max };
+}
+window.getProvisionalRentalIvRange = getProvisionalRentalIvRange;
