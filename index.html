@@ -1510,6 +1510,16 @@ function capturePartySlot(side){
  battleTeams[side][activePartySlot[side]]=slot;
 }
 function saveActivePartySlots(){capturePartySlot("attacker");capturePartySlot("defender")}
+function resetBattleStatStages(){
+ const keys=["attackStage","defenseStage","spattackStage","spdefenseStage","speedStage"];
+ ["attacker","defender"].forEach(side=>{
+  (battleTeams[side]||[]).forEach(slot=>{if(slot)keys.forEach(key=>slot[key]="0")});
+  keys.forEach(key=>{
+   const el=document.getElementById(side+"-"+key.replace("Stage","-stage"));
+   if(el)el.value="0";
+  });
+ });
+}
 function captureBattleConditions(){return {levelMode:battleLevelMode,round:document.getElementById("battle-round").value,match:document.getElementById("battle-match").value,rentalCount:document.getElementById("battle-rental-count").value,weather:document.getElementById("battle-weather").value,mudSport:document.getElementById("battle-mud-sport").checked,waterSport:document.getElementById("battle-water-sport").checked,reflect:document.getElementById("battle-reflect").checked,lightScreen:document.getElementById("battle-light-screen").checked,critical:document.getElementById("battle-critical").checked}}
 function restoreBattleConditions(state){if(!state)return;if(state.levelMode==="Lv.50"||state.levelMode==="オープンレベル"){battleLevelMode=state.levelMode;document.querySelectorAll("[data-battle-level]").forEach(b=>b.classList.toggle("active",b.dataset.battleLevel===battleLevelMode))}document.getElementById("battle-round").value=state.round||"";document.getElementById("battle-match").value=state.match||"";document.getElementById("battle-rental-count").value=state.rentalCount??"";document.getElementById("battle-weather").value=state.weather||"none";document.getElementById("battle-mud-sport").checked=!!state.mudSport;document.getElementById("battle-water-sport").checked=!!state.waterSport;document.getElementById("battle-reflect").checked=!!state.reflect;document.getElementById("battle-light-screen").checked=!!state.lightScreen;document.getElementById("battle-critical").checked=!!state.critical}
 function saveWorkingPartyState(){try{localStorage.setItem(WORKING_PARTY_KEY,JSON.stringify({battleTeams,activePartySlot,battleConditions:captureBattleConditions()}))}catch(e){console.warn("パーティの自動保存に失敗しました",e)}}
@@ -1628,7 +1638,11 @@ document.getElementById(side+"-set").addEventListener("change",()=>{showBattleIn
   document.getElementById(side+"-ability").addEventListener("change",()=>{capturePartySlot(side);saveWorkingPartyState();renderDamageResults()});
   fillBattleSpecies(side);
  });
- ["battle-round","battle-match","battle-rental-count"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{["attacker","defender"].forEach(side=>fillBattleSets(side));fillBattleMoveOptions();renderDamageResults();saveWorkingPartyState()}));
+ ["battle-round","battle-match","battle-rental-count"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{
+  if(id==="battle-match")resetBattleStatStages();
+  ["attacker","defender"].forEach(side=>fillBattleSets(side));
+  fillBattleMoveOptions();renderDamageResults();saveWorkingPartyState()
+ }));
  const rentalHelp=document.getElementById("rental-count-help");
  document.getElementById("rental-count-help-open").addEventListener("click",()=>rentalHelp.showModal());
  document.getElementById("rental-count-help-close").addEventListener("click",()=>rentalHelp.close());
