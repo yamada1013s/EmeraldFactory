@@ -1107,8 +1107,6 @@ function selectedBattleRanks(){
  if(rank<8&&strongerRentalSlots()>0)ranks.push(rank+1);
  return ranks;
 }
-const damageStatChoices={attacker:{key:"",mode:""},defender:{key:"",mode:""}};
-const damageManualStats={attacker:{},defender:{}};
 const DAMAGE_STAT_KEYS=["hp","attack","defense","spAttack","spDefense","speed"];
 function damageRankList(r,requiredIvs=null){
  const ranks=selectedBattleRanks();
@@ -1119,35 +1117,14 @@ function damageRankList(r,requiredIvs=null){
  });
 }
 function damageStatsNeedChoice(r,ranks){return ranks.some(rank=>{try{getRentalIvRange(r,battleLevelMode,rank);return false}catch(e){return true}})}
-function damageChoiceKey(r,ranks){return [r.sourceIndex,battleLevelMode,ranks.join(",")].join("|")}
-function renderMissingStatsChoice(side,r,ranks){
- const state=damageStatChoices[side],key=damageChoiceKey(r,ranks);
- if(state.key!==key){state.key=key;state.mode="";damageManualStats[side]={};}
- const missing=ranks.filter(rank=>{try{getRentalIvRange(r,battleLevelMode,rank);return false}catch(e){return true}});
- if(!missing.length)return "";
- const fallbackRanks=missing.filter(rank=>{try{getProvisionalRentalIvRange(r,battleLevelMode,rank);return true}catch(e){return false}});
- const canEstimate=fallbackRanks.length===missing.length;
- const title=side==="attacker"?"攻撃側":"防御側";
- const names=[["hp","HP"],["attack","攻撃"],["defense","防御"],["spAttack","特攻"],["spDefense","特防"],["speed","素早さ"]];
- const manual=state.mode==="manual"?'<div class="condition-grid">'+names.map(([k,label])=>'<label>'+label+'<input type="number" min="1" step="1" data-manual-side="'+side+'" data-manual-stat="'+k+'" value="'+esc(damageManualStats[side][k]??"")+'" placeholder="実数値"></label>').join("")+'</div>':"";
- return '<div class="card" style="margin:10px 0"><strong>'+title+'の実数値が未確定です</strong><p class="notice">ランク'+missing.join("・")+'の個体値範囲が'+esc(battleLevelMode)+'用データにありません。計算方法を選んでください。</p><label>計算方法 <select data-damage-choice="'+side+'"><option value="">選択してください</option>'+(canEstimate?'<option value="estimate" '+(state.mode==="estimate"?"selected":"") +'>仮値で計算（個体値の幅を反映）</option>':"")+'<option value="manual" '+(state.mode==="manual"?"selected":"")+'>実数値を個別入力</option></select></label>'+(canEstimate?"":'<p class="notice">別レベル区分にも個体値範囲がないランクがあるため、仮値計算は利用できません。</p>')+manual+'</div>';
-}
-function bindMissingStatsChoices(root){
- root.querySelectorAll("[data-damage-choice]").forEach(el=>el.addEventListener("change",()=>{damageStatChoices[el.dataset.damageChoice].mode=el.value;renderDamageResults()}));
- root.querySelectorAll("[data-manual-stat]").forEach(el=>el.addEventListener("change",()=>{damageManualStats[el.dataset.manualSide][el.dataset.manualStat]=el.value;renderDamageResults()}));
-}
 function getDamageSideStatsRange(r,ranks,side){
- const choice=damageStatChoices[side];
  return ranks.map(rank=>{
   try{return {rank,...calculateRentalStatsRange(r,battleLevelMode,rank)}}
   catch(e){
-   if(choice.mode==="estimate")return {rank,...calculateRentalStatsRange(r,battleLevelMode,rank,getProvisionalRentalIvRange(r,battleLevelMode,rank))};
-   if(choice.mode==="manual"){
-    const values=damageManualStats[side],stats={};
-    for(const key of DAMAGE_STAT_KEYS){const value=Number(values[key]);if(values[key]==null||values[key]===""||!Number.isInteger(value)||value<=0)throw new Error((side==="attacker"?"攻撃側":"防御側")+"の実数値（"+STAT_NAMES[key]+"）を正しく入力してください。");stats[key]=value;}
-    return {rank,minStats:stats,maxStats:stats,statRanges:Object.fromEntries(DAMAGE_STAT_KEYS.map(k=>[k,{min:stats[k],max:stats[k]}]))};
-   }
-   throw e;
+   let ivRange;
+   try{ivRange=getProvisionalRentalIvRange(r,battleLevelMode,rank)}
+   catch(f){ivRange={min:0,max:31};}
+   return {rank,...calculateRentalStatsRange(r,battleLevelMode,rank,ivRange),provisional:true,ivRange};
   }
  });
 }
@@ -1410,18 +1387,8 @@ function renderDamageResults(){
  const ar=damageRankList(a,m.id==="hidden-power"?hiddenPowerIVValues():null),dr=damageRankList(d),rows=[];
  if(!ar.length||!dr.length){out.textContent="指定した周目に該当する候補の組み合わせがありません。周目を未指定にするか、別の周目を選んでください。";return}
  const aNeeds=damageStatsNeedChoice(a,ar),dNeeds=damageStatsNeedChoice(d,dr);
- if(!aNeeds){damageStatChoices.attacker={key:"",mode:""};damageManualStats.attacker={};}
- if(!dNeeds){damageStatChoices.defender={key:"",mode:""};damageManualStats.defender={};}
- let choiceHtml="";
- if(aNeeds)choiceHtml+=renderMissingStatsChoice("attacker",a,ar);
- if(dNeeds)choiceHtml+=renderMissingStatsChoice("defender",d,dr);
- if(choiceHtml){
-  out.innerHTML='<div class="damage-choice-overlay"><div class="damage-choice-modal"><h3>実数値が未確定のため計算できません</h3><p>このままでは正確なダメージを算出できません。攻撃側・防御側それぞれについて、計算方法を選択してください。</p>'+choiceHtml+'</div></div>';
-  bindMissingStatsChoices(out);
-  if((aNeeds&&damageStatChoices.attacker.mode==="")||(dNeeds&&damageStatChoices.defender.mode===""))return;
-  if((aNeeds&&damageStatChoices.attacker.mode==="manual"&&DAMAGE_STAT_KEYS.some(k=>damageManualStats.attacker[k]==null||damageManualStats.attacker[k]===""))||(dNeeds&&damageStatChoices.defender.mode==="manual"&&DAMAGE_STAT_KEYS.some(k=>damageManualStats.defender[k]==null||damageManualStats.defender[k]==="")))return;
- }
  const aStats=getDamageSideStatsRange(a,ar,"attacker"),dStats=getDamageSideStatsRange(d,dr,"defender");
+
  ar.forEach((ra,i)=>dr.forEach((rd,j)=>rows.push({ra,rd,v:damageRange(a,d,m,ra,rd,{attacker:aStats[i],defender:dStats[j]})})));
  const lo=Math.min(...rows.map(x=>x.v.min)),hi=Math.max(...rows.map(x=>x.v.max)),hpMin=Math.min(...rows.map(x=>x.v.hpMin)),hpMax=Math.max(...rows.map(x=>x.v.hpMax)),pct=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
  const curMin=Math.max(1,Math.floor(hpMin*pct/100)),curMax=Math.max(1,Math.floor(hpMax*pct/100)),pctMin=lo/hpMax*100,pctMax=hi/hpMin*100,remMin=Math.max(0,curMin-hi),remMax=Math.max(0,curMax-lo),ko=getKoLabel(lo,hi,curMin,curMax),v=rows[0].v;
@@ -1458,11 +1425,10 @@ function renderDamageResults(){
  const stageParts=["attack","defense","spattack","spdefense","speed"].flatMap(key=>["attacker","defender"].map(side=>{const value=Number(document.getElementById(side+"-"+key+"-stage").value);return value?((side==="attacker"?"攻撃側":"防御側")+stageNames[key]+(value>0?" +":" ")+value):null})).filter(Boolean);
  const stageSummary=stageParts.length?'<p class="stage-summary">現在の能力ランク：'+stageParts.map(esc).join(" ／ ")+'</p>':"";
  const warningHtml=warnings.length?'<p class="notice">確認事項：'+warnings.map(esc).join("／")+'</p>':"";
- const estimateSides=["attacker","defender"].filter(side=>damageStatChoices[side].key&&damageStatChoices[side].mode==="estimate");
- const manualSides=["attacker","defender"].filter(side=>damageStatChoices[side].key&&damageStatChoices[side].mode==="manual");
- const estimateDetails=estimateSides.map(side=>{const values=side==="attacker"?aStats:dStats;const rental=side==="attacker"?a:d;return (side==="attacker"?"攻撃側":"防御側")+"："+values.filter(x=>{try{getRentalIvRange(rental,battleLevelMode,x.rank);return false}catch(e){return true}}).map(x=>"ランク"+x.rank+" 個体値"+x.ivRange.min+"～"+x.ivRange.max).join("、")}).join(" ／ ");
- const choiceNote=estimateSides.length?'<p class="notice">仮計算：'+estimateDetails+'（別レベル区分の登録範囲を代用）。ダメージ・割合の幅には個体値差とダメージ乱数が含まれます。</p>':manualSides.length?'<p class="notice">実数値を手入力した側：'+manualSides.map(side=>side==="attacker"?"攻撃側":"防御側").join("・")+'。入力した実数値を固定して計算しています。</p>':"";
- const spreadNote=estimateSides.length?'<p class="notice">仮計算のブレ幅：ダメージ '+(hi-lo)+'（'+lo+'～'+hi+'）／ダメージ割合 '+formatDamagePercent(pctMax-pctMin)+'ポイント（'+formatDamagePercent(pctMin)+'～'+formatDamagePercent(pctMax)+'）。</p>':"";
+ const estimateSides=[{side:"attacker",values:aStats},{side:"defender",values:dStats}].filter(x=>x.values.some(v=>v.provisional));
+ const estimateDetails=estimateSides.map(x=>(x.side==="attacker"?"攻撃側":"防御側")+"："+x.values.filter(v=>v.provisional).map(v=>"ランク"+v.rank+" 個体値"+v.ivRange.min+"～"+v.ivRange.max).join("、")).join(" ／ ");
+ const choiceNote=estimateSides.length?'<p class="notice damage-uncertainty-note">上位型のため個体値のブレがあり得ます。'+estimateDetails+'。ダメージ・割合は個体値とダメージ乱数を含む振れ幅で表示しています。</p>':"";
+ const spreadNote="";
  out.innerHTML=choiceHtml+choiceNote+spreadNote+warningHtml+stageSummary+'<p><strong>'+esc(a.species.ja)+'「'+esc(m.ja||m.id)+'」→ '+esc(d.species.ja)+'</strong></p><div class="damage-summary"><div class="damage-metric">ダメージ<strong>'+lo+'～'+hi+'</strong></div><div class="damage-metric">防御側の最大HP範囲<strong>'+hpMin+'～'+hpMax+'</strong></div><div class="damage-metric">現在HP（'+pct+'%）<strong>'+curMin+'～'+curMax+'</strong></div><div class="damage-metric damage-percent-metric">ダメージ割合<strong class="damage-percent">'+formatDamagePercent(pctMin)+'～'+formatDamagePercent(pctMax)+'（'+ko+'）</strong></div><div class="damage-metric">被弾後の残りHP<strong>'+remMin+'～'+remMax+'</strong><span class="stat">最大HP比 '+formatDamagePercent(remMin/hpMax*100)+'～'+formatDamagePercent(remMax/hpMin*100)+'</span><div class="hp-bar"><span style="width:'+Math.max(0,Math.min(100,remMax/hpMin*100))+'%"></span></div></div></div><p>タイプ相性：'+v.effectiveness+'倍 ／ タイプ一致：'+(v.stab?"あり":"なし")+' ／ '+(v.cls==="physical"?"物理":"特殊")+' ／ 急所率：'+getCriticalChance(a,m,d).toFixed(2)+'%</p><p class="stat">計算候補：'+rows.length+'通り</p><details class="damage-pattern-details"><summary>ダメージの内訳を見る（'+rows.length+'通り）</summary><table class="damage-pattern-table"><thead><tr><th>候補</th><th>ダメージ</th><th>割合</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.v.min+'～'+x.v.max+'</td><td>'+formatDamagePercent(x.v.min/hpMax*100)+'～'+formatDamagePercent(x.v.max/hpMin*100)+'</td></tr>').join("")+'</tbody></table></details><p class="notice damage-result-note">命中した場合のダメージです（命中率・回避率は含みません）。</p>';
  if(choiceHtml)bindMissingStatsChoices(out);
  }catch(e){out.textContent="計算エラー："+e.message}
