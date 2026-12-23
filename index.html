@@ -1106,13 +1106,44 @@ function selectedBattleRanks(){
  if(rank<8&&strongerRentalSlots()>0)ranks.push(rank+1);
  return ranks;
 }
+const damageStatChoices={attacker:{key:"",mode:""},defender:{key:"",mode:""}};
+const damageManualStats={attacker:{},defender:{}};
+const DAMAGE_STAT_KEYS=["hp","attack","defense","spAttack","spDefense","speed"];
 function damageRankList(r,requiredIvs=null){
  const ranks=selectedBattleRanks();
  return (r.ranks||[]).filter(n=>{
   if(ranks&&!ranks.includes(n))return false;
-  let range;
-  try{range=getRentalIvRange(r,battleLevelMode,n)}catch(e){return false}
-  return !requiredIvs||requiredIvs.every(iv=>iv>=range.min&&iv<=range.max);
+  if(!requiredIvs)return true;
+  try{const range=getRentalIvRange(r,battleLevelMode,n);return requiredIvs.every(iv=>iv>=range.min&&iv<=range.max)}catch(e){return false}
+ });
+}
+function damageStatsNeedChoice(r,ranks){return ranks.some(rank=>{try{getRentalIvRange(r,battleLevelMode,rank);return false}catch(e){return true}})}
+function damageChoiceKey(r,ranks){return [r.sourceIndex,battleLevelMode,ranks.join(",")].join("|")}
+function renderMissingStatsChoice(side,r,ranks){
+ const state=damageStatChoices[side],key=damageChoiceKey(r,ranks);
+ if(state.key!==key){state.key=key;state.mode="";damageManualStats[side]={};}
+ const missing=ranks.filter(rank=>{try{getRentalIvRange(r,battleLevelMode,rank);return false}catch(e){return true}});
+ if(!missing.length)return "";
+ const fallbackRanks=missing.filter(rank=>{try{getProvisionalRentalIvRange(r,battleLevelMode,rank);return true}catch(e){return false}});
+ const title=side==="attacker"?"攻撃側":"防御側";
+ const names=[["hp","HP"],["attack","攻撃"],["defense","防御"],["spAttack","特攻"],["spDefense","特防"],["speed","素早さ"]];
+ const manual=state.mode==="manual"?'<div class="condition-grid">'+names.map(([k,label])=>'<label>'+label+'<input type="number" min="1" step="1" data-manual-side="'+side+'" data-manual-stat="'+k+'" value="'+esc(damageManualStats[side][k]??"")+'" placeholder="実数値"></label>').join("")+'</div>':"";
+ return '<div class="card" style="margin:10px 0"><strong>'+title+'の実数値が未確定です</strong><p class="notice">ランク'+missing.join("・")+'の個体値範囲が'+esc(battleLevelMode)+'用データにありません。計算方法を選んでください。</p><label>計算方法 <select data-damage-choice="'+side+'"><option value="">選択してください</option>'+(fallbackRanks.length?'<option value="estimate" '+(state.mode==="estimate"?"selected":"") +'>仮値で計算（個体値の幅を反映）</option>':"")+'<option value="manual" '+(state.mode==="manual"?"selected":"")+'>実数値を個別入力</option></select></label>'+(fallbackRanks.length?"":'<p class="notice">別レベル区分にも個体値範囲がないため、仮値計算は利用できません。</p>')+manual+'</div>';
+}
+function bindMissingStatsChoices(root){
+ root.querySelectorAll("[data-damage-choice]").forEach(el=>el.addEventListener("change",()=>{damageStatChoices[el.dataset.damageChoice].mode=el.value;renderDamageResults()}));
+ root.querySelectorAll("[data-manual-stat]").forEach(el=>el.addEventListener("change",()=>{damageManualStats[el.dataset.manualSide][el.dataset.manualStat]=el.value;renderDamageResults()}));
+}
+function getDamageSideStatsRange(r,ranks,side){
+ const choice=damageStatChoices[side];
+ if(choice.mode==="manual"){
+  const values=damageManualStats[side],stats={};
+  for(const key of DAMAGE_STAT_KEYS){const value=Number(values[key]);if(values[key]==null||values[key]===""||!Number.isInteger(value)||value<=0)throw new Error((side==="attacker"?"攻撃側":"防御側")+"の実数値（"+STAT_NAMES[key]+"）を正しく入力してください。");stats[key]=value;}
+  return ranks.map(rank=>({rank,minStats:stats,maxStats:stats,statRanges:Object.fromEntries(DAMAGE_STAT_KEYS.map(k=>[k,{min:stats[k],max:stats[k]}]))}));
+ }
+ return ranks.map(rank=>{
+  try{return {rank,...calculateRentalStatsRange(r,battleLevelMode,rank)}}
+  catch(e){if(choice.mode!=="estimate")throw e;return {rank,...calculateRentalStatsRange(r,battleLevelMode,rank,getProvisionalRentalIvRange(r,battleLevelMode,rank))}}
  });
 }
 function getPsywaveRollPercents(){return Array.from({length:11},(_,i)=>50+i*10)}
@@ -1329,8 +1360,8 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
  if(value>0)value=Math.max(1,Math.floor(value*randomPercent/100));
  return {damage:value,effectiveness,stab,cls};
 }
-function damageRange(a,d,m,ra,rd){
- const as=calculateRentalStatsRange(a,battleLevelMode,ra),ds=calculateRentalStatsRange(d,battleLevelMode,rd),cls=getDamageClass(getMoveType(m)),ak=cls==="physical"?"attack":"spAttack",dk=cls==="physical"?"defense":"spDefense";
+function damageRange(a,d,m,ra,rd,statOverrides={}){
+ const as=statOverrides.attacker||calculateRentalStatsRange(a,battleLevelMode,ra),ds=statOverrides.defender||calculateRentalStatsRange(d,battleLevelMode,rd),cls=getDamageClass(getMoveType(m)),ak=cls==="physical"?"attack":"spAttack",dk=cls==="physical"?"defense":"spDefense";
  const rolls=m.id==="psywave"?getPsywaveRollPercents():Array.from({length:16},(_,i)=>85+i),values=[];
  const defenderPercent=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
  const currentHpAtMax=Math.max(1,Math.floor(ds.maxStats.hp*defenderPercent/100)),currentHpAtMin=Math.max(1,Math.floor(ds.minStats.hp*defenderPercent/100));
@@ -1372,7 +1403,18 @@ function renderDamageResults(){
   return;
  }
  const ar=damageRankList(a,m.id==="hidden-power"?hiddenPowerIVValues():null),dr=damageRankList(d),rows=[];
- ar.forEach(ra=>dr.forEach(rd=>rows.push({ra,rd,v:damageRange(a,d,m,ra,rd)})));if(!rows.length){out.textContent="指定した周目に該当する候補の組み合わせがありません。周目を未指定にするか、別の周目を選んでください。";return}
+ if(!ar.length||!dr.length){out.textContent="指定した周目に該当する候補の組み合わせがありません。周目を未指定にするか、別の周目を選んでください。";return}
+ const aNeeds=damageStatsNeedChoice(a,ar),dNeeds=damageStatsNeedChoice(d,dr);
+ let choiceHtml="";
+ if(aNeeds)choiceHtml+=renderMissingStatsChoice("attacker",a,ar);
+ if(dNeeds)choiceHtml+=renderMissingStatsChoice("defender",d,dr);
+ if(choiceHtml){
+  out.innerHTML=choiceHtml;bindMissingStatsChoices(out);
+  if((aNeeds&&damageStatChoices.attacker.mode==="")||(dNeeds&&damageStatChoices.defender.mode===""))return;
+  if((aNeeds&&damageStatChoices.attacker.mode==="manual"&&DAMAGE_STAT_KEYS.some(k=>damageManualStats.attacker[k]==null||damageManualStats.attacker[k]===""))||(dNeeds&&damageStatChoices.defender.mode==="manual"&&DAMAGE_STAT_KEYS.some(k=>damageManualStats.defender[k]==null||damageManualStats.defender[k]==="")))return;
+ }
+ const aStats=getDamageSideStatsRange(a,ar,"attacker"),dStats=getDamageSideStatsRange(d,dr,"defender");
+ ar.forEach((ra,i)=>dr.forEach((rd,j)=>rows.push({ra,rd,v:damageRange(a,d,m,ra,rd,{attacker:aStats[i],defender:dStats[j]})})));
  const lo=Math.min(...rows.map(x=>x.v.min)),hi=Math.max(...rows.map(x=>x.v.max)),hpMin=Math.min(...rows.map(x=>x.v.hpMin)),hpMax=Math.max(...rows.map(x=>x.v.hpMax)),pct=Math.max(1,Math.min(100,Number(document.getElementById("defender-hp-percent").value)||100));
  const curMin=Math.max(1,Math.floor(hpMin*pct/100)),curMax=Math.max(1,Math.floor(hpMax*pct/100)),pctMin=lo/hpMax*100,pctMax=hi/hpMin*100,remMin=Math.max(0,curMin-hi),remMax=Math.max(0,curMax-lo),ko=getKoLabel(lo,hi,curMin,curMax),v=rows[0].v;
  const warnings=[],rawAa=document.getElementById("attacker-ability").value,rawDa=document.getElementById("defender-ability").value,aa=getEffectiveAbility("attacker"),da=getEffectiveAbility("defender"),atkStage=Number(document.getElementById("attacker-attack-stage").value),defAtkStage=Number(document.getElementById("defender-attack-stage").value),weatherSuppressed=aa==="cloud_nine"||da==="cloud_nine",receivedClass=document.getElementById("attacker-received-damage-class").value;
