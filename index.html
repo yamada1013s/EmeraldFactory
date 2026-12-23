@@ -1409,6 +1409,8 @@ function renderDamageResults(){
  const ar=damageRankList(a,m.id==="hidden-power"?hiddenPowerIVValues():null),dr=damageRankList(d),rows=[];
  if(!ar.length||!dr.length){out.textContent="指定した周目に該当する候補の組み合わせがありません。周目を未指定にするか、別の周目を選んでください。";return}
  const aNeeds=damageStatsNeedChoice(a,ar),dNeeds=damageStatsNeedChoice(d,dr);
+ if(!aNeeds){damageStatChoices.attacker={key:"",mode:""};damageManualStats.attacker={};}
+ if(!dNeeds){damageStatChoices.defender={key:"",mode:""};damageManualStats.defender={};}
  let choiceHtml="";
  if(aNeeds)choiceHtml+=renderMissingStatsChoice("attacker",a,ar);
  if(dNeeds)choiceHtml+=renderMissingStatsChoice("defender",d,dr);
