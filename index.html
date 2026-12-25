@@ -1309,7 +1309,7 @@ function damageAtStats(a,d,m,atk,def,randomPercent=100,maxHpForAbility=null,powe
   power=getFlailReversalPower(currentHp,maxHpForAbility);
  }
  if(m.id==="return")power=0;
- if(m.id==="frustration")power=102;
+ if(m.id==="frustration")power=0;
  if(m.id==="fury-cutter"||m.id==="rollout"||m.id==="ice-ball"){
   const count=Math.max(1,Math.min(5,Number(document.getElementById("attacker-move-chain-count").value)||1));
   power=m.id==="fury-cutter"?Math.min(160,m.moveData.power*Math.pow(2,count-1)):m.moveData.power*Math.pow(2,count-1);
