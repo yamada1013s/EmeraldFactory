@@ -608,6 +608,17 @@ body.damage-mode .party-reset-button {
  #damage-sticky .sticky-damage-ko{font-size:.8rem;font-weight:700;color:#174d2c;white-space:nowrap}
 }
 
+/* 実数値・ランク補正後を横並びの折りたたみタブにする */
+.battle-stat-tabs{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;margin-top:5px}
+.battle-stat-tabs>.battle-stat-details{flex:0 1 auto;min-width:0;margin:0}
+.battle-stat-tabs>.battle-stat-details>summary{white-space:nowrap;padding:5px 9px;border:1px solid #dce8dc;border-radius:7px;background:#f2f6f0;color:#244c37;font-size:.75rem;font-weight:700;cursor:pointer;list-style:none}
+.battle-stat-tabs>.battle-stat-details>summary::-webkit-details-marker{display:none}
+.battle-stat-tabs>.battle-stat-details[open]{flex-basis:100%}
+.battle-stat-tabs>.battle-stat-details[open]>summary{display:inline-block;margin-bottom:4px;background:#e7f2e8;border-color:#8eb99a}
+.battle-stat-tabs .battle-stat-content{padding-top:2px}
+@media(max-width:700px){.battle-stat-tabs{gap:5px}.battle-stat-tabs>.battle-stat-details>summary{font-size:.72rem;padding:5px 8px}}
+
+
 /* ランク補正後の4列テーブル：実数値表と同じサイズ感 */
 .stage-adjusted-block{width:100%;max-width:260px;min-width:0}
 .stage-adjusted-grid{
@@ -1050,13 +1061,13 @@ function showBattleInfo(side){
    }catch(e){return '<p>ランク'+r+'の実数値を表示できません。</p>'}
   }).join("");
  }
- let statsText='<details class="battle-stat-details"><summary>実数値を見る</summary><div class="battle-stat-content">'+statsContent+'</div></details>';
+  let statsText='<details class="battle-stat-details"><summary>実数値</summary><div class="battle-stat-content">'+statsContent+'</div></details>';
  showBattlePokemonImage(side,rental);
  const abilityTips=(rental.speciesData?.abilities||[]).map(a=>{const name=ABILITY_NAMES_JA[a.id]||a.name||a.id,tip=ABILITY_DESCRIPTIONS_JA[a.id]||"説明未登録";return '<details class="battle-info-detail"><summary>✦ '+esc(name)+'</summary><p>'+esc(tip)+'</p></details>'}).join("")||"不明";
  const itemName=rental.item?.ja||"なし",itemTip=itemDescription(rental.item);
  const itemInfo='<details class="battle-info-detail"><summary>▣ '+esc(itemName)+'（効果を見る）</summary><p>'+esc(itemTip)+'</p></details>';
- const stageAdjusted=baseRank&&availableRanks.length?availableRanks.map(r=>{try{const stats=calculateRentalStatsRange(rental,battleLevelMode,r),keys=[["attack","attack"],["defense","defense"],["spAttack","spattack"],["spDefense","spdefense"],["speed","speed"]],label=r===baseRank?"通常枠":"上位枠";return '<div class="battle-stat-block stage-adjusted-block"><strong class="battle-stat-title">'+label+'（ランク'+r+'）ランク補正後</strong><div class="battle-stat-grid stage-adjusted-grid"><span class="battle-stat-head">能力</span><span class="battle-stat-head">能力ランク</span><span class="battle-stat-head">最低</span><span class="battle-stat-head">最高</span>'+keys.map(([stat,field])=>{const stage=Number(document.getElementById(side+"-"+field+"-stage").value);return '<strong>'+STAT_NAMES[stat]+'</strong><span>'+(stage>0?"+"+stage:stage===0?"±0":stage)+'</span><span>'+applyStatStage(stats.statRanges[stat].min,stage)+'</span><span>'+applyStatStage(stats.statRanges[stat].max,stage)+'</span>'}).join("")+'</div></div>'}catch(e){return ""}}).join(""):"";
- target.innerHTML='<p><strong>タイプ：</strong>'+esc(types)+'</p><div class="battle-info-row"><strong>✦ 特性：</strong><div class="battle-info-values">'+abilityTips+'</div></div><div class="battle-info-row"><strong>持ち物：</strong><div class="battle-info-values">'+itemInfo+'</div></div><p><strong>技：</strong>'+esc(moves)+'</p>'+statsText+stageAdjusted;
+  const stageAdjusted=baseRank&&availableRanks.length?'<details class="battle-stat-details stage-adjusted-details"><summary>ランク補正後</summary><div class="battle-stat-content">'+availableRanks.map(r=>{try{const stats=calculateRentalStatsRange(rental,battleLevelMode,r),keys=[["attack","attack"],["defense","defense"],["spAttack","spattack"],["spDefense","spdefense"],["speed","speed"]],label=r===baseRank?"通常枠":"上位枠";return '<div class="battle-stat-block stage-adjusted-block"><strong class="battle-stat-title">'+label+'（ランク'+r+'）</strong><div class="battle-stat-grid stage-adjusted-grid"><span class="battle-stat-head">能力</span><span class="battle-stat-head">能力ランク</span><span class="battle-stat-head">最低</span><span class="battle-stat-head">最高</span>'+keys.map(([stat,field])=>{const stage=Number(document.getElementById(side+"-"+field+"-stage").value);return '<strong>'+STAT_NAMES[stat]+'</strong><span>'+(stage>0?"+"+stage:stage===0?"±0":stage)+'</span><span>'+applyStatStage(stats.statRanges[stat].min,stage)+'</span><span>'+applyStatStage(stats.statRanges[stat].max,stage)+'</span>'}).join("")+'</div></div>'}catch(e){return ""}}).join("")+'</div></details>':"";
+ target.innerHTML='<p><strong>タイプ：</strong>'+esc(types)+'</p><div class="battle-info-row"><strong>✦ 特性：</strong><div class="battle-info-values">'+abilityTips+'</div></div><div class="battle-info-row"><strong>持ち物：</strong><div class="battle-info-values">'+itemInfo+'</div></div><p><strong>技：</strong>'+esc(moves)+'</p>'+ '<div class="battle-stat-tabs">'+ '<div class="battle-stat-tabs">'+statsText+stageAdjusted+'</div>'+'</div>';
 }
 function fillBattleMoveOptions(){
  const select=document.getElementById("battle-move");
