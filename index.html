@@ -640,15 +640,14 @@ body.damage-mode .party-reset-button {
 .stage-adjusted-block{width:100%;max-width:260px;min-width:0}
 .stage-adjusted-grid{
  display:grid;
- grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));
+ grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(0,1fr));
  gap:0;
  align-items:center;
  font-size:.66rem;
 }
 .stage-adjusted-grid>*{padding:2px 3px;border-bottom:1px solid #e3ebe2;min-width:0}
-.stage-adjusted-grid>*:nth-child(4n+2),
-.stage-adjusted-grid>*:nth-child(4n+3),
-.stage-adjusted-grid>*:nth-child(4n){text-align:center}
+.stage-adjusted-grid>*:nth-child(3n+2),
+.stage-adjusted-grid>*:nth-child(3n){text-align:center}
 .stage-adjusted-grid .battle-stat-head{font-size:.6rem;font-weight:700;color:#526653;background:#eaf2e9;white-space:nowrap}
 .stage-adjusted-grid>strong:not(.battle-stat-head){font-weight:600;color:#334638;white-space:nowrap}
 
@@ -1083,7 +1082,7 @@ function showBattleInfo(side){
  const abilityTips=(rental.speciesData?.abilities||[]).map(a=>{const name=ABILITY_NAMES_JA[a.id]||a.name||a.id,tip=ABILITY_DESCRIPTIONS_JA[a.id]||"説明未登録";return '<details class="battle-info-detail"><summary>✦ '+esc(name)+'</summary><p>'+esc(tip)+'</p></details>'}).join("")||"不明";
  const itemName=rental.item?.ja||"なし",itemTip=itemDescription(rental.item);
  const itemInfo='<details class="battle-info-detail"><summary>▣ '+esc(itemName)+'（効果を見る）</summary><p>'+esc(itemTip)+'</p></details>';
-  const stageAdjusted=baseRank&&availableRanks.length?'<details class="battle-stat-details stage-adjusted-details"><summary>ランク補正後</summary><div class="battle-stat-content">'+availableRanks.map(r=>{try{const stats=calculateRentalStatsRange(rental,battleLevelMode,r),keys=[["attack","attack"],["defense","defense"],["spAttack","spattack"],["spDefense","spdefense"],["speed","speed"]],label=r===baseRank?"通常枠":"上位枠";return '<div class="battle-stat-block stage-adjusted-block"><strong class="battle-stat-title">'+label+'（ランク'+r+'）</strong><div class="battle-stat-grid stage-adjusted-grid"><span class="battle-stat-head">能力</span><span class="battle-stat-head">能力ランク</span><span class="battle-stat-head">最低</span><span class="battle-stat-head">最高</span>'+keys.map(([stat,field])=>{const stage=Number(document.getElementById(side+"-"+field+"-stage").value);return '<strong>'+STAT_NAMES[stat]+'</strong><span>'+(stage>0?"+"+stage:stage===0?"±0":stage)+'</span><span>'+applyStatStage(stats.statRanges[stat].min,stage)+'</span><span>'+applyStatStage(stats.statRanges[stat].max,stage)+'</span>'}).join("")+'</div></div>'}catch(e){return ""}}).join("")+'</div></details>':"";
+  const stageAdjusted=baseRank&&availableRanks.length?'<details class="battle-stat-details stage-adjusted-details"><summary>ランク補正後</summary><div class="battle-stat-content">'+availableRanks.map(r=>{try{const stats=calculateRentalStatsRange(rental,battleLevelMode,r),keys=[["hp","hp"],["attack","attack"],["defense","defense"],["spAttack","spattack"],["spDefense","spdefense"],["speed","speed"]],label=r===baseRank?"通常枠":"上位枠";return '<div class="battle-stat-block stage-adjusted-block"><strong class="battle-stat-title">'+label+'（ランク'+r+'）</strong><div class="battle-stat-grid stage-adjusted-grid"><span class="battle-stat-head">能力</span><span class="battle-stat-head">最低</span><span class="battle-stat-head">最高</span>'+keys.map(([stat,field])=>{const stage=stat==="hp"?0:Number(document.getElementById(side+"-"+field+"-stage").value);return '<strong>'+STAT_NAMES[stat]+'</strong><span>'+applyStatStage(stats.statRanges[stat].min,stage)+'</span><span>'+applyStatStage(stats.statRanges[stat].max,stage)+'</span>'}).join("")+'</div></div>'}catch(e){return ""}}).join("")+'</div></details>':"";
   target.innerHTML='<p><strong>タイプ：</strong>'+esc(types)+'</p><div class="battle-info-row"><strong>✦ 特性：</strong><div class="battle-info-values">'+abilityTips+'</div></div><div class="battle-info-row"><strong>持ち物：</strong><div class="battle-info-values">'+itemInfo+'</div></div><p><strong>技：</strong>'+esc(moves)+'</p><div class="battle-stat-section"><strong class="battle-stat-section-title">実数値</strong><div class="battle-stat-tabs">'+statsText+stageAdjusted+'</div></div>';
 }
 function fillBattleMoveOptions(){
