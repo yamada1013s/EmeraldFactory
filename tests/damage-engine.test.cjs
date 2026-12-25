@@ -28,7 +28,6 @@ function createDamageHarness(overrides = {}) {
     "attacker-flash-fire-boost": { checked: false },
     "battle-mud-sport": { checked: false },
     "battle-water-sport": { checked: false },
-    "attacker-happiness": { value: "255" },
     "attacker-move-chain-count": { value: "1" },
     "attacker-stockpile-count": { value: "0" },
     "attacker-was-hit": { checked: false },
@@ -349,18 +348,12 @@ test("Trace copies the opponent's selected ability for damage calculation", () =
   assert.ok(traced.damage > base.damage);
 });
 
-test("Return and Frustration use the correct happiness-based power", () => {
+test("Return and Frustration are fixed at zero power without a happiness input", () => {
   const h = createDamageHarness();
   const ret = { id: "return", moveData: { type: "TYPE_NORMAL", power: 1 } };
   const frustration = { id: "frustration", moveData: { type: "TYPE_NORMAL", power: 1 } };
-  const happyReturn = h.calculate(ret, { fields: { "attacker-happiness": { value: "255" } } });
-  const unhappyReturn = h.calculate(ret, { fields: { "attacker-happiness": { value: "0" } } });
-  const happyFrustration = h.calculate(frustration, { fields: { "attacker-happiness": { value: "255" } } });
-  const unhappyFrustration = h.calculate(frustration, { fields: { "attacker-happiness": { value: "0" } } });
-  assert.ok(happyReturn.damage > unhappyReturn.damage);
-  assert.equal(unhappyReturn.damage, 0);
-  assert.equal(happyFrustration.damage, 0);
-  assert.ok(unhappyFrustration.damage > happyFrustration.damage);
+  assert.equal(h.calculate(ret).damage, 0);
+  assert.equal(h.calculate(frustration).damage, 0);
 });
 
 test("Eruption and Spit Up use current HP and Stockpile count", () => {
