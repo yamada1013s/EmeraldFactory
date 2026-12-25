@@ -608,6 +608,10 @@ body.damage-mode .party-reset-button {
  #damage-sticky .sticky-damage-ko{font-size:.8rem;font-weight:700;color:#174d2c;white-space:nowrap}
 }
 
+/* 実数値セクションの見出し */
+.battle-stat-section{margin-top:7px;min-width:0}
+.battle-stat-section-title{display:block;margin:0 0 4px;color:#244c37;font-size:.78rem;font-weight:700}
+
 /* 実数値・ランク補正後を横並びの折りたたみタブにする */
 .battle-stat-tabs{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;margin-top:5px}
 .battle-stat-tabs>.battle-stat-details{flex:0 1 auto;min-width:0;margin:0}
@@ -1061,7 +1065,7 @@ function showBattleInfo(side){
    }catch(e){return '<p>ランク'+r+'の実数値を表示できません。</p>'}
   }).join("");
  }
-  let statsText='<details class="battle-stat-details"><summary>実数値</summary><div class="battle-stat-content">'+statsContent+'</div></details>';
+  let statsText='<details class="battle-stat-details"><summary>ランク補正前</summary><div class="battle-stat-content">'+statsContent+'</div></details>';
  showBattlePokemonImage(side,rental);
  const abilityTips=(rental.speciesData?.abilities||[]).map(a=>{const name=ABILITY_NAMES_JA[a.id]||a.name||a.id,tip=ABILITY_DESCRIPTIONS_JA[a.id]||"説明未登録";return '<details class="battle-info-detail"><summary>✦ '+esc(name)+'</summary><p>'+esc(tip)+'</p></details>'}).join("")||"不明";
  const itemName=rental.item?.ja||"なし",itemTip=itemDescription(rental.item);
