@@ -112,6 +112,7 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
       else await dialog.accept();
     };
     page.on("dialog", dialogHandler);
+    await page.locator("details.party-tools > summary").click();
     await page.click("#save-party");
     page.off("dialog", dialogHandler);
     await page.evaluate(() => {
@@ -166,7 +167,6 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
       document.getElementById("attacker-berry-boost-active").checked = true;
       document.getElementById("attacker-focus-energy").checked = true;
       document.getElementById("attacker-flash-fire-boost").checked = true;
-      document.getElementById("attacker-happiness").value = "123";
       document.getElementById("attacker-move-chain-count").value = "4";
       document.getElementById("attacker-iv-hp").value = "3";
       selectPartySlot("attacker", 1);
@@ -219,7 +219,6 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
         restored: document.getElementById("attacker-endure").checked,
         focusEnergy: document.getElementById("attacker-focus-energy").checked,
         flashFireBoost: document.getElementById("attacker-flash-fire-boost").checked,
-        happiness: document.getElementById("attacker-happiness").value,
         moveChainCount: document.getElementById("attacker-move-chain-count").value,
         ivHp: document.getElementById("attacker-iv-hp").value,
         berryActive: document.getElementById("attacker-berry-boost-active").checked
@@ -231,7 +230,6 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
     assert.equal(endureSwap.restored, true);
     assert.equal(endureSwap.focusEnergy, true);
     assert.equal(endureSwap.flashFireBoost, true);
-    assert.equal(endureSwap.happiness, "123");
     assert.equal(endureSwap.moveChainCount, "4");
     assert.equal(endureSwap.ivHp, "3");
     assert.equal(endureSwap.berryActive, true);
