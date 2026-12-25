@@ -619,16 +619,21 @@ body.damage-mode .party-reset-button {
 .battle-stat-grid>strong:not(.battle-stat-head){font-weight:600;color:#334638}
 @media(max-width:700px){.battle-stat-block{padding:3px;margin:4px 0}.battle-stat-grid{font-size:.64rem}.battle-stat-grid>*{padding:2px 3px}}
 
-/* スマホのダメージ割合固定表示 */
-#damage-sticky{display:none}
+/* 計算結果の画面下部固定表示（PC・スマホ共通） */
+body.damage-mode{padding-bottom:76px}
+body.damage-mode #damage-sticky{display:none;position:fixed;z-index:1000;left:0;right:0;bottom:0;padding:10px 16px;background:#fff;border-top:2px solid #3f8653;box-shadow:0 -3px 12px #0002;box-sizing:border-box}
+body.damage-mode #damage-sticky.visible{display:flex;align-items:center;justify-content:center;gap:12px}
+#damage-sticky .sticky-damage-label{font-size:.78rem;color:#506052;white-space:nowrap}
+#damage-sticky .sticky-damage-percent{font-size:1.35rem;font-weight:800;color:#174d2c;line-height:1.2}
+#damage-sticky .sticky-damage-range{font-size:.86rem;color:#344638;line-height:1.2}
+#damage-sticky .sticky-damage-ko{font-size:.88rem;font-weight:700;color:#174d2c;white-space:nowrap}
 @media(max-width:700px){
  body.damage-mode{padding-bottom:92px}
- body.damage-mode #damage-sticky{display:none;position:fixed;z-index:1000;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid #3f8653;box-shadow:0 -3px 12px #0002}
- body.damage-mode #damage-sticky.visible{display:flex;align-items:center;justify-content:center;gap:8px}
- #damage-sticky .sticky-damage-label{font-size:.7rem;color:#506052;white-space:nowrap}
- #damage-sticky .sticky-damage-percent{font-size:1.25rem;font-weight:800;color:#174d2c;line-height:1.2}
- #damage-sticky .sticky-damage-range{font-size:.76rem;color:#344638;line-height:1.2}
- #damage-sticky .sticky-damage-ko{font-size:.8rem;font-weight:700;color:#174d2c;white-space:nowrap}
+ body.damage-mode #damage-sticky{padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+ #damage-sticky .sticky-damage-label{font-size:.7rem}
+ #damage-sticky .sticky-damage-percent{font-size:1.25rem}
+ #damage-sticky .sticky-damage-range{font-size:.76rem}
+ #damage-sticky .sticky-damage-ko{font-size:.8rem}
 }
 
 /* 実数値セクションの見出し */
