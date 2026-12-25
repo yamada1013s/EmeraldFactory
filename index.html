@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <link rel="apple-touch-icon" href="./icons/icon.svg">
 <title>ポケモン エメラルド バトルファクトリー ダメージ計算・レンタル検索</title>
-<meta name="description" content="ポケットモンスター エメラルドのバトルファクトリー攻略補助ツール。レンタルポケモンのセット検索、技・特性・持ち物を考慮したダメージ計算、実数値候補の確認に対応。Lv.50・オープンレベル対応。">
+<meta name="description" content="ポケットモンスター エメラルドのバトルファクトリー攻略補助ツール。レンタルポケモン検索、技・特性・道具を考慮したダメージ計算、実数値候補の確認に対応。Lv.50・オープンレベル対応。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://yamada1013s.github.io/EmeraldFactory/">
 <meta property="og:type" content="website">
@@ -1001,14 +1001,14 @@ function updateBattleAbilitySelector(side,rental,preferred=""){
  updateTracedAbilitySelector(side);
 }
 function showBattleInfo(side){
- const typed=document.getElementById(side+"-species").value.trim().toLowerCase();
+ const typed=normalizeSearchText(document.getElementById(side+"-species").value.trim());
  const selected=document.getElementById(side+"-set").value;
  const rental=dataset.find(x=>String(x.sourceIndex)===String(selected));
  const target=document.getElementById(side+"-info");
  if(!rental){updateBattleAbilitySelector(side,null);showBattlePokemonImage(side,null);
   if(!typed){target.textContent="ポケモン名を入力すると、該当するレンタルセットが表示されます。";return}
   const available=dataset.some(x=>{
-   const name=(x.species?.ja||"").toLowerCase(),id=(x.species?.id||"").toLowerCase();
+   const name=normalizeSearchText(x.species?.ja||""),id=normalizeSearchText(x.species?.id||"");
    return (name.includes(typed)||id.includes(typed))&&(x.levelModes||[]).includes(battleLevelMode);
   });
   target.textContent=available
@@ -1646,7 +1646,7 @@ document.getElementById(side+"-set").addEventListener("change",()=>{showBattleIn
   document.querySelectorAll("[data-battle-level]").forEach(b=>b.classList.toggle("active",b===button));
   ["attacker","defender"].forEach(side=>{
    const input=document.getElementById(side+"-species");
-   const typed=input.value.trim().toLowerCase();
+   const typed=normalizeSearchText(input.value.trim());
    if(typed){
     const stillAvailable=dataset.some(x=>{
      const name=(x.species?.ja||"").toLowerCase(),id=(x.species?.id||"").toLowerCase();
