@@ -443,14 +443,15 @@ body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
 .stage-reset-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
 .stage-reset-row h4{margin:0;font-size:.82rem}
 .stage-reset-button{padding:4px 8px;font-size:.7rem;line-height:1.2;white-space:nowrap;border-color:#cbd8cc;background:#f7faf6;color:#31543d}
-.side-condition-details .condition-grid{gap:5px}
-.side-condition-details .condition-grid label{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;padding:3px 5px;margin:0;background:#f7faf6;border:1px solid #e5ece3;border-radius:6px;font-size:.76rem;line-height:1.2}
-.side-condition-details .condition-grid select{width:88px;max-width:58%;margin:0;padding:4px 5px;font-size:.76rem}
+/* 能力ランク・状態の各項目を小型化 */
+.side-condition-details .condition-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.side-condition-details .condition-grid label{display:flex;align-items:center;justify-content:space-between;gap:2px;min-width:0;padding:2px 3px;margin:0;background:#f7faf6;border:1px solid #e5ece3;border-radius:4px;font-size:.58rem;line-height:1.1}
+.side-condition-details .condition-grid select{width:54px;max-width:55%;min-width:0;margin:0;padding:2px;font-size:.6rem;line-height:1.1;min-height:20px}
 @media(max-width:700px){
- .side-condition-details .side-condition{padding:6px}
- .side-condition-details .condition-grid{gap:4px}
- .side-condition-details .condition-grid label{padding:3px 4px;font-size:.7rem}
- .side-condition-details .condition-grid select{width:78px;padding:3px 4px;font-size:.7rem}
+ .side-condition-details .side-condition{padding:5px}
+ .side-condition-details .condition-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ .side-condition-details .condition-grid label{gap:2px;padding:2px;font-size:.56rem}
+ .side-condition-details .condition-grid select{width:48px;padding:2px;font-size:.58rem;min-height:19px}
  .stage-reset-button{font-size:.66rem;padding:4px 6px}
 }
 .battle-quick-summary{margin:10px 0;padding:10px 12px;border:1px solid #d8e2d7;border-radius:10px;background:#f8faf7}.battle-quick-summary>strong{display:block;color:#294d36;margin-bottom:6px}
