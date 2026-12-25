@@ -608,21 +608,21 @@ body.damage-mode .party-reset-button {
  #damage-sticky .sticky-damage-ko{font-size:.8rem;font-weight:700;color:#174d2c;white-space:nowrap}
 }
 
-/* ランク補正後の4列テーブル専用レイアウト */
-.stage-adjusted-block{width:100%;max-width:100%;min-width:0}
+/* ランク補正後の4列テーブル：実数値表と同じサイズ感 */
+.stage-adjusted-block{width:100%;max-width:260px;min-width:0}
 .stage-adjusted-grid{
  display:grid;
- grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(3.2em,1fr));
- column-gap:5px;
- row-gap:0;
- font-size:.72rem;
+ grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));
+ gap:0;
+ align-items:center;
+ font-size:.66rem;
 }
-.stage-adjusted-grid>*{padding:4px 3px;min-width:0}
+.stage-adjusted-grid>*{padding:2px 3px;border-bottom:1px solid #e3ebe2;min-width:0}
 .stage-adjusted-grid>*:nth-child(4n+2),
 .stage-adjusted-grid>*:nth-child(4n+3),
 .stage-adjusted-grid>*:nth-child(4n){text-align:center}
-.stage-adjusted-grid .battle-stat-head{white-space:nowrap;font-size:.65rem}
-.stage-adjusted-grid>strong:not(.battle-stat-head){white-space:nowrap}
+.stage-adjusted-grid .battle-stat-head{font-size:.6rem;font-weight:700;color:#526653;background:#eaf2e9;white-space:nowrap}
+.stage-adjusted-grid>strong:not(.battle-stat-head){font-weight:600;color:#334638;white-space:nowrap}
 
 </style>
 <script src="js/stat-calculator.js"></script>
