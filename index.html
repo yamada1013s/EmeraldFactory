@@ -607,6 +607,23 @@ body.damage-mode .party-reset-button {
  #damage-sticky .sticky-damage-range{font-size:.76rem;color:#344638;line-height:1.2}
  #damage-sticky .sticky-damage-ko{font-size:.8rem;font-weight:700;color:#174d2c;white-space:nowrap}
 }
+
+/* ランク補正後の4列テーブル専用レイアウト */
+.stage-adjusted-block{width:100%;max-width:100%;min-width:0}
+.stage-adjusted-grid{
+ display:grid;
+ grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(3.2em,1fr));
+ column-gap:5px;
+ row-gap:0;
+ font-size:.72rem;
+}
+.stage-adjusted-grid>*{padding:4px 3px;min-width:0}
+.stage-adjusted-grid>*:nth-child(4n+2),
+.stage-adjusted-grid>*:nth-child(4n+3),
+.stage-adjusted-grid>*:nth-child(4n){text-align:center}
+.stage-adjusted-grid .battle-stat-head{white-space:nowrap;font-size:.65rem}
+.stage-adjusted-grid>strong:not(.battle-stat-head){white-space:nowrap}
+
 </style>
 <script src="js/stat-calculator.js"></script>
 <script src="js/damage-calculator.js"></script>
