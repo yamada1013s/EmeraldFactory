@@ -666,6 +666,80 @@ body.damage-mode #damage-sticky.visible{display:flex;align-items:center;justify-
 .stage-adjusted-grid .battle-stat-head{font-size:.6rem;font-weight:700;color:#526653;background:#eaf2e9;white-space:nowrap}
 .stage-adjusted-grid>strong:not(.battle-stat-head){font-weight:600;color:#334638;white-space:nowrap}
 
+
+/* 能力ランク・状態：項目名だけでなく入力部品も含めて全体を小型化 */
+body.damage-mode .side-condition-details .side-condition{
+  padding:5px!important;
+  margin:0!important;
+}
+body.damage-mode .side-condition-details .side-condition h4{
+  font-size:.68rem!important;
+  line-height:1.2!important;
+  margin:0!important;
+}
+body.damage-mode .side-condition-details .stage-reset-row{
+  gap:5px!important;
+  margin-bottom:4px!important;
+}
+body.damage-mode .side-condition-details .stage-reset-button{
+  font-size:.58rem!important;
+  line-height:1.15!important;
+  padding:3px 5px!important;
+  min-height:0!important;
+}
+body.damage-mode .side-condition-details .condition-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:3px!important;
+}
+body.damage-mode .side-condition-details .condition-grid label{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 46px!important;
+  align-items:center!important;
+  gap:2px!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:2px!important;
+  font-size:.58rem!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+}
+body.damage-mode .side-condition-details .condition-grid select{
+  width:46px!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:2px!important;
+  min-height:19px!important;
+  height:19px!important;
+  font-size:.58rem!important;
+  line-height:1!important;
+}
+body.damage-mode .side-condition-details .condition-grid input[type="radio"],
+body.damage-mode .side-condition-details .condition-grid input[type="checkbox"]{
+  width:11px!important;
+  height:11px!important;
+  min-width:11px!important;
+  min-height:11px!important;
+  margin:0 2px 0 0!important;
+  padding:0!important;
+}
+@media(max-width:700px){
+  body.damage-mode .side-condition-details .side-condition{padding:4px!important}
+  body.damage-mode .side-condition-details .condition-grid{gap:2px!important}
+  body.damage-mode .side-condition-details .condition-grid label{
+    grid-template-columns:minmax(0,1fr) 42px!important;
+    font-size:.54rem!important;
+    padding:1px!important;
+  }
+  body.damage-mode .side-condition-details .condition-grid select{
+    width:42px!important;
+    height:18px!important;
+    min-height:18px!important;
+    font-size:.54rem!important;
+  }
+}
+
 </style>
 <script src="js/stat-calculator.js"></script>
 <script src="js/damage-calculator.js"></script>
