@@ -613,7 +613,7 @@ body.damage-mode .party-reset-button {
   <meta name="google-site-verification" content="Ynm9duNdlH7Yg2Rm5c4esg1tpLDkcH2xKmkDB3a-vTE" />
 </head>
 <body>
-<header><h1>エメラルド バトルファクトリー</h1><div class="sub">レンタルセット検索・実数値確認ツール</div></header>
+<header><h1>エメラルド バトルファクトリー</h1><div class="sub">レンタルポケモン検索・実数値確認ツール</div></header>
 <main>
 <section class="panel">
  <div class="controls">
@@ -636,7 +636,7 @@ body.damage-mode .party-reset-button {
 </section>
 <section class="panel">
  <div class="tabs">
-  <button class="active" data-tab="search">セット検索</button>
+  <button class="active" data-tab="search">レンタルポケモン検索</button>
   <button data-tab="damage">ダメージ計算</button>
   <button data-tab="about">使い方・仕様</button>
  </div>
@@ -646,7 +646,7 @@ body.damage-mode .party-reset-button {
    <button data-search-level="オープンレベル">オープンレベル</button>
   </div>
   <div class="controls" style="margin-bottom:13px">
-   <input id="q" type="search" placeholder="ポケモン名・技名・持ち物を入力して検索">
+   <input id="q" type="search" placeholder="ポケモン名・技名・道具を入力（ひらがなでも検索できます）">
   </div>
   <div id="results" class="empty">データを読み込んでいます。</div>
  </div>
@@ -903,10 +903,10 @@ function moveTable(moves){
 }
 function render(){
  document.getElementById("count").textContent="登録セット："+dataset.length+"件";
- const q=document.getElementById("q").value.trim().toLowerCase();
+ const q=normalizeSearchText(document.getElementById("q").value.trim());
  const lv=searchLevelMode;
  const rows=dataset.filter(x=>{
-  const blob=[x.species?.ja,x.species?.id,...(x.moves||[]).flatMap(m=>[m.ja,m.id]),x.item?.ja,x.item?.id,x.nature?.ja,x.nature?.id,...(x.speciesData?.abilities||[]).flatMap(a=>[a.name,a.id])].join(" ").toLowerCase();
+  const blob=normalizeSearchText([x.species?.ja,x.species?.id,...(x.moves||[]).flatMap(m=>[m.ja,m.id]),x.item?.ja,x.item?.id,x.nature?.ja,x.nature?.id,...(x.speciesData?.abilities||[]).flatMap(a=>[a.name,a.id])].join(" "));
   return (!q||blob.includes(q))&&(x.levelModes||[]).includes(lv);
  });
  const el=document.getElementById("results");
@@ -932,11 +932,11 @@ function render(){
 let searchLevelMode="Lv.50";
 let battleLevelMode="Lv.50";
 function rentalsForBattle(side){
- const typed=document.getElementById(side+"-species").value.trim().toLowerCase();
+ const typed=normalizeSearchText(document.getElementById(side+"-species").value.trim());
  const ranks=selectedBattleRanks();
  if(!typed)return [];
  return dataset.filter(x=>{
-  const name=(x.species?.ja||"").toLowerCase(),id=(x.species?.id||"").toLowerCase();
+  const name=normalizeSearchText(x.species?.ja||""),id=normalizeSearchText(x.species?.id||"");
   return (name.includes(typed)||id.includes(typed))&&
    (x.levelModes||[]).includes(battleLevelMode)&&
    (!ranks||(x.ranks||[]).some(rank=>ranks.includes(rank)));
@@ -947,9 +947,8 @@ function battleSpeciesNames(){
  dataset.filter(x=>(x.levelModes||[]).includes(battleLevelMode)).forEach(x=>{if(x.species?.id)names.set(x.species.id,x.species.ja||x.species.id)});
  return [...names.entries()].sort((a,b)=>a[1].localeCompare(b[1],"ja"));
 }
-function normalizeSpeciesSearchText(value){
- return String(value||"").normalize("NFKC").replace(/[ぁ-ゖ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+0x60)).toLocaleLowerCase("ja");
-}
+function normalizeSearchText(value){return String(value||"").normalize("NFKC").replace(/[ぁ-ゖ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+0x60)).toLocaleLowerCase("ja");}
+ function normalizeSpeciesSearchText(value){return normalizeSearchText(value)}
 function renderBattleSpeciesSuggestions(side){
  const input=document.getElementById(side+"-species"),list=document.getElementById(side+"-species-list");
  if(!input||!list)return;
