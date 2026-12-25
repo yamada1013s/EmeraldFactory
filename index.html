@@ -444,16 +444,16 @@ body.damage-mode .defender-screens{gap:8px;margin-top:4px;padding-top:3px}
 .stage-reset-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
 .stage-reset-row h4{margin:0;font-size:.82rem}
 .stage-reset-button{padding:4px 8px;font-size:.7rem;line-height:1.2;white-space:nowrap;border-color:#cbd8cc;background:#f7faf6;color:#31543d}
-/* 能力ランク・状態の各項目を読みやすい大きさに調整 */
-.side-condition-details .condition-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.side-condition-details .condition-grid label{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;padding:6px 7px;margin:0;background:#f7faf6;border:1px solid #e5ece3;border-radius:6px;font-size:.82rem;line-height:1.3}
-.side-condition-details .condition-grid select{width:62px;max-width:48%;min-width:0;margin:0;padding:5px 4px;font-size:16px;line-height:1.2;min-height:34px}
+/* 能力ランク・状態の各項目をさらに読みやすく拡大 */
+.side-condition-details .condition-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.side-condition-details .condition-grid label{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding:8px 9px;margin:0;background:#f7faf6;border:1px solid #e5ece3;border-radius:7px;font-size:.95rem;line-height:1.35}
+.side-condition-details .condition-grid select{width:68px;max-width:48%;min-width:0;margin:0;padding:6px 5px;font-size:16px;line-height:1.2;min-height:40px}
 @media(max-width:700px){
- .side-condition-details .side-condition{padding:7px}
- .side-condition-details .condition-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
- .side-condition-details .condition-grid label{gap:4px;padding:5px;font-size:.78rem}
- .side-condition-details .condition-grid select{width:58px;padding:4px;font-size:16px;min-height:32px}
- .stage-reset-button{font-size:.7rem;padding:5px 7px}
+ .side-condition-details .side-condition{padding:8px}
+ .side-condition-details .condition-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .side-condition-details .condition-grid label{gap:5px;padding:7px;font-size:.88rem}
+ .side-condition-details .condition-grid select{width:62px;padding:5px;font-size:16px;min-height:38px}
+ .stage-reset-button{font-size:.74rem;padding:6px 8px}
 }
 .battle-quick-summary{margin:10px 0;padding:10px 12px;border:1px solid #d8e2d7;border-radius:10px;background:#f8faf7}.battle-quick-summary>strong{display:block;color:#294d36;margin-bottom:6px}
 .battle-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.battle-quick-grid span{min-width:0;padding:7px;background:#fff;border:1px solid #e1e8df;border-radius:7px;font-size:.82rem;overflow-wrap:anywhere}
