@@ -667,18 +667,18 @@ body.damage-mode #damage-sticky.visible{display:flex;align-items:center;justify-
 .stage-adjusted-grid>strong:not(.battle-stat-head){font-weight:600;color:#334638;white-space:nowrap}
 
 
-/* 能力ランク・状態：項目名・見出し・入力部品を前回の約2倍に拡大 */
+/* 能力ランク・状態：縮小後のサイズを基準に各要素を約2倍 */
 body.damage-mode .side-condition-details>summary{
-  padding:16px 20px!important;
-  font-size:1.35rem!important;
-  line-height:1.35!important;
+  padding:18px 22px!important;
+  font-size:2rem!important;
+  line-height:1.3!important;
 }
 body.damage-mode .side-condition-details .side-condition{
   padding:10px!important;
   margin:0!important;
 }
 body.damage-mode .side-condition-details .side-condition h4{
-  font-size:1.25rem!important;
+  font-size:1.36rem!important;
   line-height:1.3!important;
   margin:0!important;
 }
@@ -687,25 +687,25 @@ body.damage-mode .side-condition-details .stage-reset-row{
   margin-bottom:8px!important;
 }
 body.damage-mode .side-condition-details .stage-reset-button{
-  font-size:1.05rem!important;
-  line-height:1.25!important;
-  padding:7px 10px!important;
-  min-height:34px!important;
+  font-size:1.16rem!important;
+  line-height:1.2!important;
+  padding:6px 10px!important;
+  min-height:0!important;
 }
 body.damage-mode .side-condition-details .condition-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:7px!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:6px!important;
 }
 body.damage-mode .side-condition-details .condition-grid label{
   display:grid!important;
   grid-template-columns:minmax(0,1fr) 92px!important;
   align-items:center!important;
-  gap:5px!important;
+  gap:4px!important;
   min-width:0!important;
   margin:0!important;
-  padding:5px!important;
-  font-size:1.05rem!important;
-  line-height:1.25!important;
+  padding:4px!important;
+  font-size:1.16rem!important;
+  line-height:1.2!important;
   white-space:nowrap!important;
 }
 body.damage-mode .side-condition-details .condition-grid select{
@@ -714,10 +714,10 @@ body.damage-mode .side-condition-details .condition-grid select{
   max-width:100%!important;
   box-sizing:border-box!important;
   margin:0!important;
-  padding:5px!important;
-  min-height:36px!important;
-  height:36px!important;
-  font-size:1.05rem!important;
+  padding:4px!important;
+  min-height:38px!important;
+  height:38px!important;
+  font-size:1.16rem!important;
   line-height:1.1!important;
 }
 body.damage-mode .side-condition-details .condition-grid input[type="radio"],
@@ -726,29 +726,29 @@ body.damage-mode .side-condition-details .condition-grid input[type="checkbox"]{
   height:22px!important;
   min-width:22px!important;
   min-height:22px!important;
-  margin:0 5px 0 0!important;
+  margin:0 4px 0 0!important;
   padding:0!important;
 }
 @media(max-width:700px){
   body.damage-mode .side-condition-details>summary{
     padding:14px 16px!important;
-    font-size:1.2rem!important;
+    font-size:1.7rem!important;
   }
   body.damage-mode .side-condition-details .side-condition{padding:8px!important}
   body.damage-mode .side-condition-details .condition-grid{gap:5px!important}
   body.damage-mode .side-condition-details .condition-grid label{
-    grid-template-columns:minmax(0,1fr) 76px!important;
-    font-size:.92rem!important;
-    padding:4px!important;
+    grid-template-columns:minmax(0,1fr) 84px!important;
+    font-size:1.08rem!important;
+    padding:3px!important;
   }
   body.damage-mode .side-condition-details .condition-grid select{
-    width:76px!important;
-    height:32px!important;
-    min-height:32px!important;
-    font-size:.92rem!important;
+    width:84px!important;
+    height:36px!important;
+    min-height:36px!important;
+    font-size:1.08rem!important;
   }
   body.damage-mode .side-condition-details .stage-reset-button{
-    font-size:.9rem!important;
+    font-size:1.08rem!important;
     min-height:30px!important;
   }
 }
