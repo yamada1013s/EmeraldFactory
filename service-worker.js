@@ -1,4 +1,4 @@
-const CACHE_VERSION = "emerald-factory-v1";
+const CACHE_VERSION = "emerald-factory-v2";
 const APP_CACHE = CACHE_VERSION + "-app";
 const RUNTIME_CACHE = CACHE_VERSION + "-runtime";
 
@@ -35,7 +35,7 @@ self.addEventListener("activate", event => {
 async function networkFirst(request) {
   const cache = await caches.open(APP_CACHE);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: "no-cache" });
     if (response && (response.ok || response.type === "opaque")) {
       await cache.put(request, response.clone());
     }
