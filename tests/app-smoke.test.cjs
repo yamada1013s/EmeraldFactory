@@ -34,7 +34,7 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(`http://127.0.0.1:${port}`);
-    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("882件"));
+    await page.waitForFunction(() => typeof dataset !== "undefined" && dataset.length === 882);
     await page.click('[data-tab="damage"]');
 
     const first = await page.evaluate(() => {
@@ -92,7 +92,7 @@ test("Browser smoke test: load data, calculate Hidden Power, and restore saved c
     assert.match(calculated, /ダメージ/);
 
     await page.reload();
-    await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("882件"));
+    await page.waitForFunction(() => typeof dataset !== "undefined" && dataset.length === 882);
     await page.click('[data-tab="damage"]');
     const restored = await page.evaluate(() => ({
       weather: document.getElementById("battle-weather").value,
