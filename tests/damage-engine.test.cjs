@@ -353,7 +353,8 @@ test("Battle Factory Return has zero power and Frustration uses happiness-zero p
   const ret = { id: "return", moveData: { type: "TYPE_NORMAL", power: 1 } };
   const frustration = { id: "frustration", moveData: { type: "TYPE_NORMAL", power: 1 } };
   assert.equal(h.calculate(ret).damage, 0);
-  assert.ok(h.calculate(frustration).damage > 0);
+  const lowPowerMove = { id: "test-move", moveData: { type: "TYPE_NORMAL", power: 1 } };
+  assert.ok(h.calculate(frustration).damage > h.calculate(lowPowerMove).damage);
 });
 
 test("Eruption and Spit Up use current HP and Stockpile count", () => {
