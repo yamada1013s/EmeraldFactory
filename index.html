@@ -1857,11 +1857,17 @@ document.querySelectorAll("[data-search-level]").forEach(button=>button.addEvent
  document.querySelectorAll("[data-search-level]").forEach(b=>b.classList.toggle("active",b===button));
  render();
 }));
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
- ["search","damage","about"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab));
- document.body.classList.toggle("damage-mode",b.dataset.tab==="damage");
-});
+function activateTab(tab,updateUrl=false){
+ const validTabs=["search","damage","about"];
+ const activeTab=validTabs.includes(tab)?tab:"search";
+ document.querySelectorAll("[data-tab]").forEach(button=>button.classList.toggle("active",button.dataset.tab===activeTab));
+ validTabs.forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==activeTab));
+ document.body.classList.toggle("damage-mode",activeTab==="damage");
+ if(updateUrl)history.replaceState(null,"",location.pathname+location.search+"#"+activeTab);
+}
+document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>activateTab(button.dataset.tab,true)));
+window.addEventListener("hashchange",()=>activateTab(location.hash.slice(1)));
+activateTab(location.hash.slice(1));
 loadBundledData();
 </script>
 <script>
