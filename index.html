@@ -1226,7 +1226,7 @@ function showBattleMoveInfo(){
  const d=move.moveData||{};
  const type=getMoveType(move);
  const weatherActive=document.getElementById("battle-weather").value!=="none"&&getEffectiveAbility("attacker")!=="cloud_nine"&&getEffectiveAbility("defender")!=="cloud_nine";
- const power=move.id==="hidden-power"?hiddenPowerData().power:(move.id==="weather-ball"&&weatherActive?d.power*2:d.power);
+ const power=move.id==="return"?0:move.id==="frustration"?102:move.id==="hidden-power"?hiddenPowerData().power:(move.id==="weather-ball"&&weatherActive?d.power*2:d.power);
  const cls=d.damageClass==="status"?"変化":(getDamageClass(type)==="physical"?"物理":"特殊");
  info.innerHTML='<span class="move-choice">'+esc(move.ja||move.id)+'</span> ／ '+esc(TYPE_NAMES_JA[type]||d.typeJa||"タイプ不明")+' ／ '+cls+' ／ 威力 '+(power>0?power:"—")+' ／ 命中 '+(d.accuracy===0?"必中扱い":(d.accuracy??"不明")+"%");
 }
