@@ -348,12 +348,12 @@ test("Trace copies the opponent's selected ability for damage calculation", () =
   assert.ok(traced.damage > base.damage);
 });
 
-test("Return and Frustration are fixed at zero power without a happiness input", () => {
+test("Battle Factory Return has zero power and Frustration uses happiness-zero power", () => {
   const h = createDamageHarness();
   const ret = { id: "return", moveData: { type: "TYPE_NORMAL", power: 1 } };
   const frustration = { id: "frustration", moveData: { type: "TYPE_NORMAL", power: 1 } };
   assert.equal(h.calculate(ret).damage, 0);
-  assert.equal(h.calculate(frustration).damage, 0);
+  assert.ok(h.calculate(frustration).damage > 0);
 });
 
 test("Eruption and Spit Up use current HP and Stockpile count", () => {
