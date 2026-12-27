@@ -765,9 +765,7 @@ body.damage-mode .side-condition-details .condition-grid input[type="checkbox"]{
 <main>
 <section class="panel">
  <div class="controls">
-  <div><strong id="count">データ読み込み中…</strong><div class="stat">レンタルデータは同梱JSONから自動で読み込みます</div></div>
   </div>
- <p id="load-message" class="notice">初回読み込みには少し時間がかかる場合があります。</p>
  <section aria-labelledby="intro-heading" style="margin-top:14px;padding-top:10px;border-top:1px solid #e6ece6">
   <h2 id="intro-heading" style="font-size:1.05rem;margin:0 0 6px;color:#244c37">ポケモン エメラルドのバトルファクトリー攻略ツール</h2>
   <p class="notice" style="margin:0">EmeraldFactoryは、『ポケットモンスター エメラルド』のバトルファクトリーで使える非公式の攻略補助ツールです。Lv.50・オープンレベルのレンタルポケモンのセットを検索でき、ポケモン名・技名・持ち物から候補を探せます。さらに、レンタル個体の能力値の幅や技・特性・持ち物・天候などを考慮したダメージ計算に対応しています。対戦中のレンタル候補の確認や、相手に与えるダメージの目安を調べる際にご利用ください。</p>
@@ -1045,7 +1043,6 @@ function moveTable(moves){
  }).join("")+'</tbody></table>';
 }
 function render(){
- document.getElementById("count").textContent="登録セット："+dataset.length+"件";
  const q=normalizeSearchText(document.getElementById("q").value.trim());
  const lv=searchLevelMode;
  const rows=dataset.filter(x=>{
@@ -1838,21 +1835,20 @@ document.getElementById(side+"-set").addEventListener("change",()=>{showBattleIn
  }));
 }
 async function loadBundledData(){
- const message=document.getElementById("load-message");
  try{
   const response=await fetch(DATA_URL);
   if(!response.ok)throw new Error("HTTP "+response.status);
   const parsed=await response.json();
   if(!Array.isArray(parsed))throw new Error("JSONの形式が違います");
-  dataset=parsed;loaded=true;message.textContent="同梱データを読み込みました。";
+  dataset=parsed;loaded=true;
   render();
   initializePartySystem();
   initializeBattleSelectors();
   applyPartySlot("attacker");applyPartySlot("defender");
   updatePartySlotButtons();
  }catch(err){
-  loaded=false;message.textContent="自動読み込みに失敗しました："+err.message+"。ローカルサーバー経由で開いているか確認してください。";
-  document.getElementById("results").textContent="データを読み込めませんでした。";
+  loaded=false;
+  document.getElementById("results").textContent="データを読み込めませんでした："+err.message;
  }
 }
 document.getElementById("q").addEventListener("input",render);
