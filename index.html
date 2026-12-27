@@ -766,11 +766,7 @@ body.damage-mode .side-condition-details .condition-grid input[type="checkbox"]{
 <section class="panel">
  <div class="controls">
   <div><strong id="count">データ読み込み中…</strong><div class="stat">レンタルデータは同梱JSONから自動で読み込みます</div></div>
-  <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
-   <label class="filelabel">JSONを読み込む<input id="import" type="file" accept=".json,application/json" hidden></label>
-   <button id="export">データを書き出す</button>
   </div>
- </div>
  <p id="load-message" class="notice">初回読み込みには少し時間がかかる場合があります。</p>
  <section aria-labelledby="intro-heading" style="margin-top:14px;padding-top:10px;border-top:1px solid #e6ece6">
   <h2 id="intro-heading" style="font-size:1.05rem;margin:0 0 6px;color:#244c37">ポケモン エメラルドのバトルファクトリー攻略ツール</h2>
@@ -834,7 +830,6 @@ body.damage-mode .side-condition-details .condition-grid input[type="checkbox"]{
    <li>Lv.50／オープンレベルをタブで切り替え、名前・技・持ち物を入力検索できます。</li>
    <li>ランク1～8は連勝数に応じたレンタル候補の区分です。個々のポケモンに固定された強さランクではありません。</li>
    <li>各セットの詳細から、個体値範囲を反映した実数値の最低値・最高値を確認できます。</li>
-   <li>JSONの読み込みと書き出しは、バックアップ・差し替え用です。</li>
   </ul>
   <h3>ダメージ計算について</h3>
   <ul>
@@ -1860,18 +1855,6 @@ async function loadBundledData(){
   document.getElementById("results").textContent="データを読み込めませんでした。";
  }
 }
-document.getElementById("import").addEventListener("change",async e=>{
- const f=e.target.files[0];if(!f)return;
- try{
-  const parsed=JSON.parse(await f.text());const arr=Array.isArray(parsed)?parsed:parsed.records;
-  if(!Array.isArray(arr))throw Error("JSONの形式が違います");
-  dataset=arr;loaded=true;render();alert(dataset.length+"件を読み込みました");
- }catch(err){alert("読み込み失敗："+err.message)}e.target.value="";
-});
-document.getElementById("export").onclick=()=>{
- const blob=new Blob([JSON.stringify({format:"emerald-factory-dataset-v1",records:dataset},null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="emerald-factory-data.json";a.click();URL.revokeObjectURL(a.href);
-};
 document.getElementById("q").addEventListener("input",render);
 document.querySelectorAll("[data-search-level]").forEach(button=>button.addEventListener("click",()=>{
  searchLevelMode=button.dataset.searchLevel;
