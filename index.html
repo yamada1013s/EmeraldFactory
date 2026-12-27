@@ -1101,10 +1101,12 @@ let speciesSuggestionObserver=null;
 function loadEmeraldPartyIcon(img,slug){
  if(!img||!slug)return;
  const base="https://raw.githubusercontent.com/sg3510/pkmn-rse-browser/main/public/pokeemerald/graphics/pokemon/";
+ // バリヤードのみ、元データ側のディレクトリ名が mr-mime ではなく mr_mime。
+ const assetSlug=slug==="mr-mime"?"mr_mime":slug;
  img.hidden=true;
  img.onload=()=>{img.hidden=false};
  img.onerror=()=>{img.hidden=true};
- img.src=base+encodeURIComponent(slug)+"/icon.png";
+ img.src=base+encodeURIComponent(assetSlug)+"/icon.png";
 }
 function renderBattleSpeciesSuggestions(side){
  const input=document.getElementById(side+"-species"),list=document.getElementById(side+"-species-list");
